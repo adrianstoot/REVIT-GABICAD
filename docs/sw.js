@@ -1,4 +1,4 @@
-const key='gabi-web-644e9ee731cf885e'
+const key='gabi-web-dfc86550083dda3a'
 const names=['./','./index.html','./gabi.webmanifest','./gabi.svg','./notices.txt','./occt.js','./occt.wasm']
 self.addEventListener('install',event=>event.waitUntil(caches.open(key).then(cache=>cache.addAll(names)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(name=>name.startsWith('gabi-web-')&&name!==key).map(name=>caches.delete(name)))).then(()=>self.clients.claim())))

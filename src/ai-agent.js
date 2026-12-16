@@ -510,7 +510,10 @@ export async function executeBIMTool(name,args={},ctx){
    const lim=Math.max(1,Math.min(60,Number(args.limit)||15))
    const rawCat=String(args.category||'').trim()
    const selOnly=/^(selected|seleccionad)/i.test(rawCat)
-   const allowedKs=rawCat&&!selOnly?resolveCategoryAlias(rawCat):null
+   let allowedKs=rawCat&&!selOnly?resolveCategoryAlias(rawCat):null
+   if(ctx.userPrompt&&allowedKs&&allowedKs.includes('window')&&!allowedKs.includes('glass')&&/\b(borra|quita|elimina|oculta|cambia|mueve)\b.*\bventan/i.test(ctx.userPrompt)){
+    allowedKs=[...allowedKs,'glass']
+   }
    const rawSearch=String(args.search||args.type||args.name||(!selOnly&&rawCat&&!allowedKs?rawCat:'')).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
    const searchTokens=rawSearch?rawSearch.replace(/[\[\](),;:]+/g,' ').split(/\s+/).filter(w=>w.length>1&&!/^-?\d+(\.\d+)?$/.test(w)):[]
    let list=D.items.filter(e=>{
