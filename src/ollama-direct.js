@@ -27,7 +27,7 @@ REGLAS ESTRICTAS:
 - MEP autoruteo / saneamiento / predimensionamiento -> \`audit_mep_and_autoroute\` / \`size_mep_network\` / \`add_mep_branch_3d\`.
 - Juego ejecutivo de planos -> \`issue_drawing_set\` / \`create_sheet_and_place_views\`.
 - Edición masiva -> \`batch_edit_elements\`. Estancias -> \`build_parametric_room_or_zone\`.
-- Crear/modificar puntual -> \`create_elements\` / \`modify_elements\` / \`place_element_relative\`.
+- Crear/modificar/eliminar elementos -> \`create_elements\` / \`modify_elements\` / \`place_element_relative\`. Para quitar/borrar/eliminar algo del proyecto ("quita la terraza", "borra la piscina", "elimina los árboles"), busca primero con \`query_elements\` (\`search:"terraza"\`, etc.) y después llama a \`delete_elements\` con sus \`ids\`.
 6. NUNCA inventes acciones sin llamar a la herramienta en este turno. Si piden "no modifiques" o solo consulta, usa solo lectura.`
 
 function isOffTopic(low){
@@ -90,6 +90,9 @@ export function selectCompactTools(allTools,msgs,plannedTool){
  }
  if(!hasImgs&&/\b(conectores mep|enruta|autoruteo|trazado mep|predimensiona la red|comprueba el trazado)\b/.test(singleLow)){
   return allTools.filter(t=>['audit_mep_and_autoroute','size_mep_network','add_mep_branch_3d','report_mep_networks'].includes(t.name))
+ }
+ if(!hasImgs&&/\b(quita|quitar|elimina|eliminar|borra|borrar|suprime|suprimir|remueve)\b/.test(singleLow)&&!/aislamiento|caja de seccion|recorrido|tour/.test(singleLow)){
+  return allTools.filter(t=>['query_elements','delete_elements'].includes(t.name))
  }
  const hasCoords=/\[\s*-?\d|\bx\s*=|\bz\s*=|\d+\s*(m|metros|cm|mm|grados|°)/.test(singleLow)
  if(!hasImgs&&!hasCoords&&(/^(quiero\s+(medir|acotar|poner|anadir|crear|dibujar|hacer)\b|donde esta el boton|ensename donde esta|abre la pestana)/.test(cleanGreet))){

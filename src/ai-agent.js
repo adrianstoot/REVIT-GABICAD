@@ -497,16 +497,16 @@ export async function executeBIMTool(name,args={},ctx){
    const rawCat=String(args.category||'').trim()
    const selOnly=/^(selected|seleccionad)/i.test(rawCat)
    const allowedKs=rawCat&&!selOnly?resolveCategoryAlias(rawCat):null
-   const searchLow=String(args.search||'').trim().toLowerCase()
+   const rawSearch=String(args.search||args.type||args.name||(!selOnly&&rawCat&&!allowedKs?rawCat:'')).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+   const searchTokens=rawSearch?rawSearch.split(/\s+/).filter(w=>w.length>1):[]
    let list=D.items.filter(e=>{
     if(selOnly&&!S.ids.includes(e.id))return false
-    if(rawCat&&!selOnly&&!allowedKs)return false
     if(allowedKs&&!allowedKs.includes(e.k))return false
     if(args.level!=null&&e.l!==Number(args.level))return false
     if(args.mark&&!String(e.mark||'').toLowerCase().includes(String(args.mark).toLowerCase()))return false
-    if(searchLow){
-     const hay=`${e.k} ${kinds[e.k]?.[0]||''} ${e.type||''} ${e.mat||''} ${e.mark||''} ${visualHintFor(e)}`.toLowerCase()
-     if(!hay.includes(searchLow))return false
+    if(searchTokens.length){
+     const hay=`${e.k} ${kinds[e.k]?.[0]||''} ${e.type||''} ${e.mat||''} ${e.mark||''} ${e.notes||''} ${visualHintFor(e)}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+     if(!searchTokens.every(tok=>hay.includes(tok)))return false
     }
     return true
    })
@@ -1271,6 +1271,34 @@ async function runAutonomousLocalAgent(prompt,config,ctx,onStep){
  }else if(/tema claro|light theme/.test(low)){
   await callTool('switch_view_and_select',{theme:'Claro'},'Activando Tema Claro')
   reports.push('[IA] Tema Claro Estándar restaurado.')
+ }
+
+ // Step 5b: Natural delete/remove elements ("quita la terraza", "borra la piscina", "elimina los árboles")
+ if(!ctx.questionOnly&&/\b(quita|quitar|elimina|eliminar|borra|borrar|suprime|suprimir|remueve)\b/.test(low)&&!/aislamiento|filtro|caja de secci|selecci[oó]n|capa/.test(low)){
+  const cleaned=low.normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+   .replace(/^.*?\b(quita|quitar|elimina|eliminar|borra|borrar|suprime|suprimir|remueve)\b\s*/,'')
+   .replace(/\b(del proyecto|de la casa|del modelo|actual|todos?|todas?|los|las|el|la|un|una|por favor)\b/g,' ')
+   .replace(/[?!.,]+/g,' ').trim()
+  const targetTerm=cleaned.split(/\s+/).filter(w=>w.length>2)[0]||''
+  if(targetTerm){
+   const q=await callTool('query_elements',{search:targetTerm,limit:40},`Buscando elementos que coincidan con «${targetTerm}»`)
+   let hits=q.ok?q.elements:[]
+   if(!hits.length){
+    const qCat=await callTool('query_elements',{category:targetTerm,limit:40},`Buscando categoría «${targetTerm}»`)
+    hits=qCat.ok?qCat.elements:[]
+   }
+   if(hits.length){
+    const ids=hits.map(e=>e.id)
+    const del=await callTool('delete_elements',{ids},`Eliminando ${ids.length} elemento(s) («${targetTerm}»)`)
+    if(del.ok){
+     reports.push(`[IA] Se han eliminado ${del.deletedCount} elemento(s) relacionados con **${targetTerm}** (${hits.map(h=>`${h.type||h.cat} #${h.id}`).slice(0,6).join(', ')}). Puedes deshacerlo con Ctrl+Z.`)
+    }else{
+     reports.push(`No se pudo eliminar «${targetTerm}»: ${del.error}`)
+    }
+   }else{
+    reports.push(`No encontré ningún elemento llamado «${targetTerm}» en el modelo actual.`)
+   }
+  }
  }
 
  // Step 6: Sheet creation + optional PDF / IFC / DXF export
