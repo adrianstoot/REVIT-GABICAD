@@ -839,7 +839,7 @@ export async function executeBIMTool(name,args={},ctx){
    if(!ids.length)return {ok:false,error:'Ningún ID válido para eliminar.'}
    const impacted=D.items.filter(e=>ids.includes(e.id)||ids.includes(e.host))
    if(impacted.some(e=>e.pin||e.k==='ifcRef'))return {ok:false,error:'La selección contiene elementos fijados o vinculados.'}
-   const explicitBulk=/\b(tod[oa]s?|todas las|todos los|completa|entera)\b/i.test(ctx.userPrompt||'')
+   const explicitBulk=/\b(tod[oa]s?|las\s+[a-záéíóúñ]+|los\s+[a-záéíóúñ]+|completa|entera)\b/i.test(ctx.userPrompt||'')
    if(impacted.length>10&&!explicitBulk&&ctx.config?.confirmMassDelete!==false&&!ctx.confirmDelete?.(impacted.length)){
     return {ok:false,needsConfirmation:true,error:`Borrado masivo bloqueado por seguridad (${ids.length} elementos). Solicita confirmación explícita del usuario.`}
    }
