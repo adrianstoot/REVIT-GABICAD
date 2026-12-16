@@ -105,9 +105,11 @@ export function computeWallMiter(e,levelWalls){
    }
    joined=true
   }else{
-   // T-junction: project our left & right faces directly onto partner wall's centerline (clean overlap inside host core!)
-   const iL=lineIntersect(pL,uOut,Q,vOut)
-   const iR=lineIntersect(pR,uOut,Q,vOut)
+   // T-junction: butt cleanly against the NEAR face of partner wall o (zero interior overlap / zero Z-fighting!)
+   const nearSign=(on[0]*uOut[0]+on[1]*uOut[1])<0?1:-1
+   const nearFace=[Q[0]+on[0]*hw2*nearSign,Q[1]+on[1]*hw2*nearSign]
+   const iL=lineIntersect(pL,uOut,nearFace,vOut)
+   const iR=lineIntersect(pR,uOut,nearFace,vOut)
    if(iL&&iL[2]>=-L*.45&&iL[2]<=maxReach)bestL=[iL[0],iL[1]]
    if(iR&&iR[2]>=-L*.45&&iR[2]<=maxReach)bestR=[iR[0],iR[1]]
    joined=true

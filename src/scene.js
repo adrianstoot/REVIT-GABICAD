@@ -92,8 +92,8 @@ function part(d,e,S){
  }
  function hedge(cx,y,z,r,ry=r){
   for(let i=0;i<36;i++){
-   const a=rand()*6.28,rad=rand()**.5,rx=r*(.26+rand()*.28),dy=ry*(.17+rand()*.23)
-   solid(ball,cx+Math.cos(a)*r*rad,y+ry*(rand()-.55)*1.3,z+Math.sin(a)*r*rad,rx,dy,rx*.83,faded(c,.59+rand()*.72),false)
+   const a=rand()*6.28,rad=rand()**.5,rx=r*(.22+rand()*.24),dy=ry*(.16+rand()*.22)
+   solid(ball,cx+Math.cos(a)*r*rad*.88,y+ry*(rand()-.5)*1.05,z+Math.sin(a)*r*rad*.52,rx,dy,rx*.58,faded(c,.59+rand()*.72),false)
   }
  }
  group.position.set(e.b?(e.a[0]+e.b[0])/2:e.a[0],height(d,e),e.b?(e.a[1]+e.b[1])/2:e.a[1])
@@ -489,11 +489,12 @@ function part(d,e,S){
   }
   for(let i=0;i<140;i++){let px=(rand()-.5)*(L-.75),pz=(rand()-.5)*(w-.32);line([px,h+.002,pz],[px+rand()*.23,h+.002,pz+.03],'#92dfdf')}
  }else if(k==='rail'){
-  box(0,h-.025,0,L,.05,.058,c)
+  const railT=.05,postH=Math.max(.1,h-railT),glassH=Math.max(.1,h-railT-.08)
+  box(0,h-railT/2,0,L,railT,.058,c)
   let n=Math.min(120,Math.ceil(L/1.24))
   for(let i=0;i<=n;i++){
-   box(-x+L*i/n,h/2,0,w,h,w,c)
-   if(i<n)box(-x+L*(i+.5)/n,h/2+.02,0,L/n-w-.02,h-.115,.018,'#add5db',true,null,true)
+   box(-x+L*i/n,postH/2,0,w,postH,w,c)
+   if(i<n)box(-x+L*(i+.5)/n,.04+glassH/2,0,Math.max(.02,L/n-w-.02),glassH,.018,'#add5db',true,null,true)
   }
  }else if(k==='stairs'||k==='ramp'){
   if(k==='stairs'&&buildComplexStair3D(e,{box,rod,c,h,w,L,x,z,frame})){
@@ -542,13 +543,21 @@ function part(d,e,S){
  }else if(k==='plant'){
   box(0,h*.32,0,L,h*.64,w,'#dad8cd')
   let n=Math.min(140,Math.ceil(L/w*1.65))
-  for(let i=0;i<n;i++)hedge(-x+(i+.5)*L/n,h*.84,0,w*.45,h*.5)
+  for(let i=0;i<n;i++)hedge(-x+(i+.5)*L/n,h*.78,0,w*.42,h*.42)
  }else if(k==='sofa'||k==='table'){
-  for(let s of [-1,1])for(let t of [-1,1])box(s*(z-.1),h/2,t*.33,.064,h,.065,frame)
+  const lx=Math.max(.08,z-.12)
   if(k==='sofa'){
-   box(0,h*.38,0,w,h*.51,.86,c);box(0,h*.7,-.41,w,h*.6,.21,c)
-   for(let s of [-1,1])box((z-.09)*s,h*.55,0,.18,h*.5,.92,c)
-  }else box(0,h-.045,0,w,.09,.9,c)
+   const legH=Math.max(.05,Math.min(.14,h*.16)),seatH=Math.max(.12,(h-legH)*.45)
+   const backH=Math.max(.2,h-legH),armH=Math.max(.18,(h-legH)*.74),armW=Math.min(.18,w*.18),innerW=Math.max(.2,w-armW*2)
+   for(let s of [-1,1])for(let t of [-1,1])box(s*lx,legH/2,t*.33,.06,legH,.06,frame)
+   box(0,legH+seatH/2,.08,innerW,seatH,.70,c)
+   box(0,legH+backH/2,-.34,innerW,backH,.18,c)
+   for(let s of [-1,1])box(s*(z-armW/2),legH+armH/2,0,armW,armH,.86,c)
+  }else{
+   const topT=Math.min(.08,h*.22),legH=Math.max(.04,h-topT)
+   for(let s of [-1,1])for(let t of [-1,1])box(s*lx,legH/2,t*.33,.06,legH,.06,frame)
+   box(0,h-topT/2,0,w,topT,.9,c)
+  }
  }else if(k==='truss'){
   let n=Math.min(120,e.bays||Math.ceil(L/1.35)),step=L/n
   for(let y of [0,h])box(0,y,0,L,w,w,c)

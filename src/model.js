@@ -259,7 +259,7 @@ export function demo(){
  wall(7.9,3.4,7.9,4.32)
  rail(-7.8,4.1,-2.4,4.1)
  rail(.55,4.21,7.82,4.21)
- seg('plant',-7.49,3.84,-5.35,3.84,{w:.44,h:.43})
+ seg('plant',-7.49,3.74,-5.35,3.74,{w:.34,h:.43})
  }
  for(let [name,a,b] of [['Salón',[-7.8,-1.49],[-2.37,3.26]],['Comedor',[2.22,-1.49],[7.8,3.26]],['Estudio',[-7.8,-4.29],[-2.37,-1.62]],['Cocina',[2.22,-4.29],[7.8,-1.62]]])seg('room',...a,...b,{label:i?({'Salón':'Dormitorio 1','Comedor':'Dormitorio 2','Estudio':'Vestidor','Cocina':'Baño'})[name]:name})
  }
