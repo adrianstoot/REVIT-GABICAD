@@ -1,6 +1,6 @@
 {
   "engine": "Agente determinista y ejecutor de herramientas, sin inferencia LLM",
-  "tools": 92,
+  "tools": 93,
   "total": 100,
   "passed": 100,
   "results": [

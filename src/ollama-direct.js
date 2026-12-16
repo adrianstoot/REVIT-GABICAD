@@ -55,6 +55,9 @@ export function selectCompactTools(allTools,msgs,plannedTool){
  if(!hasImgs&&(/^(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|hi|hello|que tal|saludos|gracias|muchas gracias|ok|vale|perfecto|genial|adios|hasta luego|quien eres|que puedes hacer( en gabi(cad)?)?)$/.test(cleanGreet)||isOffTopic(singleLow))){
   return []
  }
+ if(!hasImgs&&(/\b(toma el control|recorrido|tour|tutorial|guiame|no se usar|como uso el programa|como se usa el programa)\b/.test(singleLow)||/\b(para|deten|cierra|termina)\b.*\b(recorrido|tour|tutorial)\b/.test(singleLow))){
+  return allTools.filter(t=>['start_interactive_tour','control_ui'].includes(t.name))
+ }
  if(!hasImgs&&/\b(llevame|enfoca|acercame|haz zoom|zoom a|zoom en|muestrame de cerca|selecciona y acerca|vuelve a encuadrar|encuadra todo|centra la camara)\b/.test(singleLow)){
   return allTools.filter(t=>['focus_element','control_section_and_visibility'].includes(t.name))
  }
@@ -130,11 +133,11 @@ export function selectCompactTools(allTools,msgs,plannedTool){
  if(!hasImgs&&/\b(quita|quitar|elimina|eliminar|borra|borrar|suprime|suprimir|remueve)\b/.test(singleLow)&&!/aislamiento|caja de seccion|recorrido|tour/.test(singleLow)){
   return allTools.filter(t=>['query_elements','delete_elements','clear_project_canvas'].includes(t.name))
  }
- if(!hasImgs&&/\b(crea|anade|dibuja)\b.*\b(muro|pilar|viga|puerta|ventana|escalera|cubierta|tejado|suelo|forjado)\b/.test(singleLow)&&!/donde esta|boton|como se/.test(singleLow)){
+ if(!hasImgs&&(/\b(saca|pon|crea|anade|dibuja|haz|coloca)\b.*\b(muro|pilar|viga|puerta|ventana|escalera|cubierta|tejado|suelo|forjado)\b/.test(singleLow)&&!/donde esta|boton|como se/.test(singleLow))){
   return allTools.filter(t=>['create_elements','query_elements'].includes(t.name))
  }
  const hasCoords=/\[\s*-?\d|\bx\s*=|\bz\s*=|\d+\s*(m|metros|cm|mm|grados|°)/.test(singleLow)
- if(!hasImgs&&!hasCoords&&(/^(quiero\s+(medir|acotar|poner|anadir|crear|dibujar|hacer)\b|donde esta el boton|ensename donde esta|abre la pestana)/.test(cleanGreet))){
+ if(!hasImgs&&!hasCoords&&(/^(quiero\s+(medir|acotar|poner|anadir|crear|dibujar|hacer)\b|medir|acotar|donde esta el boton|ensename donde esta|abre la pestana)/.test(cleanGreet))){
   return allTools.filter(t=>['control_ui','start_interactive_tour'].includes(t.name))
  }
  if(!hasImgs&&/^(como\s+(se\s+)?(hace|hacen|creo|crea|configura|funciona|trabaja|exporto|exporta|comprueba|genera|anade|dibuja)|cuales son los atajos|que es la relacion ventana)/.test(cleanGreet)){

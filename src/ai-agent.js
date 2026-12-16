@@ -1070,7 +1070,7 @@ async function runAutonomousLocalAgent(prompt,config,ctx,onStep){
   const r=await callTool('start_interactive_tour',{mode:'stop'},'Deteniendo recorrido guiado')
   return {ok:r.ok,reply:'Recorrido guiado detenido. Puedes pedir otro cuando quieras.',trace,providerUsed:'GABI local'}
  }
- if(/(toma el control|recorrido|tour|tutorial|gu[ií]ame|no s[eé] usar|ens[eé][ñn]ame.*(botones|programa|gabi|funcionalidades|interfaz))/.test(low)){
+ if(/(toma el control|recorrido|tour|tutorial|gu[ií]ame|no s[eé] usar|c[oó]mo (uso|se usa|funciona|empiezo|manejo).*(programa|gabi|software|esto)|ens[eé][ñn]ame.*(botones|programa|gabi|funcionalidades|interfaz))/.test(low)){
   const tabHit=/pesta[ñn]a\s+([a-záéíóúñ ]+)/i.exec(prompt)?.[1]?.trim()
   const resolved=tabHit?resolveTabName(tabHit):null
   const mode=resolved?'tab':/r[aá]pid|breve|resumen/.test(low)?'quick':'full'
@@ -1082,6 +1082,10 @@ async function runAutonomousLocalAgent(prompt,config,ctx,onStep){
     :(r.error||'No se pudo iniciar el recorrido.'),
    trace,providerUsed:'GABI local'
   }
+ }
+ if(/^(medir|acotar|cota|regla|dimensionar|materiales|visibilidad|atajos|unidades|renderizar|exportar|imprimir)$/.test(trimmedLow)){
+  const r=await callTool('control_ui',{find:trimmedLow},`Localizando y marcando el botón «${trimmedLow}» en la cinta`)
+  return {ok:r.ok,reply:r.ok?'Te he marcado el botón con un recuadro azul en la pestaña **'+r.activeTab+'**. '+(r.actions||[]).join(' · '):r.error,trace,providerUsed:'GABI local'}
  }
  if(/(quiero|necesito|d[oó]nde est[aá]|d[oó]nde (se )?(pulsa|hago|encuentro)|se[ñn]ala|marca|indica).*(medir|medici|acotar|cota|forjado|losa|muro|puerta|ventana|pilar|viga|suelo|cubierta|tejado|escalera|habitaci|nivel|conducto|tuber|rociador|luminaria|texto|etiquet|secci|3d|plano|tabla|material|unidad|visibilidad|render|mover|copiar|rotar|alinear|borrar|ifc|ids|presupuesto|dynamo|colisi)/.test(low)&&!/^(crea|a[ñn]ade|dibuja)\s/.test(low)){
   const term=low.replace(/^.*?(quiero|necesito|d[oó]nde est[aá]( el bot[oó]n de)?|se[ñn]ala|marca|indica)\s*/,'')
@@ -1152,9 +1156,10 @@ async function runAutonomousLocalAgent(prompt,config,ctx,onStep){
  const elemsToCreate=[]
  const wantStair=/escaler|stair|n[uú]cleo/.test(low)
  const wantCurtain=/muro\s*cortina|curtain|fachada\s*(acristal|vidrio|sur|norte|este|oeste)/.test(low)
- const wantPlainWall=!wantCurtain&&/(crea|añade|dibuja|add|create).*muro|muro\s+de\s+\d/.test(low)
- const wantColumn=/(crea|añade|add|create).*pilar|column/.test(low)
- const wantRoof=/cubierta.*aguas|pitched.*roof|tejado/.test(low)
+ const wantPlainWall=!wantCurtain&&/(crea|a[ñn]ade|dibuja|saca|pon|haz|mete|coloca|genera|construye|add|create).*muro|muro\s+de\s+\d/.test(low)
+ const wantColumn=/(crea|a[ñn]ade|saca|pon|haz|coloca|add|create).*pilar|column/.test(low)
+ const wantFloor=/(crea|a[ñn]ade|saca|pon|haz|coloca|genera).*(forjado|suelo|losa)/.test(low)
+ const wantRoof=/cubierta.*aguas|pitched.*roof|tejado|(crea|a[ñn]ade|saca|pon|haz).*cubierta/.test(low)
 
  if(wantStair||wantCurtain){
   await callTool('query_elements',{category:'wall',level:targetLevel,limit:20},'Consultando muros existentes en el nivel objetivo')
@@ -1199,6 +1204,10 @@ async function runAutonomousLocalAgent(prompt,config,ctx,onStep){
 
  if(wantColumn){
   elemsToCreate.push({k:'column',l:targetLevel,a:[0,+(b.maxZ+2.0).toFixed(2)],w:.35,h:3.3,mat:'Hormigón',type:'Pilar [IA] 350×350'})
+ }
+
+ if(wantFloor){
+  elemsToCreate.push({k:'floor',l:targetLevel,a:[-5,-4],b:[5,4],h:.25,off:0,mat:'Hormigón',type:'Forjado [IA] 250 mm'})
  }
 
  if(wantRoof){

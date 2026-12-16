@@ -533,7 +533,24 @@ export function renderAssistantDock(pane,d,S,ctx){
    if(curCfg.provider==='ollama'&&!curCfg.endpoint){
     provSel.value='auto';modInp.value='local-planner';persistCfg(false)
    }
-   if(interactive)ctx.toast('No se detectó Ollama en 127.0.0.1:11434. Si está instalado, ejecuta setx OLLAMA_ORIGINS "*" y reinicia Ollama.')
+   if(badge&&!pane.querySelector('#aiGpuBtn')){
+    const btn=document.createElement('button')
+    btn.type='button';btn.id='aiGpuBtn'
+    btn.title='Conectar con Ollama instalado en tu PC (pulsa Permitir si Edge/Chrome pide permiso de red local)'
+    btn.style.cssText='background:#7048e8;color:#fff;border-color:#7048e8;font-weight:700;font-size:10px;padding:1px 6px'
+    btn.textContent='⚡ Ollama'
+    btn.onclick=async()=>{
+     btn.disabled=true;btn.textContent='…'
+     try{
+      const nextSt=await fetchServerStatus(true)
+      applyBackendStatus(nextSt,true)
+     }finally{
+      if(btn.isConnected){btn.disabled=false;btn.textContent='⚡ Ollama'}
+     }
+    }
+    badge.before(btn)
+   }
+   if(interactive)ctx.toast('Edge/Chrome bloqueó Ollama (127.0.0.1:11434). Pulsa el icono 🔒 junto a la URL → Permisos → Red local → Permitir, y pulsa ⚡ Ollama.')
   }
   if(st.providers.gemini)ready.push('Gemini ✓')
   if(st.providers.openai)ready.push('OpenAI ✓')
