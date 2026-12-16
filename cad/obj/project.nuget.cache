@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "VqFAKYHuBfk=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Adrian\\Downloads\\REVIT\\GABI-Web\\cad\\GabiCad.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Adrian\\.nuget\\packages\\acadsharp\\3.8.67\\acadsharp.3.8.67.nupkg.sha512"
+  ],
+  "logs": []
+}

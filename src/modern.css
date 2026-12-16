@@ -1,0 +1,164 @@
+/* Measurements in device-independent pixels at 100% Windows scaling. */
+body:not(.classic){
+ --r27:#f5f5f5;--t27:#d9d9d9;--line27:#e2e2e2;--ctx27:#e9efe2;
+ --hover27:#deeff9;--hot27:#c5e5f7;--edge27:#85c9f3;--green27:#8bb739;
+ --ui:1;--panel:#f3f3f3;--band:#e5e5e5;--border:#bbb;--sub:#585858;
+}
+body.charcoal:not(.classic){--t27:#595959}
+body.dark:not(.classic){
+ --r27:#303a47;--t27:#1d2732;--line27:#424c58;--ctx27:#303f3c;--green27:#549451;--edge27:#6bafd9;
+ --hover27:#415c73;--hot27:#335d7e;--band:#252d39;--border:#47515e;--sub:#c0c6d0;--panel:#2b333e;
+}
+body.stackedDock{--leftDefault:clamp(265px,20vw,390px)}
+body.stackedDock #dock{width:var(--leftWidth,var(--leftDefault))}
+.stackedDock #dock:not(.one){display:grid;grid-template-columns:100%;grid-template-rows:minmax(0,var(--split)) 4px minmax(0,1fr)}
+.stackedDock #dock.one #browser{flex:1}
+.stackedDock #browser,.stackedDock #splitY{width:100%}
+.stackedDock #splitY{height:4px;cursor:row-resize;border-width:1px 0}
+body:not(.classic) :is(#dock,#browser,.treeLine){font-size:12px}
+body:not(.classic) :is(#properties,#browser,#fab) .bar{background:var(--t27);height:22px;border-bottom:1px solid var(--border);padding-left:4px}
+body.charcoal:not(.classic) :is(#properties,#browser,#fab) .bar{color:white}
+body:not(.classic) .bar button{font:17px Arial;color:var(--sub)}
+body:not(.classic) .field{grid-template-columns:50% minmax(0,1fr) 13px;border-bottom:1px solid var(--line);height:20px;line-height:19px}
+body:not(.classic) .field>*{min-width:0;border-right:1px solid var(--line);padding-left:5px}
+body:not(.classic) #propGrid{overflow-x:hidden}
+body:not(.classic) #typeSelect{background:var(--field);gap:6px;border-color:var(--line)}
+body:not(.classic) .thumb{border-color:transparent}
+body:not(.classic) .treeLine{height:20px;gap:6px}
+body:not(.classic) #propGrid summary{line-height:21px}
+body:not(.classic) #views{height:22px;border-top:1px solid var(--border);background:var(--head)}
+body:not(.classic) .viewtab{font-size:12px;min-width:84px;gap:6px}
+body:not(.classic) .viewtab.active{border-top:1px solid var(--field)}
+body:not(.classic) #status{height:23px;background:var(--head)}
+body:not(.classic) #title,body:not(.classic) #tabs{background:var(--t27)}
+body:not(.classic) #title{height:26px;padding:0;gap:0;justify-content:flex-start}
+body:not(.classic) #title .brand{width:24px;padding:0;margin:0;height:24px}
+body:not(.classic) #title button{padding:0 3px;border-radius:0;height:22px}
+body:not(.classic) #title [data-c=home]{margin-right:5px}
+body:not(.classic) #title .ico.pixel,body:not(.classic) #quickbar .ico.pixel{filter:none}
+body:not(.classic) #windowtitle{max-width:calc(100vw - 940px);font:12px "Segoe UI";left:50%;position:absolute;transform:translateX(-50%);pointer-events:none}
+body:not(.classic) #infocenter{margin-left:auto;justify-content:end}
+body:not(.classic) #infocenter button[data-c=info] span{min-width:74px;max-width:114px;overflow:hidden;text-overflow:ellipsis;text-align:left}
+body:not(.classic) #infocenter .sys{height:26px;width:28px;font-size:16px}
+body:not(.classic) #title .qarr,body:not(.classic) #quickbar .qarr{width:10px;padding:0;min-width:10px;font-size:8px}
+body:not(.classic) :is(.qtop,#quickbar) .divider{height:18px;margin:0 3px}
+body:not(.classic) #quickbar{height:25px;padding:0 5px;background:var(--r27)}
+body:not(.classic) #title .customize i{box-shadow:0 -4px 0 -1px currentColor}
+body:not(.classic) #tabs{height:23px;align-items:flex-end;scrollbar-width:none;overflow-y:hidden}
+body:not(.classic) #tabs button{padding:0 9px;font:12px "Segoe UI";height:21px;line-height:20px}
+body:not(.classic) #tabs .file{padding:0 13px;background:#287db7;margin-right:3px}
+body:not(.classic) #tabs .file:hover{background:#3398d8}
+body:not(.classic) #tabs .active{background:var(--r27);border-color:var(--r27)}
+body:not(.classic) #tabs .context{background:var(--green27);border-color:var(--green27);color:var(--fg)}
+body:not(.classic) #tabs .minimize{padding:0 2px;margin-left:17px}
+body:not(.classic) #tabs .minimize b{font:10px/8px Arial;display:block;width:15px;height:9px;border:1px solid currentColor;border-radius:3px}
+body:not(.classic) #tabs .qarr{padding:0 1px}
+body:not(.classic) button>i:not(.divider,.next){border-top:4px solid currentColor;border-left:4px solid transparent;border-right:4px solid transparent;display:inline-block;opacity:.85}
+body:not(.classic) :is(#title,#tabs,#quickbar,.unit.large) button>i:not(.divider){border-width:3px 3px 0}
+body:not(.classic) #ribbon{background:var(--r27);height:96px;align-items:stretch;overflow:auto hidden;scrollbar-width:none;font:12px "Segoe UI";border-bottom:1px solid var(--line);flex:none}
+body:not(.classic) #ribbon.context{background:var(--ctx27);box-shadow:inset 0 2px var(--green27)}
+body:not(.classic) #options{display:none}
+.group27{height:95px;flex:none;display:flex;flex-direction:column;background:var(--r27);border-right:1px solid var(--line27);padding:3px 2px 0;align-items:stretch;position:relative}
+.context .group27{border-top:2px solid var(--green27);padding-top:1px}
+.group27 .row27{display:flex;justify-content:center;align-items:stretch;flex:none;height:72px}
+.group27 .foot27{height:20px;line-height:19px;text-align:center;padding:0 4px;white-space:nowrap;position:relative;margin:0 -2px;font-size:12px}
+.group27 .foot27 button{gap:6px;width:100%;padding:0;height:19px;vertical-align:top}
+.group27 .foot27:has(.launch){padding-inline:13px}
+.group27 .foot27 .launch{position:absolute;right:0;bottom:1px;padding:0;width:14px;height:15px;font-size:11px}
+.group27.contextual{background:var(--ctx27);border-right-color:transparent}
+.group27.contextual .row27{background:var(--r27)}
+.group27 .col27{display:flex;flex-direction:column;justify-content:center}
+.group27 .unit{display:flex;border:1px solid transparent;align-items:stretch;min-width:0;position:relative;flex:none}
+.group27 .unit.large{flex-direction:column;align-items:stretch}
+.group27 .unit>button{padding:0;gap:0;line-height:15px;flex:1;justify-content:flex-start;align-items:center;border:0}
+.group27 .unit.large>button:first-child{flex-direction:column;padding:2px 0 0;gap:3px}
+.group27 .unit.large.divided>button:first-child{flex:0 0 auto}
+.group27 .unit.large>button.drop{justify-content:center;align-items:flex-start;flex:1;padding-top:3px;min-height:4px}
+.group27 .unit.large.divided:has(br)>button.drop{position:absolute;bottom:0;right:0;width:13px;height:16px;justify-content:flex-end;padding-right:2px}
+.group27 .unit.pair{height:36px;width:40px}
+.group27 .unit.square{width:24px;height:24px}
+.group27 .unit:is(.pair,.square)>button{justify-content:center}
+.group27 .unit:is(.pair,.square).divided{width:50px}
+.group27 .unit.square.divided{width:35px}
+.group27 .unit.small{height:24px}
+.group27 .unit.small>button{padding:0 5px 0 3px;gap:5px}
+.group27 .unit:not(.large)>button.drop{flex:0 0 13px;padding:0;justify-content:center}
+.group27 .unit.large button span{display:block;white-space:nowrap;line-height:15px;text-align:center}
+.group27 .unit button:disabled{opacity:.55;filter:grayscale(.4)}
+.group27 .unit.pressed,.group27 .unit:has(>button:focus-visible),.group27 .unit:hover:has(>button:enabled){background:var(--hover27);border-color:var(--edge27)}
+.group27 .unit>button:enabled:hover{background:none}
+.group27 .unit.divided>button:enabled:hover,.group27 .unit>button:enabled:active{background:var(--hot27)}
+.group27 .unit.divided:hover>.drop{box-shadow:inset 0 1px var(--edge27)}
+.group27 .unit.divided:not(.large):hover>.drop{box-shadow:inset 1px 0 var(--edge27)}
+.group27[data-panel="Seleccionar"]{padding-inline:6px}
+.group27[data-panel="Seleccionar"] .foot27{margin:0 -6px;padding:0}
+.group27[data-panel="Seleccionar"] .foot27 button{gap:3px}
+.group27[data-panel="Seleccionar"] .unit.large>button:first-child{gap:3px}
+.group27[data-panel="Dibujar"] .unit.square{width:22px}
+.group27[data-panel="Geometría"] .unit.small>button{padding-right:7px}
+.group27[data-panel="Geometría"] .unit.small>button:after{content:'';margin-left:3px;border-top:3px solid currentColor;border-inline:3px solid transparent}
+.group27[data-panel="Propiedades"] .unit{margin:auto}
+.group27[data-panel="Propiedades"] .foot27{padding-inline:2px}
+.group27 .fold{justify-content:flex-start;flex-direction:column;gap:5px;height:90px;padding:7px 4px 2px;line-height:15px}
+.group27 .fold .ico{background:var(--field);outline:1px solid var(--line);padding:1px}
+.group27 .toolInputs{display:grid;grid-template-rows:repeat(3,24px);grid-auto-flow:column;align-content:center;gap:0 6px;padding:0 6px}
+.group27 label{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.group27 .workset{flex-direction:column;align-items:flex-start;padding:4px 3px}
+.workset select{width:176px}
+.group27 .toolInputs label{justify-content:space-between}
+.group27 .heightChoices{align-self:center;display:grid;gap:2px;margin-inline:7px}
+.group27 .heightChoices select,.group27 .heightChoices input{width:169px;line-height:18px;height:22px;border:1px solid var(--line)}
+.toolInputs input:not([type=checkbox]){width:60px}
+.toolInputs select{max-width:165px}
+body:not(.classic) #popup{border:1px solid var(--border);box-shadow:2px 3px 7px #0003}
+body:not(.classic) #popup .entry{display:flex;justify-content:flex-start;min-height:26px;gap:9px;padding:3px 11px 3px 5px}
+body:not(.classic) #popup.gallery .entry{min-height:41px;padding:3px 12px 3px 5px;gap:10px;min-width:224px}
+body:not(.classic) #popup.gallery .entry .ico{width:32px;height:32px}
+#popup.panelMenu{padding:0;min-width:0;max-width:99vw}
+body:not(.classic) #backstage{grid-template-columns:197px 350px;grid-template-rows:minmax(358px,min(61vh,510px)) 40px}
+body:not(.classic) #backstage .fileItems{padding:4px;background:var(--r27)}
+body:not(.classic) #backstage .fileItems>button{height:50px;font-size:12px;border:1px solid transparent;padding:2px 8px;gap:14px}
+body:not(.classic) #backstage button.highlight,body:not(.classic) #backstage .fileItems button:hover{border-color:var(--edge27);background:var(--hover27)}
+#backstage .next{margin-left:auto;display:grid;width:29px;height:44px;place-items:center}
+#backstage .next:hover{background:var(--hot27)}
+#backstage .next:after{content:"";border-block:4px solid transparent;border-left:4px solid currentColor}
+#recentFiles{overflow:auto}
+#recentFiles button span{overflow:hidden;text-overflow:ellipsis}
+body:not(.classic) #backstage .fileBottom button{font-size:12px;padding:3px 10px;background:var(--field);height:26px}
+body:not(.classic) #backstage .fileBottom button:hover{background:var(--hover27)}
+.fileBottom .ico{width:16px;height:16px}
+body:not(.classic) #popup:has(#backstage){max-height:calc(100vh - 55px)}
+body.dark:not(.classic) #title .pixel,body.charcoal:not(.classic) #title .pixel,body.dark:not(.classic) #quickbar .pixel{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+@media(max-width:1440px){
+ body:not(.classic) #windowtitle{max-width:calc(100vw - 960px);left:54%}
+ body:not(.classic) #title:has(#commandQuery) #windowtitle{max-width:calc(100vw - 1100px);left:50%}
+}
+@media(max-width:1250px){
+ body:not(.classic) #tabs button{padding-inline:6px}
+ body:not(.classic) #title #windowtitle{position:static;transform:none;max-width:none;flex:1;text-align:center}
+ body:not(.classic) #infocenter button[data-c=info] span{display:none}
+ body:not(.classic) #title .qtop button{padding-inline:1px}
+ body:not(.classic) #title .qtop{overflow:hidden;flex-shrink:1}
+}
+@media(max-width:1110px){
+ body:not(.classic) #tabs button{padding-inline:4px}
+ body:not(.classic) #tabs .minimize{margin-left:3px}
+ .group27 .heightChoices :is(select,input){width:106px}
+}
+@media(max-width:995px){body:not(.classic) #tabs button{padding-inline:3px;font-size:11.5px}}
+@media print{body.stackedDock #dock{display:none!important}}
+
+body:not(.classic) #recentFiles button{height:37px;gap:12px;padding:4px 5px}
+body:not(.classic) #recentFiles button .next{height:28px}
+#fileSub{position:fixed;min-width:190px;background:var(--field);padding:3px;border:1px solid var(--border);box-shadow:2px 3px 7px #0003}
+#fileSub button{display:flex;align-items:center;width:100%;height:34px;padding:3px 8px;gap:10px;justify-content:start}
+#fileSub button .ico{width:18px;height:18px}
+#fileSub button:disabled,#backstage button:disabled{opacity:.55;filter:grayscale(.4)}
+body:not(.classic) #ribbon[data-presentation=titles]{height:25px}
+body:not(.classic) #ribbon[data-presentation=buttons]{height:66px}
+#ribbon:is([data-presentation=titles],[data-presentation=buttons]) .group27{height:100%;padding:0 2px}
+#ribbon[data-presentation=titles] .fold{height:100%;flex-direction:row;align-items:center;padding:0 5px}
+#ribbon[data-presentation=titles] .fold .ico{display:none}
+#ribbon[data-presentation=titles] .fold span{white-space:nowrap;font-size:12px}
+#ribbon[data-presentation=buttons] .fold{height:100%;gap:3px;padding:3px}
+#ribbon[data-presentation=buttons] .fold span{line-height:13px;font-size:12px}

@@ -1,0 +1,16 @@
+C:\Users\Adrian\Downloads\REVIT\GABI-Web\local-models\cad\GabiCad.exe
+C:\Users\Adrian\Downloads\REVIT\GABI-Web\local-models\cad\GabiCad.deps.json
+C:\Users\Adrian\Downloads\REVIT\GABI-Web\local-models\cad\GabiCad.runtimeconfig.json
+C:\Users\Adrian\Downloads\REVIT\GABI-Web\local-models\cad\GabiCad.dll
+C:\Users\Adrian\Downloads\REVIT\GABI-Web\local-models\cad\GabiCad.pdb
+C:\Users\Adrian\Downloads\REVIT\GABI-Web\cad\obj\Release\net10.0\GabiCad.csproj.AssemblyReference.cache
+C:\Users\Adrian\Downloads\REVIT\GABI-Web\cad\obj\Release\net10.0\GabiCad.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Adrian\Downloads\REVIT\GABI-Web\cad\obj\Release\net10.0\GabiCad.AssemblyInfoInputs.cache
+C:\Users\Adrian\Downloads\REVIT\GABI-Web\cad\obj\Release\net10.0\GabiCad.AssemblyInfo.cs
+C:\Users\Adrian\Downloads\REVIT\GABI-Web\cad\obj\Release\net10.0\GabiCad.csproj.CoreCompileInputs.cache
+C:\Users\Adrian\Downloads\REVIT\GABI-Web\cad\obj\Release\net10.0\GabiCad.csproj.Up2Date
+C:\Users\Adrian\Downloads\REVIT\GABI-Web\cad\obj\Release\net10.0\GabiCad.dll
+C:\Users\Adrian\Downloads\REVIT\GABI-Web\cad\obj\Release\net10.0\refint\GabiCad.dll
+C:\Users\Adrian\Downloads\REVIT\GABI-Web\cad\obj\Release\net10.0\GabiCad.pdb
+C:\Users\Adrian\Downloads\REVIT\GABI-Web\cad\obj\Release\net10.0\GabiCad.genruntimeconfig.cache
+C:\Users\Adrian\Downloads\REVIT\GABI-Web\cad\obj\Release\net10.0\ref\GabiCad.dll

@@ -1,0 +1,70 @@
+import {launch} from './preview.mjs'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+process.env.W='1660';process.env.H='950'
+const {browser,page:p,shot,errors}=await launch()
+const out='output/playwright/'
+p.setDefaultTimeout(7500)
+try{
+ await p.goto('http://127.0.0.1:48727/')
+ const open=async key=>{
+  if(await p.locator('#modal[open]').count())await p.locator('#modal [data-dismiss]').last().click()
+  await p.locator('#tabs').getByText('Complementos',{exact:true}).first().click()
+  await p.locator('[data-c="'+key+'"]:visible').first().click()
+ }
+ const download=async(sel,name)=>{
+  const [dl]=await Promise.all([p.waitForEvent('download',{timeout:24000}),p.click(sel)])
+  await dl.saveAs(out+name);assert.ok(fs.statSync(out+name).size>90)
+ }
+ await open('estimateBC3')
+ await p.locator('.price').first().fill('123.45')
+ await download('#exportBC3','Presupuesto.bc3')
+ await shot('presupuesto')
+ await p.locator('.price').first().fill('0')
+ await p.locator('#bankFile').setInputFiles(out+'Presupuesto.bc3')
+ await p.click('#matchBank')
+ assert.equal(Number(await p.locator('.price').first().inputValue()),123.45)
+ await download('#costBook','Mediciones.xlsx')
+ await p.click('#modal .primary')
+ await open('estimateBC3')
+ assert.ok((await p.locator('.bankSource').first().innerText()).includes('.'))
+ await shot('banco')
+ await open('auditIDS')
+ await download('#getIFC','Inicial.ifc')
+ await p.click('#testIDS')
+ await p.waitForSelector('#reportIDS:enabled',{timeout:25000})
+ console.log(await p.innerText('.workState'))
+ await shot('auditoria')
+ const n=await p.locator('[data-fix]').count()
+ assert.ok(n>0)
+ await p.locator('[data-fix]').evaluateAll(nodes=>nodes.forEach(x=>x.checked=true))
+ await p.click('#fixIDS')
+ await p.waitForFunction(()=>document.querySelector('.workState')?.textContent.includes('1/1 especificaciones'),null,{timeout:25000})
+ console.log(await p.innerText('.workState'))
+ assert.equal(await p.locator('[data-fix]').count(),0)
+ await download('#getIFC','Verificado.ifc')
+ await open('axisIFC')
+ await download('#getAxis','Eje.ifc')
+ await open('solidOC')
+ await p.click('#generateOC')
+ await p.waitForFunction(()=>!document.querySelector('#generateOC').disabled,null,{timeout:30000})
+ console.log(await p.innerText('#ocState'))
+ assert.match(await p.innerText('#ocState'),/Volumen bruto/)
+ await shot('perfil')
+ await p.fill('#innerAngle','1')
+ await p.fill('#outerAngle','0.5')
+ await p.click('#generateOC')
+ await p.waitForFunction(()=>!document.querySelector('#generateOC').disabled,null,{timeout:30000})
+ assert.match(await p.innerText('#ocState'),/Volumen bruto/)
+ console.log(await p.innerText('#ocState'))
+ await shot('conico')
+ await download('#frontOC','Alzado.svg')
+ await download('#stepOC','Muro.step')
+ await p.click('#modal .primary')
+ await p.waitForTimeout(500)
+ await shot('solido')
+ assert.equal(errors.length,0)
+ console.log('Entrega BIM correcta')
+} catch(err){
+ console.error((await p.locator('#modal').innerText()).slice(0,600));await shot('fallo-entrega');throw err
+}finally{await browser.close()}

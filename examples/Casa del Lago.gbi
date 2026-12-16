@@ -1,0 +1,4001 @@
+{
+  "format": "GABI/1",
+  "name": "Casa del Lago",
+  "seq": 1216,
+  "levels": [
+    {
+      "name": "Nivel 1",
+      "y": 0
+    },
+    {
+      "name": "Nivel 2",
+      "y": 3.3
+    },
+    {
+      "name": "Cubierta",
+      "y": 6.6
+    }
+  ],
+  "items": [
+    {
+      "k": "site",
+      "l": 0,
+      "type": "Terreno vegetal",
+      "w": 0,
+      "h": 0.45,
+      "off": -0.75,
+      "mat": "Césped",
+      "a": [
+        -11.4,
+        -7.7
+      ],
+      "b": [
+        11.4,
+        8.5
+      ],
+      "id": 1001
+    },
+    {
+      "k": "floor",
+      "l": 0,
+      "type": "Terraza · Losas",
+      "w": 0,
+      "h": 0.29,
+      "off": -0.3,
+      "mat": "Arena",
+      "a": [
+        -8.85,
+        -5.3
+      ],
+      "b": [
+        8.95,
+        6.6
+      ],
+      "id": 1002
+    },
+    {
+      "k": "floor",
+      "l": 0,
+      "type": "Forjado de hormigón",
+      "w": 0,
+      "h": 0.15,
+      "off": -0.3,
+      "mat": "Piedra",
+      "a": [
+        -8.85,
+        6.6
+      ],
+      "b": [
+        -2.05,
+        6.95
+      ],
+      "id": 1003
+    },
+    {
+      "k": "floor",
+      "l": 0,
+      "type": "Forjado de hormigón",
+      "w": 0,
+      "h": 0.15,
+      "off": -0.3,
+      "mat": "Piedra",
+      "a": [
+        -2.05,
+        6.6
+      ],
+      "b": [
+        8.95,
+        6.95
+      ],
+      "id": 1004
+    },
+    {
+      "k": "shaft",
+      "l": 0,
+      "type": "Hueco piscina",
+      "w": 0,
+      "h": 0.38,
+      "off": -0.28,
+      "mat": "Hormigón",
+      "a": [
+        -0.55,
+        4.35
+      ],
+      "b": [
+        8.35,
+        6.49
+      ],
+      "id": 1005
+    },
+    {
+      "k": "pool",
+      "l": 0,
+      "type": "Vaso rectangular",
+      "w": 0,
+      "h": 0.24,
+      "off": -0.25,
+      "mat": "Agua",
+      "a": [
+        -0.55,
+        4.35
+      ],
+      "b": [
+        8.35,
+        6.49
+      ],
+      "id": 1006
+    },
+    {
+      "k": "floor",
+      "l": 0,
+      "type": "Losa de jardín",
+      "w": 0,
+      "h": 0.07,
+      "off": -0.3,
+      "mat": "Hormigón",
+      "a": [
+        9.05,
+        -2.3
+      ],
+      "b": [
+        10.38,
+        -1.11
+      ],
+      "id": 1007
+    },
+    {
+      "k": "floor",
+      "l": 0,
+      "type": "Losa de jardín",
+      "w": 0,
+      "h": 0.07,
+      "off": -0.3,
+      "mat": "Hormigón",
+      "a": [
+        9.05,
+        -0.9499999999999997
+      ],
+      "b": [
+        10.38,
+        0.24
+      ],
+      "id": 1008
+    },
+    {
+      "k": "floor",
+      "l": 0,
+      "type": "Losa de jardín",
+      "w": 0,
+      "h": 0.07,
+      "off": -0.3,
+      "mat": "Hormigón",
+      "a": [
+        9.05,
+        0.40000000000000036
+      ],
+      "b": [
+        10.38,
+        1.59
+      ],
+      "id": 1009
+    },
+    {
+      "k": "floor",
+      "l": 0,
+      "type": "Losa de jardín",
+      "w": 0,
+      "h": 0.07,
+      "off": -0.3,
+      "mat": "Hormigón",
+      "a": [
+        9.05,
+        1.7500000000000009
+      ],
+      "b": [
+        10.38,
+        2.9400000000000004
+      ],
+      "id": 1010
+    },
+    {
+      "k": "floor",
+      "l": 0,
+      "type": "Losa de jardín",
+      "w": 0,
+      "h": 0.07,
+      "off": -0.3,
+      "mat": "Hormigón",
+      "a": [
+        9.05,
+        3.1000000000000005
+      ],
+      "b": [
+        10.38,
+        4.29
+      ],
+      "id": 1011
+    },
+    {
+      "k": "tree",
+      "l": 0,
+      "type": "Árbol de hoja caduca",
+      "w": 2.279,
+      "h": 4.3,
+      "off": -0.3,
+      "mat": "Vegetación",
+      "a": [
+        -9.75,
+        -1.4
+      ],
+      "id": 1012
+    },
+    {
+      "k": "tree",
+      "l": 0,
+      "type": "Árbol de hoja caduca",
+      "w": 2.279,
+      "h": 4.3,
+      "off": -0.3,
+      "mat": "Vegetación",
+      "a": [
+        -9.8,
+        5.25
+      ],
+      "id": 1013
+    },
+    {
+      "k": "tree",
+      "l": 0,
+      "type": "Árbol de hoja caduca",
+      "w": 2.7825,
+      "h": 5.25,
+      "off": -0.3,
+      "mat": "Vegetación",
+      "a": [
+        9.22,
+        -5.55
+      ],
+      "id": 1014
+    },
+    {
+      "k": "tree",
+      "l": 0,
+      "type": "Árbol de hoja caduca",
+      "w": 2.014,
+      "h": 3.8,
+      "off": -0.3,
+      "mat": "Vegetación",
+      "a": [
+        -7,
+        -6.25
+      ],
+      "id": 1015
+    },
+    {
+      "k": "plant",
+      "l": 0,
+      "type": "Jardinera lineal",
+      "w": 0.65,
+      "h": 0.55,
+      "off": 0,
+      "mat": "Vegetación",
+      "a": [
+        -8.55,
+        6.16
+      ],
+      "b": [
+        -5.05,
+        6.16
+      ],
+      "id": 1016
+    },
+    {
+      "k": "plant",
+      "l": 0,
+      "type": "Jardinera lineal",
+      "w": 0.65,
+      "h": 0.61,
+      "off": 0,
+      "mat": "Vegetación",
+      "a": [
+        8.55,
+        -4.8
+      ],
+      "b": [
+        8.55,
+        1.1
+      ],
+      "id": 1017
+    },
+    {
+      "k": "floor",
+      "l": 0,
+      "type": "Forjado de hormigón",
+      "w": 0,
+      "h": 0.3,
+      "off": -0.3,
+      "mat": "Hormigón",
+      "a": [
+        -8,
+        -4.5
+      ],
+      "b": [
+        8,
+        3.45
+      ],
+      "id": 1018
+    },
+    {
+      "k": "wall",
+      "l": 0,
+      "type": "Muro básico",
+      "w": 0.2,
+      "h": 3,
+      "off": 0,
+      "mat": "Enlucido blanco",
+      "a": [
+        -7.9,
+        -4.4
+      ],
+      "b": [
+        7.9,
+        -4.4
+      ],
+      "id": 1019,
+      "topLevel": 1,
+      "topOffset": -0.3
+    },
+    {
+      "k": "window",
+      "l": 0,
+      "type": "Ventana fija",
+      "w": 2.45,
+      "h": 1.45,
+      "off": 0.92,
+      "mat": "Vidrio",
+      "host": 1019,
+      "t": 2.4,
+      "a": [
+        -5.5,
+        -4.4
+      ],
+      "rot": 0,
+      "id": 1020
+    },
+    {
+      "k": "window",
+      "l": 0,
+      "type": "Ventana fija",
+      "w": 2.45,
+      "h": 1.45,
+      "off": 0.92,
+      "mat": "Vidrio",
+      "host": 1019,
+      "t": 6.4,
+      "a": [
+        -1.5,
+        -4.4
+      ],
+      "rot": 0,
+      "id": 1021
+    },
+    {
+      "k": "window",
+      "l": 0,
+      "type": "Ventana fija",
+      "w": 2.45,
+      "h": 1.45,
+      "off": 0.92,
+      "mat": "Vidrio",
+      "host": 1019,
+      "t": 10.4,
+      "a": [
+        2.5,
+        -4.4
+      ],
+      "rot": 0,
+      "id": 1022
+    },
+    {
+      "k": "window",
+      "l": 0,
+      "type": "Ventana fija",
+      "w": 2.45,
+      "h": 1.45,
+      "off": 0.92,
+      "mat": "Vidrio",
+      "host": 1019,
+      "t": 13.7,
+      "a": [
+        5.799999999999999,
+        -4.4
+      ],
+      "rot": 0,
+      "id": 1023
+    },
+    {
+      "k": "wall",
+      "l": 0,
+      "type": "Mampostería de piedra",
+      "w": 0.2,
+      "h": 3,
+      "off": 0,
+      "mat": "Piedra",
+      "a": [
+        -7.9,
+        -4.4
+      ],
+      "b": [
+        -7.9,
+        3.4
+      ],
+      "id": 1024,
+      "topLevel": 1,
+      "topOffset": -0.3
+    },
+    {
+      "k": "window",
+      "l": 0,
+      "type": "Ventana fija",
+      "w": 4.3,
+      "h": 1.5,
+      "off": 0.9,
+      "mat": "Vidrio",
+      "host": 1024,
+      "t": 3.7,
+      "a": [
+        -7.9,
+        -0.7000000000000002
+      ],
+      "rot": 1.5707963267948966,
+      "id": 1025
+    },
+    {
+      "k": "wall",
+      "l": 0,
+      "type": "Muro básico",
+      "w": 0.13,
+      "h": 3,
+      "off": 0,
+      "mat": "Enlucido blanco",
+      "a": [
+        -2.3,
+        -4.3
+      ],
+      "b": [
+        -2.3,
+        1.35
+      ],
+      "id": 1026,
+      "topLevel": 1,
+      "topOffset": -0.3
+    },
+    {
+      "k": "wall",
+      "l": 0,
+      "type": "Muro básico",
+      "w": 0.13,
+      "h": 3,
+      "off": 0,
+      "mat": "Enlucido blanco",
+      "a": [
+        2.15,
+        -4.3
+      ],
+      "b": [
+        2.15,
+        1.35
+      ],
+      "id": 1027,
+      "topLevel": 1,
+      "topOffset": -0.3
+    },
+    {
+      "k": "door",
+      "l": 0,
+      "type": "Puerta abatible",
+      "w": 0.93,
+      "h": 2.35,
+      "off": 0,
+      "mat": "Roble",
+      "host": 1027,
+      "t": 3.6,
+      "a": [
+        2.15,
+        -0.6999999999999997
+      ],
+      "rot": 1.5707963267948966,
+      "id": 1028
+    },
+    {
+      "k": "wall",
+      "l": 0,
+      "type": "Muro básico",
+      "w": 0.13,
+      "h": 3,
+      "off": 0,
+      "mat": "Enlucido blanco",
+      "a": [
+        -7.8,
+        -1.55
+      ],
+      "b": [
+        -2.36,
+        -1.55
+      ],
+      "id": 1029,
+      "topLevel": 1,
+      "topOffset": -0.3
+    },
+    {
+      "k": "door",
+      "l": 0,
+      "type": "Puerta abatible",
+      "w": 0.93,
+      "h": 2.35,
+      "off": 0,
+      "mat": "Roble",
+      "host": 1029,
+      "t": 4.53,
+      "a": [
+        -3.2699999999999996,
+        -1.55
+      ],
+      "rot": 0,
+      "id": 1030
+    },
+    {
+      "k": "wall",
+      "l": 0,
+      "type": "Muro básico",
+      "w": 0.13,
+      "h": 3,
+      "off": 0,
+      "mat": "Enlucido blanco",
+      "a": [
+        2.21,
+        -1.55
+      ],
+      "b": [
+        7.8,
+        -1.55
+      ],
+      "id": 1031,
+      "topLevel": 1,
+      "topOffset": -0.3
+    },
+    {
+      "k": "door",
+      "l": 0,
+      "type": "Puerta abatible",
+      "w": 0.93,
+      "h": 2.35,
+      "off": 0,
+      "mat": "Roble",
+      "host": 1031,
+      "t": 1.04,
+      "a": [
+        3.25,
+        -1.55
+      ],
+      "rot": 0,
+      "id": 1032
+    },
+    {
+      "k": "wall",
+      "l": 0,
+      "type": "Muro básico",
+      "w": 0.2,
+      "h": 3,
+      "off": 0,
+      "mat": "Enlucido blanco",
+      "a": [
+        -2.3,
+        1.35
+      ],
+      "b": [
+        -2.3,
+        3.4
+      ],
+      "id": 1033,
+      "topLevel": 1,
+      "topOffset": -0.3
+    },
+    {
+      "k": "door",
+      "l": 0,
+      "type": "Puerta abatible",
+      "w": 0.93,
+      "h": 2.35,
+      "off": 0,
+      "mat": "Roble",
+      "host": 1033,
+      "t": 1.04,
+      "a": [
+        -2.3,
+        2.39
+      ],
+      "rot": 1.5707963267948966,
+      "id": 1034
+    },
+    {
+      "k": "wall",
+      "l": 0,
+      "type": "Muro básico",
+      "w": 0.2,
+      "h": 3,
+      "off": 0,
+      "mat": "Enlucido blanco",
+      "a": [
+        2.15,
+        1.35
+      ],
+      "b": [
+        2.15,
+        3.4
+      ],
+      "id": 1035,
+      "topLevel": 1,
+      "topOffset": -0.3
+    },
+    {
+      "k": "wall",
+      "l": 0,
+      "type": "Mampostería de piedra",
+      "w": 0.2,
+      "h": 3,
+      "off": 0,
+      "mat": "Piedra",
+      "a": [
+        7.9,
+        -4.4
+      ],
+      "b": [
+        7.9,
+        -1.55
+      ],
+      "id": 1036,
+      "topLevel": 1,
+      "topOffset": -0.3
+    },
+    {
+      "k": "glass",
+      "l": 0,
+      "type": "Cristalera exterior",
+      "w": 0.11,
+      "h": 3,
+      "off": 0,
+      "mat": "Vidrio",
+      "a": [
+        7.9,
+        -1.55
+      ],
+      "b": [
+        7.9,
+        3.35
+      ],
+      "id": 1037,
+      "topLevel": 1,
+      "topOffset": -0.3
+    },
+    {
+      "k": "glass",
+      "l": 0,
+      "type": "Cristalera exterior",
+      "w": 0.11,
+      "h": 3,
+      "off": 0,
+      "mat": "Vidrio",
+      "a": [
+        2.15,
+        3.35
+      ],
+      "b": [
+        7.9,
+        3.35
+      ],
+      "id": 1038,
+      "topLevel": 1,
+      "topOffset": -0.3
+    },
+    {
+      "k": "glass",
+      "l": 0,
+      "type": "Cristalera exterior",
+      "w": 0.11,
+      "h": 3,
+      "off": 0,
+      "mat": "Vidrio",
+      "a": [
+        -7.9,
+        3.35
+      ],
+      "b": [
+        -2.3,
+        3.35
+      ],
+      "id": 1039,
+      "topLevel": 1,
+      "topOffset": -0.3
+    },
+    {
+      "k": "wall",
+      "l": 0,
+      "type": "Revestimiento de cedro",
+      "w": 0.2,
+      "h": 3,
+      "off": 0,
+      "mat": "Cedro",
+      "a": [
+        -2.3,
+        3.35
+      ],
+      "b": [
+        -1.12,
+        3.35
+      ],
+      "id": 1040,
+      "topLevel": 1,
+      "topOffset": -0.3
+    },
+    {
+      "k": "wall",
+      "l": 0,
+      "type": "Muro básico",
+      "w": 0.2,
+      "h": 3,
+      "off": 0,
+      "mat": "Grafito",
+      "a": [
+        -1.12,
+        2.85
+      ],
+      "b": [
+        2.15,
+        2.85
+      ],
+      "id": 1041,
+      "topLevel": 1,
+      "topOffset": -0.3
+    },
+    {
+      "k": "door",
+      "l": 0,
+      "type": "Puerta abatible",
+      "w": 1.35,
+      "h": 2.35,
+      "off": 0,
+      "mat": "Roble",
+      "host": 1041,
+      "t": 1.23,
+      "a": [
+        0.10999999999999988,
+        2.85
+      ],
+      "rot": 0,
+      "id": 1042
+    },
+    {
+      "k": "wall",
+      "l": 0,
+      "type": "Revestimiento de cedro",
+      "w": 0.2,
+      "h": 3,
+      "off": 0,
+      "mat": "Cedro",
+      "a": [
+        -1.12,
+        2.85
+      ],
+      "b": [
+        -1.12,
+        3.35
+      ],
+      "id": 1043,
+      "topLevel": 1,
+      "topOffset": -0.3
+    },
+    {
+      "k": "column",
+      "l": 0,
+      "type": "Pilar rectangular",
+      "w": 0.18,
+      "h": 3,
+      "off": 0,
+      "mat": "Grafito",
+      "a": [
+        -7.88,
+        3.96
+      ],
+      "id": 1044,
+      "topLevel": 1,
+      "topOffset": -0.3
+    },
+    {
+      "k": "column",
+      "l": 0,
+      "type": "Pilar rectangular",
+      "w": 0.18,
+      "h": 3,
+      "off": 0,
+      "mat": "Grafito",
+      "a": [
+        -2.3,
+        3.96
+      ],
+      "id": 1045,
+      "topLevel": 1,
+      "topOffset": -0.3
+    },
+    {
+      "k": "column",
+      "l": 0,
+      "type": "Pilar rectangular",
+      "w": 0.18,
+      "h": 3,
+      "off": 0,
+      "mat": "Grafito",
+      "a": [
+        2.15,
+        3.96
+      ],
+      "id": 1046,
+      "topLevel": 1,
+      "topOffset": -0.3
+    },
+    {
+      "k": "column",
+      "l": 0,
+      "type": "Pilar rectangular",
+      "w": 0.18,
+      "h": 3,
+      "off": 0,
+      "mat": "Grafito",
+      "a": [
+        7.89,
+        3.96
+      ],
+      "id": 1047,
+      "topLevel": 1,
+      "topOffset": -0.3
+    },
+    {
+      "k": "stairs",
+      "l": 0,
+      "type": "Tramo recto",
+      "w": 1.12,
+      "h": 3.3,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        -1.6,
+        1.28
+      ],
+      "b": [
+        -1.6,
+        -3.41
+      ],
+      "id": 1048
+    },
+    {
+      "k": "sofa",
+      "l": 0,
+      "type": "Sofá modular",
+      "w": 2.4,
+      "h": 0.78,
+      "off": 0,
+      "mat": "Arena",
+      "a": [
+        -6.1,
+        0.07
+      ],
+      "id": 1049
+    },
+    {
+      "k": "table",
+      "l": 0,
+      "type": "Mesa de comedor",
+      "w": 1.4,
+      "h": 0.5,
+      "off": 0,
+      "mat": "Roble",
+      "a": [
+        -5.8,
+        1.6
+      ],
+      "id": 1050
+    },
+    {
+      "k": "table",
+      "l": 0,
+      "type": "Mesa de comedor",
+      "w": 2.5,
+      "h": 0.78,
+      "off": 0,
+      "mat": "Roble",
+      "a": [
+        5.05,
+        0.8
+      ],
+      "id": 1051
+    },
+    {
+      "k": "room",
+      "l": 0,
+      "type": "Habitación",
+      "w": 0,
+      "h": 3,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        -7.8,
+        -1.49
+      ],
+      "b": [
+        -2.37,
+        3.26
+      ],
+      "label": "Salón",
+      "id": 1052
+    },
+    {
+      "k": "room",
+      "l": 0,
+      "type": "Habitación",
+      "w": 0,
+      "h": 3,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        2.22,
+        -1.49
+      ],
+      "b": [
+        7.8,
+        3.26
+      ],
+      "label": "Comedor",
+      "id": 1053
+    },
+    {
+      "k": "room",
+      "l": 0,
+      "type": "Habitación",
+      "w": 0,
+      "h": 3,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        -7.8,
+        -4.29
+      ],
+      "b": [
+        -2.37,
+        -1.62
+      ],
+      "label": "Estudio",
+      "id": 1054
+    },
+    {
+      "k": "room",
+      "l": 0,
+      "type": "Habitación",
+      "w": 0,
+      "h": 3,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        2.22,
+        -4.29
+      ],
+      "b": [
+        7.8,
+        -1.62
+      ],
+      "label": "Cocina",
+      "id": 1055
+    },
+    {
+      "k": "wall",
+      "l": 1,
+      "type": "Muro básico",
+      "w": 0.2,
+      "h": 3,
+      "off": 0,
+      "mat": "Enlucido blanco",
+      "a": [
+        -7.9,
+        -4.4
+      ],
+      "b": [
+        7.9,
+        -4.4
+      ],
+      "id": 1056,
+      "topLevel": 2,
+      "topOffset": -0.3
+    },
+    {
+      "k": "window",
+      "l": 1,
+      "type": "Ventana fija",
+      "w": 2.45,
+      "h": 1.45,
+      "off": 0.92,
+      "mat": "Vidrio",
+      "host": 1056,
+      "t": 2.4,
+      "a": [
+        -5.5,
+        -4.4
+      ],
+      "rot": 0,
+      "id": 1057
+    },
+    {
+      "k": "window",
+      "l": 1,
+      "type": "Ventana fija",
+      "w": 2.45,
+      "h": 1.45,
+      "off": 0.92,
+      "mat": "Vidrio",
+      "host": 1056,
+      "t": 6.4,
+      "a": [
+        -1.5,
+        -4.4
+      ],
+      "rot": 0,
+      "id": 1058
+    },
+    {
+      "k": "window",
+      "l": 1,
+      "type": "Ventana fija",
+      "w": 2.45,
+      "h": 1.45,
+      "off": 0.92,
+      "mat": "Vidrio",
+      "host": 1056,
+      "t": 10.4,
+      "a": [
+        2.5,
+        -4.4
+      ],
+      "rot": 0,
+      "id": 1059
+    },
+    {
+      "k": "window",
+      "l": 1,
+      "type": "Ventana fija",
+      "w": 2.45,
+      "h": 1.45,
+      "off": 0.92,
+      "mat": "Vidrio",
+      "host": 1056,
+      "t": 13.7,
+      "a": [
+        5.799999999999999,
+        -4.4
+      ],
+      "rot": 0,
+      "id": 1060
+    },
+    {
+      "k": "wall",
+      "l": 1,
+      "type": "Mampostería de piedra",
+      "w": 0.2,
+      "h": 3,
+      "off": 0,
+      "mat": "Piedra",
+      "a": [
+        -7.9,
+        -4.4
+      ],
+      "b": [
+        -7.9,
+        3.4
+      ],
+      "id": 1061,
+      "topLevel": 2,
+      "topOffset": -0.3
+    },
+    {
+      "k": "window",
+      "l": 1,
+      "type": "Ventana fija",
+      "w": 4.3,
+      "h": 1.5,
+      "off": 0.9,
+      "mat": "Vidrio",
+      "host": 1061,
+      "t": 3.7,
+      "a": [
+        -7.9,
+        -0.7000000000000002
+      ],
+      "rot": 1.5707963267948966,
+      "id": 1062
+    },
+    {
+      "k": "wall",
+      "l": 1,
+      "type": "Muro básico",
+      "w": 0.13,
+      "h": 3,
+      "off": 0,
+      "mat": "Enlucido blanco",
+      "a": [
+        -2.3,
+        -4.3
+      ],
+      "b": [
+        -2.3,
+        1.35
+      ],
+      "id": 1063,
+      "topLevel": 2,
+      "topOffset": -0.3
+    },
+    {
+      "k": "wall",
+      "l": 1,
+      "type": "Muro básico",
+      "w": 0.13,
+      "h": 3,
+      "off": 0,
+      "mat": "Enlucido blanco",
+      "a": [
+        2.15,
+        -4.3
+      ],
+      "b": [
+        2.15,
+        1.35
+      ],
+      "id": 1064,
+      "topLevel": 2,
+      "topOffset": -0.3
+    },
+    {
+      "k": "door",
+      "l": 1,
+      "type": "Puerta abatible",
+      "w": 0.93,
+      "h": 2.35,
+      "off": 0,
+      "mat": "Roble",
+      "host": 1064,
+      "t": 3.6,
+      "a": [
+        2.15,
+        -0.6999999999999997
+      ],
+      "rot": 1.5707963267948966,
+      "id": 1065
+    },
+    {
+      "k": "wall",
+      "l": 1,
+      "type": "Muro básico",
+      "w": 0.13,
+      "h": 3,
+      "off": 0,
+      "mat": "Enlucido blanco",
+      "a": [
+        -7.8,
+        -1.55
+      ],
+      "b": [
+        -2.36,
+        -1.55
+      ],
+      "id": 1066,
+      "topLevel": 2,
+      "topOffset": -0.3
+    },
+    {
+      "k": "door",
+      "l": 1,
+      "type": "Puerta abatible",
+      "w": 0.93,
+      "h": 2.35,
+      "off": 0,
+      "mat": "Roble",
+      "host": 1066,
+      "t": 4.53,
+      "a": [
+        -3.2699999999999996,
+        -1.55
+      ],
+      "rot": 0,
+      "id": 1067
+    },
+    {
+      "k": "wall",
+      "l": 1,
+      "type": "Muro básico",
+      "w": 0.13,
+      "h": 3,
+      "off": 0,
+      "mat": "Enlucido blanco",
+      "a": [
+        2.21,
+        -1.55
+      ],
+      "b": [
+        7.8,
+        -1.55
+      ],
+      "id": 1068,
+      "topLevel": 2,
+      "topOffset": -0.3
+    },
+    {
+      "k": "door",
+      "l": 1,
+      "type": "Puerta abatible",
+      "w": 0.93,
+      "h": 2.35,
+      "off": 0,
+      "mat": "Roble",
+      "host": 1068,
+      "t": 1.04,
+      "a": [
+        3.25,
+        -1.55
+      ],
+      "rot": 0,
+      "id": 1069
+    },
+    {
+      "k": "wall",
+      "l": 1,
+      "type": "Muro básico",
+      "w": 0.2,
+      "h": 3,
+      "off": 0,
+      "mat": "Enlucido blanco",
+      "a": [
+        -2.3,
+        1.35
+      ],
+      "b": [
+        -2.3,
+        3.4
+      ],
+      "id": 1070,
+      "topLevel": 2,
+      "topOffset": -0.3
+    },
+    {
+      "k": "door",
+      "l": 1,
+      "type": "Puerta abatible",
+      "w": 0.93,
+      "h": 2.35,
+      "off": 0,
+      "mat": "Roble",
+      "host": 1070,
+      "t": 1.04,
+      "a": [
+        -2.3,
+        2.39
+      ],
+      "rot": 1.5707963267948966,
+      "id": 1071
+    },
+    {
+      "k": "wall",
+      "l": 1,
+      "type": "Muro básico",
+      "w": 0.2,
+      "h": 3,
+      "off": 0,
+      "mat": "Enlucido blanco",
+      "a": [
+        2.15,
+        1.35
+      ],
+      "b": [
+        2.15,
+        3.4
+      ],
+      "id": 1072,
+      "topLevel": 2,
+      "topOffset": -0.3
+    },
+    {
+      "k": "wall",
+      "l": 1,
+      "type": "Revestimiento de cedro",
+      "w": 0.2,
+      "h": 3,
+      "off": 0,
+      "mat": "Cedro",
+      "a": [
+        7.9,
+        -4.4
+      ],
+      "b": [
+        7.9,
+        -0.85
+      ],
+      "id": 1073,
+      "topLevel": 2,
+      "topOffset": -0.3
+    },
+    {
+      "k": "glass",
+      "l": 1,
+      "type": "Cristalera exterior",
+      "w": 0.11,
+      "h": 3,
+      "off": 0,
+      "mat": "Vidrio",
+      "a": [
+        7.9,
+        -0.85
+      ],
+      "b": [
+        7.9,
+        3.35
+      ],
+      "id": 1074,
+      "topLevel": 2,
+      "topOffset": -0.3
+    },
+    {
+      "k": "glass",
+      "l": 1,
+      "type": "Cristalera exterior",
+      "w": 0.11,
+      "h": 3,
+      "off": 0,
+      "mat": "Vidrio",
+      "a": [
+        2.15,
+        3.35
+      ],
+      "b": [
+        7.9,
+        3.35
+      ],
+      "id": 1075,
+      "topLevel": 2,
+      "topOffset": -0.3
+    },
+    {
+      "k": "wall",
+      "l": 1,
+      "type": "Muro básico",
+      "w": 0.2,
+      "h": 3,
+      "off": 0,
+      "mat": "Enlucido blanco",
+      "a": [
+        -7.9,
+        3.4
+      ],
+      "b": [
+        -2.3,
+        3.4
+      ],
+      "id": 1076,
+      "topLevel": 2,
+      "topOffset": -0.3
+    },
+    {
+      "k": "window",
+      "l": 1,
+      "type": "Ventana fija",
+      "w": 4.55,
+      "h": 2.5,
+      "off": 0.1,
+      "mat": "Vidrio",
+      "host": 1076,
+      "t": 2.7,
+      "a": [
+        -5.2,
+        3.4
+      ],
+      "rot": 0,
+      "id": 1077
+    },
+    {
+      "k": "wall",
+      "l": 1,
+      "type": "Revestimiento de cedro",
+      "w": 0.2,
+      "h": 3,
+      "off": 0,
+      "mat": "Cedro",
+      "a": [
+        -2.3,
+        3.4
+      ],
+      "b": [
+        -2.3,
+        4.18
+      ],
+      "id": 1078,
+      "topLevel": 2,
+      "topOffset": -0.3
+    },
+    {
+      "k": "wall",
+      "l": 1,
+      "type": "Revestimiento de cedro",
+      "w": 0.2,
+      "h": 3,
+      "off": 0,
+      "mat": "Cedro",
+      "a": [
+        -2.3,
+        4.18
+      ],
+      "b": [
+        0.48,
+        4.18
+      ],
+      "id": 1079,
+      "topLevel": 2,
+      "topOffset": -0.3
+    },
+    {
+      "k": "wall",
+      "l": 1,
+      "type": "Revestimiento de cedro",
+      "w": 0.2,
+      "h": 3,
+      "off": 0,
+      "mat": "Cedro",
+      "a": [
+        0.48,
+        4.18
+      ],
+      "b": [
+        0.48,
+        3.4
+      ],
+      "id": 1080,
+      "topLevel": 2,
+      "topOffset": -0.3
+    },
+    {
+      "k": "glass",
+      "l": 1,
+      "type": "Cristalera exterior",
+      "w": 0.11,
+      "h": 3,
+      "off": 0,
+      "mat": "Vidrio",
+      "a": [
+        0.48,
+        3.35
+      ],
+      "b": [
+        2.15,
+        3.35
+      ],
+      "id": 1081,
+      "topLevel": 2,
+      "topOffset": -0.3
+    },
+    {
+      "k": "wall",
+      "l": 1,
+      "type": "Muro básico",
+      "w": 0.2,
+      "h": 3,
+      "off": 0,
+      "mat": "Enlucido blanco",
+      "a": [
+        -7.9,
+        3.4
+      ],
+      "b": [
+        -7.9,
+        4.23
+      ],
+      "id": 1082,
+      "topLevel": 2,
+      "topOffset": -0.3
+    },
+    {
+      "k": "wall",
+      "l": 1,
+      "type": "Muro básico",
+      "w": 0.2,
+      "h": 3,
+      "off": 0,
+      "mat": "Enlucido blanco",
+      "a": [
+        7.9,
+        3.4
+      ],
+      "b": [
+        7.9,
+        4.32
+      ],
+      "id": 1083,
+      "topLevel": 2,
+      "topOffset": -0.3
+    },
+    {
+      "k": "rail",
+      "l": 1,
+      "type": "Pasamanos continuo",
+      "w": 0.05,
+      "h": 1.05,
+      "off": 0,
+      "mat": "Grafito",
+      "a": [
+        -7.8,
+        4.1
+      ],
+      "b": [
+        -2.4,
+        4.1
+      ],
+      "id": 1084
+    },
+    {
+      "k": "rail",
+      "l": 1,
+      "type": "Pasamanos continuo",
+      "w": 0.05,
+      "h": 1.05,
+      "off": 0,
+      "mat": "Grafito",
+      "a": [
+        0.55,
+        4.21
+      ],
+      "b": [
+        7.82,
+        4.21
+      ],
+      "id": 1085
+    },
+    {
+      "k": "plant",
+      "l": 1,
+      "type": "Jardinera lineal",
+      "w": 0.44,
+      "h": 0.43,
+      "off": 0,
+      "mat": "Vegetación",
+      "a": [
+        -7.49,
+        3.84
+      ],
+      "b": [
+        -5.35,
+        3.84
+      ],
+      "id": 1086
+    },
+    {
+      "k": "room",
+      "l": 1,
+      "type": "Habitación",
+      "w": 0,
+      "h": 3,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        -7.8,
+        -1.49
+      ],
+      "b": [
+        -2.37,
+        3.26
+      ],
+      "label": "Dormitorio 1",
+      "id": 1087
+    },
+    {
+      "k": "room",
+      "l": 1,
+      "type": "Habitación",
+      "w": 0,
+      "h": 3,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        2.22,
+        -1.49
+      ],
+      "b": [
+        7.8,
+        3.26
+      ],
+      "label": "Dormitorio 2",
+      "id": 1088
+    },
+    {
+      "k": "room",
+      "l": 1,
+      "type": "Habitación",
+      "w": 0,
+      "h": 3,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        -7.8,
+        -4.29
+      ],
+      "b": [
+        -2.37,
+        -1.62
+      ],
+      "label": "Vestidor",
+      "id": 1089
+    },
+    {
+      "k": "room",
+      "l": 1,
+      "type": "Habitación",
+      "w": 0,
+      "h": 3,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        2.22,
+        -4.29
+      ],
+      "b": [
+        7.8,
+        -1.62
+      ],
+      "label": "Baño",
+      "id": 1090
+    },
+    {
+      "k": "floor",
+      "l": 1,
+      "type": "Forjado de hormigón",
+      "w": 0,
+      "h": 0.3,
+      "off": -0.3,
+      "mat": "Enlucido blanco",
+      "a": [
+        -8.25,
+        -4.65
+      ],
+      "b": [
+        -2.2,
+        4.49
+      ],
+      "id": 1091
+    },
+    {
+      "k": "floor",
+      "l": 1,
+      "type": "Forjado de hormigón",
+      "w": 0,
+      "h": 0.3,
+      "off": -0.3,
+      "mat": "Enlucido blanco",
+      "a": [
+        -1,
+        -4.65
+      ],
+      "b": [
+        8.25,
+        4.49
+      ],
+      "id": 1092
+    },
+    {
+      "k": "floor",
+      "l": 1,
+      "type": "Forjado de hormigón",
+      "w": 0,
+      "h": 0.3,
+      "off": -0.3,
+      "mat": "Enlucido blanco",
+      "a": [
+        -2.2,
+        -4.65
+      ],
+      "b": [
+        -1,
+        -3.65
+      ],
+      "id": 1093
+    },
+    {
+      "k": "floor",
+      "l": 1,
+      "type": "Forjado de hormigón",
+      "w": 0,
+      "h": 0.3,
+      "off": -0.3,
+      "mat": "Enlucido blanco",
+      "a": [
+        -2.2,
+        0.6
+      ],
+      "b": [
+        -1,
+        4.49
+      ],
+      "id": 1094
+    },
+    {
+      "k": "roof",
+      "l": 1,
+      "type": "Cubierta plana · Pretil",
+      "w": 0,
+      "h": 0.35,
+      "off": 3,
+      "mat": "Enlucido blanco",
+      "a": [
+        -8.27,
+        -4.7
+      ],
+      "b": [
+        8.27,
+        4.53
+      ],
+      "id": 1095
+    },
+    {
+      "k": "glass",
+      "l": 2,
+      "type": "Cristalera exterior",
+      "w": 0.11,
+      "h": 0.49,
+      "off": 0.05,
+      "mat": "Vidrio",
+      "a": [
+        -2.25,
+        -3.9
+      ],
+      "b": [
+        -0.87,
+        -3.9
+      ],
+      "id": 1096
+    },
+    {
+      "k": "glass",
+      "l": 2,
+      "type": "Cristalera exterior",
+      "w": 0.11,
+      "h": 0.49,
+      "off": 0.05,
+      "mat": "Vidrio",
+      "a": [
+        -2.25,
+        0.1
+      ],
+      "b": [
+        -0.87,
+        0.1
+      ],
+      "id": 1097
+    },
+    {
+      "k": "glass",
+      "l": 2,
+      "type": "Cristalera exterior",
+      "w": 0.11,
+      "h": 0.49,
+      "off": 0.05,
+      "mat": "Vidrio",
+      "a": [
+        -2.25,
+        -3.9
+      ],
+      "b": [
+        -2.25,
+        0.1
+      ],
+      "id": 1098
+    },
+    {
+      "k": "glass",
+      "l": 2,
+      "type": "Cristalera exterior",
+      "w": 0.11,
+      "h": 0.49,
+      "off": 0.05,
+      "mat": "Vidrio",
+      "a": [
+        -0.87,
+        -3.9
+      ],
+      "b": [
+        -0.87,
+        0.1
+      ],
+      "id": 1099
+    },
+    {
+      "k": "roof",
+      "l": 2,
+      "type": "Cubierta plana",
+      "w": 0,
+      "h": 0.12,
+      "off": 0.54,
+      "mat": "Grafito",
+      "a": [
+        -2.36,
+        -4.01
+      ],
+      "b": [
+        -0.76,
+        0.21
+      ],
+      "id": 1100
+    },
+    {
+      "k": "shaft",
+      "l": 2,
+      "type": "Hueco lucernario",
+      "w": 0,
+      "h": 0.48,
+      "off": -0.36,
+      "mat": "Hormigón",
+      "a": [
+        -2.18,
+        -3.83
+      ],
+      "b": [
+        -0.94,
+        0.03
+      ],
+      "id": 1101
+    },
+    {
+      "k": "grid",
+      "l": 0,
+      "type": "Eje",
+      "w": 0.01,
+      "h": 0.01,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        -7.9,
+        -6.5
+      ],
+      "b": [
+        -7.9,
+        5.55
+      ],
+      "label": "1",
+      "id": 1102
+    },
+    {
+      "k": "grid",
+      "l": 0,
+      "type": "Eje",
+      "w": 0.01,
+      "h": 0.01,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        -2.3,
+        -6.5
+      ],
+      "b": [
+        -2.3,
+        5.55
+      ],
+      "label": "2",
+      "id": 1103
+    },
+    {
+      "k": "grid",
+      "l": 0,
+      "type": "Eje",
+      "w": 0.01,
+      "h": 0.01,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        2.15,
+        -6.5
+      ],
+      "b": [
+        2.15,
+        5.55
+      ],
+      "label": "3",
+      "id": 1104
+    },
+    {
+      "k": "grid",
+      "l": 0,
+      "type": "Eje",
+      "w": 0.01,
+      "h": 0.01,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        7.9,
+        -6.5
+      ],
+      "b": [
+        7.9,
+        5.55
+      ],
+      "label": "4",
+      "id": 1105
+    },
+    {
+      "k": "grid",
+      "l": 0,
+      "type": "Eje",
+      "w": 0.01,
+      "h": 0.01,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        -9.85,
+        -4.4
+      ],
+      "b": [
+        9.7,
+        -4.4
+      ],
+      "label": "A",
+      "id": 1106
+    },
+    {
+      "k": "grid",
+      "l": 0,
+      "type": "Eje",
+      "w": 0.01,
+      "h": 0.01,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        -9.85,
+        -1.55
+      ],
+      "b": [
+        9.7,
+        -1.55
+      ],
+      "label": "B",
+      "id": 1107
+    },
+    {
+      "k": "grid",
+      "l": 0,
+      "type": "Eje",
+      "w": 0.01,
+      "h": 0.01,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        -9.85,
+        3.35
+      ],
+      "b": [
+        9.7,
+        3.35
+      ],
+      "label": "C",
+      "id": 1108
+    },
+    {
+      "k": "dim",
+      "l": 0,
+      "type": "Alineada",
+      "w": 0.01,
+      "h": 0.01,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        -7.9,
+        -5.28
+      ],
+      "b": [
+        -2.3,
+        -5.28
+      ],
+      "id": 1109
+    },
+    {
+      "k": "dim",
+      "l": 0,
+      "type": "Alineada",
+      "w": 0.01,
+      "h": 0.01,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        -2.3,
+        -5.28
+      ],
+      "b": [
+        2.15,
+        -5.28
+      ],
+      "id": 1110
+    },
+    {
+      "k": "dim",
+      "l": 0,
+      "type": "Alineada",
+      "w": 0.01,
+      "h": 0.01,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        2.15,
+        -5.28
+      ],
+      "b": [
+        7.9,
+        -5.28
+      ],
+      "id": 1111
+    },
+    {
+      "k": "dim",
+      "l": 0,
+      "type": "Alineada",
+      "w": 0.01,
+      "h": 0.01,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        -7.9,
+        -5.9
+      ],
+      "b": [
+        7.9,
+        -5.9
+      ],
+      "id": 1112
+    },
+    {
+      "k": "dim",
+      "l": 0,
+      "type": "Alineada",
+      "w": 0.01,
+      "h": 0.01,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        -8.85,
+        -4.4
+      ],
+      "b": [
+        -8.85,
+        3.35
+      ],
+      "id": 1113
+    },
+    {
+      "k": "dim",
+      "l": 1,
+      "type": "Alineada",
+      "w": 0.01,
+      "h": 0.01,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        -7.9,
+        -5.28
+      ],
+      "b": [
+        -2.3,
+        -5.28
+      ],
+      "id": 1114
+    },
+    {
+      "k": "dim",
+      "l": 1,
+      "type": "Alineada",
+      "w": 0.01,
+      "h": 0.01,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        -2.3,
+        -5.28
+      ],
+      "b": [
+        2.15,
+        -5.28
+      ],
+      "id": 1115
+    },
+    {
+      "k": "dim",
+      "l": 1,
+      "type": "Alineada",
+      "w": 0.01,
+      "h": 0.01,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        2.15,
+        -5.28
+      ],
+      "b": [
+        7.9,
+        -5.28
+      ],
+      "id": 1116
+    },
+    {
+      "k": "dim",
+      "l": 1,
+      "type": "Alineada",
+      "w": 0.01,
+      "h": 0.01,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        -7.9,
+        -5.9
+      ],
+      "b": [
+        7.9,
+        -5.9
+      ],
+      "id": 1117
+    },
+    {
+      "k": "dim",
+      "l": 1,
+      "type": "Alineada",
+      "w": 0.01,
+      "h": 0.01,
+      "off": 0,
+      "mat": "Hormigón",
+      "a": [
+        -8.85,
+        -4.4
+      ],
+      "b": [
+        -8.85,
+        3.35
+      ],
+      "id": 1118
+    },
+    {
+      "k": "machine",
+      "l": 0,
+      "type": "Unidad de climatización",
+      "w": 1.45,
+      "h": 0.58,
+      "off": 2.2399999999999998,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        0.72,
+        -3.15
+      ],
+      "serviceDemo": true,
+      "id": 1119
+    },
+    {
+      "k": "duct",
+      "l": 0,
+      "type": "Conducto rectangular",
+      "w": 0.4,
+      "h": 0.3,
+      "off": 2.38,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        0.72,
+        -3.15
+      ],
+      "serviceDemo": true,
+      "b": [
+        0.72,
+        -0.65
+      ],
+      "id": 1120
+    },
+    {
+      "k": "duct",
+      "l": 0,
+      "type": "Conducto rectangular",
+      "w": 0.4,
+      "h": 0.3,
+      "off": 2.38,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        -6.55,
+        -0.65
+      ],
+      "serviceDemo": true,
+      "b": [
+        6.45,
+        -0.65
+      ],
+      "id": 1121
+    },
+    {
+      "k": "duct",
+      "l": 0,
+      "type": "Conducto rectangular",
+      "w": 0.4,
+      "h": 0.3,
+      "off": 2.38,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        -6.55,
+        -0.65
+      ],
+      "serviceDemo": true,
+      "b": [
+        -6.55,
+        1.8
+      ],
+      "id": 1122
+    },
+    {
+      "k": "fitduct",
+      "l": 0,
+      "type": "Codo rectangular",
+      "w": 0.46,
+      "h": 0.36,
+      "off": 2.3499999999999996,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        -6.55,
+        -0.65
+      ],
+      "serviceDemo": true,
+      "id": 1123
+    },
+    {
+      "k": "ductaccessory",
+      "l": 0,
+      "type": "Compuerta de regulación",
+      "w": 0.55,
+      "h": 0.38,
+      "off": 2.34,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        -6.55,
+        0.36
+      ],
+      "serviceDemo": true,
+      "id": 1124
+    },
+    {
+      "k": "air",
+      "l": 0,
+      "type": "Difusor de techo",
+      "w": 0.62,
+      "h": 0.16,
+      "off": 2.4499999999999997,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 110,
+      "a": [
+        -6.55,
+        1.8
+      ],
+      "serviceDemo": true,
+      "id": 1125
+    },
+    {
+      "k": "duct",
+      "l": 0,
+      "type": "Conducto rectangular",
+      "w": 0.4,
+      "h": 0.3,
+      "off": 2.38,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        -3.5,
+        -0.65
+      ],
+      "serviceDemo": true,
+      "b": [
+        -3.5,
+        1.8
+      ],
+      "id": 1126
+    },
+    {
+      "k": "fitduct",
+      "l": 0,
+      "type": "Codo rectangular",
+      "w": 0.46,
+      "h": 0.36,
+      "off": 2.3499999999999996,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        -3.5,
+        -0.65
+      ],
+      "serviceDemo": true,
+      "id": 1127
+    },
+    {
+      "k": "ductaccessory",
+      "l": 0,
+      "type": "Compuerta de regulación",
+      "w": 0.55,
+      "h": 0.38,
+      "off": 2.34,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        -3.5,
+        0.36
+      ],
+      "serviceDemo": true,
+      "id": 1128
+    },
+    {
+      "k": "air",
+      "l": 0,
+      "type": "Difusor de techo",
+      "w": 0.62,
+      "h": 0.16,
+      "off": 2.4499999999999997,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 110,
+      "a": [
+        -3.5,
+        1.8
+      ],
+      "serviceDemo": true,
+      "id": 1129
+    },
+    {
+      "k": "duct",
+      "l": 0,
+      "type": "Conducto rectangular",
+      "w": 0.4,
+      "h": 0.3,
+      "off": 2.38,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        3.55,
+        -0.65
+      ],
+      "serviceDemo": true,
+      "b": [
+        3.55,
+        1.8
+      ],
+      "id": 1130
+    },
+    {
+      "k": "fitduct",
+      "l": 0,
+      "type": "Codo rectangular",
+      "w": 0.46,
+      "h": 0.36,
+      "off": 2.3499999999999996,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        3.55,
+        -0.65
+      ],
+      "serviceDemo": true,
+      "id": 1131
+    },
+    {
+      "k": "ductaccessory",
+      "l": 0,
+      "type": "Compuerta de regulación",
+      "w": 0.55,
+      "h": 0.38,
+      "off": 2.34,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        3.55,
+        0.36
+      ],
+      "serviceDemo": true,
+      "id": 1132
+    },
+    {
+      "k": "air",
+      "l": 0,
+      "type": "Difusor de techo",
+      "w": 0.62,
+      "h": 0.16,
+      "off": 2.4499999999999997,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 110,
+      "a": [
+        3.55,
+        1.8
+      ],
+      "serviceDemo": true,
+      "id": 1133
+    },
+    {
+      "k": "duct",
+      "l": 0,
+      "type": "Conducto rectangular",
+      "w": 0.4,
+      "h": 0.3,
+      "off": 2.38,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        6.45,
+        -0.65
+      ],
+      "serviceDemo": true,
+      "b": [
+        6.45,
+        1.8
+      ],
+      "id": 1134
+    },
+    {
+      "k": "fitduct",
+      "l": 0,
+      "type": "Codo rectangular",
+      "w": 0.46,
+      "h": 0.36,
+      "off": 2.3499999999999996,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        6.45,
+        -0.65
+      ],
+      "serviceDemo": true,
+      "id": 1135
+    },
+    {
+      "k": "ductaccessory",
+      "l": 0,
+      "type": "Compuerta de regulación",
+      "w": 0.55,
+      "h": 0.38,
+      "off": 2.34,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        6.45,
+        0.36
+      ],
+      "serviceDemo": true,
+      "id": 1136
+    },
+    {
+      "k": "air",
+      "l": 0,
+      "type": "Difusor de techo",
+      "w": 0.62,
+      "h": 0.16,
+      "off": 2.4499999999999997,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 110,
+      "a": [
+        6.45,
+        1.8
+      ],
+      "serviceDemo": true,
+      "id": 1137
+    },
+    {
+      "k": "pipe",
+      "l": 0,
+      "type": "Tubo de cobre",
+      "w": 0.09,
+      "h": 0.09,
+      "off": 2.185,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        -7.25,
+        -2.36
+      ],
+      "serviceDemo": true,
+      "b": [
+        7.25,
+        -2.36
+      ],
+      "id": 1138
+    },
+    {
+      "k": "fitting",
+      "l": 0,
+      "type": "Manguito",
+      "w": 0.14,
+      "h": 0.14,
+      "off": 2.16,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        -7.25,
+        -2.36
+      ],
+      "serviceDemo": true,
+      "id": 1139
+    },
+    {
+      "k": "pipe",
+      "l": 0,
+      "type": "Tubo de cobre",
+      "w": 0.09,
+      "h": 0.09,
+      "off": 2.185,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        -7.25,
+        -2.36
+      ],
+      "serviceDemo": true,
+      "b": [
+        -7.25,
+        2.76
+      ],
+      "id": 1140
+    },
+    {
+      "k": "sprinkler",
+      "l": 0,
+      "type": "Rociador suspendido",
+      "w": 0.13,
+      "h": 0.14,
+      "off": 2.16,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        -7.25,
+        2.76
+      ],
+      "serviceDemo": true,
+      "id": 1141
+    },
+    {
+      "k": "fitting",
+      "l": 0,
+      "type": "Manguito",
+      "w": 0.14,
+      "h": 0.14,
+      "off": 2.16,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        -4.25,
+        -2.36
+      ],
+      "serviceDemo": true,
+      "id": 1142
+    },
+    {
+      "k": "pipe",
+      "l": 0,
+      "type": "Tubo de cobre",
+      "w": 0.09,
+      "h": 0.09,
+      "off": 2.185,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        -4.25,
+        -2.36
+      ],
+      "serviceDemo": true,
+      "b": [
+        -4.25,
+        2.76
+      ],
+      "id": 1143
+    },
+    {
+      "k": "sprinkler",
+      "l": 0,
+      "type": "Rociador suspendido",
+      "w": 0.13,
+      "h": 0.14,
+      "off": 2.16,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        -4.25,
+        2.76
+      ],
+      "serviceDemo": true,
+      "id": 1144
+    },
+    {
+      "k": "fitting",
+      "l": 0,
+      "type": "Manguito",
+      "w": 0.14,
+      "h": 0.14,
+      "off": 2.16,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        0.25,
+        -2.36
+      ],
+      "serviceDemo": true,
+      "id": 1145
+    },
+    {
+      "k": "pipe",
+      "l": 0,
+      "type": "Tubo de cobre",
+      "w": 0.09,
+      "h": 0.09,
+      "off": 2.185,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        0.25,
+        -2.36
+      ],
+      "serviceDemo": true,
+      "b": [
+        0.25,
+        2.76
+      ],
+      "id": 1146
+    },
+    {
+      "k": "sprinkler",
+      "l": 0,
+      "type": "Rociador suspendido",
+      "w": 0.13,
+      "h": 0.14,
+      "off": 2.16,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        0.25,
+        2.76
+      ],
+      "serviceDemo": true,
+      "id": 1147
+    },
+    {
+      "k": "fitting",
+      "l": 0,
+      "type": "Manguito",
+      "w": 0.14,
+      "h": 0.14,
+      "off": 2.16,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        4.35,
+        -2.36
+      ],
+      "serviceDemo": true,
+      "id": 1148
+    },
+    {
+      "k": "pipe",
+      "l": 0,
+      "type": "Tubo de cobre",
+      "w": 0.09,
+      "h": 0.09,
+      "off": 2.185,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        4.35,
+        -2.36
+      ],
+      "serviceDemo": true,
+      "b": [
+        4.35,
+        2.76
+      ],
+      "id": 1149
+    },
+    {
+      "k": "sprinkler",
+      "l": 0,
+      "type": "Rociador suspendido",
+      "w": 0.13,
+      "h": 0.14,
+      "off": 2.16,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        4.35,
+        2.76
+      ],
+      "serviceDemo": true,
+      "id": 1150
+    },
+    {
+      "k": "fitting",
+      "l": 0,
+      "type": "Manguito",
+      "w": 0.14,
+      "h": 0.14,
+      "off": 2.16,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        7.25,
+        -2.36
+      ],
+      "serviceDemo": true,
+      "id": 1151
+    },
+    {
+      "k": "pipe",
+      "l": 0,
+      "type": "Tubo de cobre",
+      "w": 0.09,
+      "h": 0.09,
+      "off": 2.185,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        7.25,
+        -2.36
+      ],
+      "serviceDemo": true,
+      "b": [
+        7.25,
+        2.76
+      ],
+      "id": 1152
+    },
+    {
+      "k": "sprinkler",
+      "l": 0,
+      "type": "Rociador suspendido",
+      "w": 0.13,
+      "h": 0.14,
+      "off": 2.16,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        7.25,
+        2.76
+      ],
+      "serviceDemo": true,
+      "id": 1153
+    },
+    {
+      "k": "pipeaccessory",
+      "l": 0,
+      "type": "Válvula de corte",
+      "w": 0.18,
+      "h": 0.18,
+      "off": 2.14,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        3,
+        -2.36
+      ],
+      "serviceDemo": true,
+      "id": 1154
+    },
+    {
+      "k": "tray",
+      "l": 0,
+      "type": "Bandeja metálica",
+      "w": 0.25,
+      "h": 0.08,
+      "off": 2.82,
+      "mat": "Aluminio",
+      "system": "Alumbrado",
+      "load": 0,
+      "a": [
+        -6.6,
+        -1.12
+      ],
+      "serviceDemo": true,
+      "b": [
+        6.36,
+        -1.12
+      ],
+      "id": 1155
+    },
+    {
+      "k": "cable",
+      "l": 0,
+      "type": "Cable de alimentación",
+      "w": 0.04,
+      "h": 0.04,
+      "off": 2.84,
+      "mat": "Rojo",
+      "system": "Alumbrado",
+      "load": 0,
+      "a": [
+        -6.6,
+        -1.12
+      ],
+      "serviceDemo": true,
+      "b": [
+        -6.6,
+        2.47
+      ],
+      "id": 1156
+    },
+    {
+      "k": "light",
+      "l": 0,
+      "type": "Panel LED",
+      "w": 0.6,
+      "h": 0.06,
+      "off": 2.83,
+      "mat": "Blanco",
+      "system": "Alumbrado",
+      "load": 24,
+      "a": [
+        -6.6,
+        0.11
+      ],
+      "serviceDemo": true,
+      "id": 1157
+    },
+    {
+      "k": "light",
+      "l": 0,
+      "type": "Panel LED",
+      "w": 0.6,
+      "h": 0.06,
+      "off": 2.83,
+      "mat": "Blanco",
+      "system": "Alumbrado",
+      "load": 24,
+      "a": [
+        -6.6,
+        2.47
+      ],
+      "serviceDemo": true,
+      "id": 1158
+    },
+    {
+      "k": "cable",
+      "l": 0,
+      "type": "Cable de alimentación",
+      "w": 0.04,
+      "h": 0.04,
+      "off": 2.84,
+      "mat": "Rojo",
+      "system": "Alumbrado",
+      "load": 0,
+      "a": [
+        -3.55,
+        -1.12
+      ],
+      "serviceDemo": true,
+      "b": [
+        -3.55,
+        2.47
+      ],
+      "id": 1159
+    },
+    {
+      "k": "light",
+      "l": 0,
+      "type": "Panel LED",
+      "w": 0.6,
+      "h": 0.06,
+      "off": 2.83,
+      "mat": "Blanco",
+      "system": "Alumbrado",
+      "load": 24,
+      "a": [
+        -3.55,
+        0.11
+      ],
+      "serviceDemo": true,
+      "id": 1160
+    },
+    {
+      "k": "light",
+      "l": 0,
+      "type": "Panel LED",
+      "w": 0.6,
+      "h": 0.06,
+      "off": 2.83,
+      "mat": "Blanco",
+      "system": "Alumbrado",
+      "load": 24,
+      "a": [
+        -3.55,
+        2.47
+      ],
+      "serviceDemo": true,
+      "id": 1161
+    },
+    {
+      "k": "cable",
+      "l": 0,
+      "type": "Cable de alimentación",
+      "w": 0.04,
+      "h": 0.04,
+      "off": 2.84,
+      "mat": "Rojo",
+      "system": "Alumbrado",
+      "load": 0,
+      "a": [
+        3.3,
+        -1.12
+      ],
+      "serviceDemo": true,
+      "b": [
+        3.3,
+        2.47
+      ],
+      "id": 1162
+    },
+    {
+      "k": "light",
+      "l": 0,
+      "type": "Panel LED",
+      "w": 0.6,
+      "h": 0.06,
+      "off": 2.83,
+      "mat": "Blanco",
+      "system": "Alumbrado",
+      "load": 24,
+      "a": [
+        3.3,
+        0.11
+      ],
+      "serviceDemo": true,
+      "id": 1163
+    },
+    {
+      "k": "light",
+      "l": 0,
+      "type": "Panel LED",
+      "w": 0.6,
+      "h": 0.06,
+      "off": 2.83,
+      "mat": "Blanco",
+      "system": "Alumbrado",
+      "load": 24,
+      "a": [
+        3.3,
+        2.47
+      ],
+      "serviceDemo": true,
+      "id": 1164
+    },
+    {
+      "k": "cable",
+      "l": 0,
+      "type": "Cable de alimentación",
+      "w": 0.04,
+      "h": 0.04,
+      "off": 2.84,
+      "mat": "Rojo",
+      "system": "Alumbrado",
+      "load": 0,
+      "a": [
+        6.36,
+        -1.12
+      ],
+      "serviceDemo": true,
+      "b": [
+        6.36,
+        2.47
+      ],
+      "id": 1165
+    },
+    {
+      "k": "light",
+      "l": 0,
+      "type": "Panel LED",
+      "w": 0.6,
+      "h": 0.06,
+      "off": 2.83,
+      "mat": "Blanco",
+      "system": "Alumbrado",
+      "load": 24,
+      "a": [
+        6.36,
+        0.11
+      ],
+      "serviceDemo": true,
+      "id": 1166
+    },
+    {
+      "k": "light",
+      "l": 0,
+      "type": "Panel LED",
+      "w": 0.6,
+      "h": 0.06,
+      "off": 2.83,
+      "mat": "Blanco",
+      "system": "Alumbrado",
+      "load": 24,
+      "a": [
+        6.36,
+        2.47
+      ],
+      "serviceDemo": true,
+      "id": 1167
+    },
+    {
+      "k": "machine",
+      "l": 1,
+      "type": "Unidad de climatización",
+      "w": 1.45,
+      "h": 0.58,
+      "off": 2.2399999999999998,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        0.72,
+        -3.15
+      ],
+      "serviceDemo": true,
+      "id": 1168
+    },
+    {
+      "k": "duct",
+      "l": 1,
+      "type": "Conducto rectangular",
+      "w": 0.4,
+      "h": 0.3,
+      "off": 2.38,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        0.72,
+        -3.15
+      ],
+      "serviceDemo": true,
+      "b": [
+        0.72,
+        -0.65
+      ],
+      "id": 1169
+    },
+    {
+      "k": "duct",
+      "l": 1,
+      "type": "Conducto rectangular",
+      "w": 0.4,
+      "h": 0.3,
+      "off": 2.38,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        -6.55,
+        -0.65
+      ],
+      "serviceDemo": true,
+      "b": [
+        6.45,
+        -0.65
+      ],
+      "id": 1170
+    },
+    {
+      "k": "duct",
+      "l": 1,
+      "type": "Conducto rectangular",
+      "w": 0.4,
+      "h": 0.3,
+      "off": 2.38,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        -6.55,
+        -0.65
+      ],
+      "serviceDemo": true,
+      "b": [
+        -6.55,
+        1.8
+      ],
+      "id": 1171
+    },
+    {
+      "k": "fitduct",
+      "l": 1,
+      "type": "Codo rectangular",
+      "w": 0.46,
+      "h": 0.36,
+      "off": 2.3499999999999996,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        -6.55,
+        -0.65
+      ],
+      "serviceDemo": true,
+      "id": 1172
+    },
+    {
+      "k": "ductaccessory",
+      "l": 1,
+      "type": "Compuerta de regulación",
+      "w": 0.55,
+      "h": 0.38,
+      "off": 2.34,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        -6.55,
+        0.36
+      ],
+      "serviceDemo": true,
+      "id": 1173
+    },
+    {
+      "k": "air",
+      "l": 1,
+      "type": "Difusor de techo",
+      "w": 0.62,
+      "h": 0.16,
+      "off": 2.4499999999999997,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 110,
+      "a": [
+        -6.55,
+        1.8
+      ],
+      "serviceDemo": true,
+      "id": 1174
+    },
+    {
+      "k": "duct",
+      "l": 1,
+      "type": "Conducto rectangular",
+      "w": 0.4,
+      "h": 0.3,
+      "off": 2.38,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        -3.5,
+        -0.65
+      ],
+      "serviceDemo": true,
+      "b": [
+        -3.5,
+        1.8
+      ],
+      "id": 1175
+    },
+    {
+      "k": "fitduct",
+      "l": 1,
+      "type": "Codo rectangular",
+      "w": 0.46,
+      "h": 0.36,
+      "off": 2.3499999999999996,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        -3.5,
+        -0.65
+      ],
+      "serviceDemo": true,
+      "id": 1176
+    },
+    {
+      "k": "ductaccessory",
+      "l": 1,
+      "type": "Compuerta de regulación",
+      "w": 0.55,
+      "h": 0.38,
+      "off": 2.34,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        -3.5,
+        0.36
+      ],
+      "serviceDemo": true,
+      "id": 1177
+    },
+    {
+      "k": "air",
+      "l": 1,
+      "type": "Difusor de techo",
+      "w": 0.62,
+      "h": 0.16,
+      "off": 2.4499999999999997,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 110,
+      "a": [
+        -3.5,
+        1.8
+      ],
+      "serviceDemo": true,
+      "id": 1178
+    },
+    {
+      "k": "duct",
+      "l": 1,
+      "type": "Conducto rectangular",
+      "w": 0.4,
+      "h": 0.3,
+      "off": 2.38,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        3.55,
+        -0.65
+      ],
+      "serviceDemo": true,
+      "b": [
+        3.55,
+        1.8
+      ],
+      "id": 1179
+    },
+    {
+      "k": "fitduct",
+      "l": 1,
+      "type": "Codo rectangular",
+      "w": 0.46,
+      "h": 0.36,
+      "off": 2.3499999999999996,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        3.55,
+        -0.65
+      ],
+      "serviceDemo": true,
+      "id": 1180
+    },
+    {
+      "k": "ductaccessory",
+      "l": 1,
+      "type": "Compuerta de regulación",
+      "w": 0.55,
+      "h": 0.38,
+      "off": 2.34,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        3.55,
+        0.36
+      ],
+      "serviceDemo": true,
+      "id": 1181
+    },
+    {
+      "k": "air",
+      "l": 1,
+      "type": "Difusor de techo",
+      "w": 0.62,
+      "h": 0.16,
+      "off": 2.4499999999999997,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 110,
+      "a": [
+        3.55,
+        1.8
+      ],
+      "serviceDemo": true,
+      "id": 1182
+    },
+    {
+      "k": "duct",
+      "l": 1,
+      "type": "Conducto rectangular",
+      "w": 0.4,
+      "h": 0.3,
+      "off": 2.38,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        6.45,
+        -0.65
+      ],
+      "serviceDemo": true,
+      "b": [
+        6.45,
+        1.8
+      ],
+      "id": 1183
+    },
+    {
+      "k": "fitduct",
+      "l": 1,
+      "type": "Codo rectangular",
+      "w": 0.46,
+      "h": 0.36,
+      "off": 2.3499999999999996,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        6.45,
+        -0.65
+      ],
+      "serviceDemo": true,
+      "id": 1184
+    },
+    {
+      "k": "ductaccessory",
+      "l": 1,
+      "type": "Compuerta de regulación",
+      "w": 0.55,
+      "h": 0.38,
+      "off": 2.34,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 0,
+      "a": [
+        6.45,
+        0.36
+      ],
+      "serviceDemo": true,
+      "id": 1185
+    },
+    {
+      "k": "air",
+      "l": 1,
+      "type": "Difusor de techo",
+      "w": 0.62,
+      "h": 0.16,
+      "off": 2.4499999999999997,
+      "mat": "Azul",
+      "system": "Aire de impulsión",
+      "load": 110,
+      "a": [
+        6.45,
+        1.8
+      ],
+      "serviceDemo": true,
+      "id": 1186
+    },
+    {
+      "k": "pipe",
+      "l": 1,
+      "type": "Tubo de cobre",
+      "w": 0.09,
+      "h": 0.09,
+      "off": 2.185,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        -7.25,
+        -2.36
+      ],
+      "serviceDemo": true,
+      "b": [
+        7.25,
+        -2.36
+      ],
+      "id": 1187
+    },
+    {
+      "k": "fitting",
+      "l": 1,
+      "type": "Manguito",
+      "w": 0.14,
+      "h": 0.14,
+      "off": 2.16,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        -7.25,
+        -2.36
+      ],
+      "serviceDemo": true,
+      "id": 1188
+    },
+    {
+      "k": "pipe",
+      "l": 1,
+      "type": "Tubo de cobre",
+      "w": 0.09,
+      "h": 0.09,
+      "off": 2.185,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        -7.25,
+        -2.36
+      ],
+      "serviceDemo": true,
+      "b": [
+        -7.25,
+        2.76
+      ],
+      "id": 1189
+    },
+    {
+      "k": "sprinkler",
+      "l": 1,
+      "type": "Rociador suspendido",
+      "w": 0.13,
+      "h": 0.14,
+      "off": 2.16,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        -7.25,
+        2.76
+      ],
+      "serviceDemo": true,
+      "id": 1190
+    },
+    {
+      "k": "fitting",
+      "l": 1,
+      "type": "Manguito",
+      "w": 0.14,
+      "h": 0.14,
+      "off": 2.16,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        -4.25,
+        -2.36
+      ],
+      "serviceDemo": true,
+      "id": 1191
+    },
+    {
+      "k": "pipe",
+      "l": 1,
+      "type": "Tubo de cobre",
+      "w": 0.09,
+      "h": 0.09,
+      "off": 2.185,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        -4.25,
+        -2.36
+      ],
+      "serviceDemo": true,
+      "b": [
+        -4.25,
+        2.76
+      ],
+      "id": 1192
+    },
+    {
+      "k": "sprinkler",
+      "l": 1,
+      "type": "Rociador suspendido",
+      "w": 0.13,
+      "h": 0.14,
+      "off": 2.16,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        -4.25,
+        2.76
+      ],
+      "serviceDemo": true,
+      "id": 1193
+    },
+    {
+      "k": "fitting",
+      "l": 1,
+      "type": "Manguito",
+      "w": 0.14,
+      "h": 0.14,
+      "off": 2.16,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        0.25,
+        -2.36
+      ],
+      "serviceDemo": true,
+      "id": 1194
+    },
+    {
+      "k": "pipe",
+      "l": 1,
+      "type": "Tubo de cobre",
+      "w": 0.09,
+      "h": 0.09,
+      "off": 2.185,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        0.25,
+        -2.36
+      ],
+      "serviceDemo": true,
+      "b": [
+        0.25,
+        2.76
+      ],
+      "id": 1195
+    },
+    {
+      "k": "sprinkler",
+      "l": 1,
+      "type": "Rociador suspendido",
+      "w": 0.13,
+      "h": 0.14,
+      "off": 2.16,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        0.25,
+        2.76
+      ],
+      "serviceDemo": true,
+      "id": 1196
+    },
+    {
+      "k": "fitting",
+      "l": 1,
+      "type": "Manguito",
+      "w": 0.14,
+      "h": 0.14,
+      "off": 2.16,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        4.35,
+        -2.36
+      ],
+      "serviceDemo": true,
+      "id": 1197
+    },
+    {
+      "k": "pipe",
+      "l": 1,
+      "type": "Tubo de cobre",
+      "w": 0.09,
+      "h": 0.09,
+      "off": 2.185,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        4.35,
+        -2.36
+      ],
+      "serviceDemo": true,
+      "b": [
+        4.35,
+        2.76
+      ],
+      "id": 1198
+    },
+    {
+      "k": "sprinkler",
+      "l": 1,
+      "type": "Rociador suspendido",
+      "w": 0.13,
+      "h": 0.14,
+      "off": 2.16,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        4.35,
+        2.76
+      ],
+      "serviceDemo": true,
+      "id": 1199
+    },
+    {
+      "k": "fitting",
+      "l": 1,
+      "type": "Manguito",
+      "w": 0.14,
+      "h": 0.14,
+      "off": 2.16,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        7.25,
+        -2.36
+      ],
+      "serviceDemo": true,
+      "id": 1200
+    },
+    {
+      "k": "pipe",
+      "l": 1,
+      "type": "Tubo de cobre",
+      "w": 0.09,
+      "h": 0.09,
+      "off": 2.185,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        7.25,
+        -2.36
+      ],
+      "serviceDemo": true,
+      "b": [
+        7.25,
+        2.76
+      ],
+      "id": 1201
+    },
+    {
+      "k": "sprinkler",
+      "l": 1,
+      "type": "Rociador suspendido",
+      "w": 0.13,
+      "h": 0.14,
+      "off": 2.16,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        7.25,
+        2.76
+      ],
+      "serviceDemo": true,
+      "id": 1202
+    },
+    {
+      "k": "pipeaccessory",
+      "l": 1,
+      "type": "Válvula de corte",
+      "w": 0.18,
+      "h": 0.18,
+      "off": 2.14,
+      "mat": "Cobre",
+      "system": "Agua fría",
+      "load": 0,
+      "a": [
+        3,
+        -2.36
+      ],
+      "serviceDemo": true,
+      "id": 1203
+    },
+    {
+      "k": "tray",
+      "l": 1,
+      "type": "Bandeja metálica",
+      "w": 0.25,
+      "h": 0.08,
+      "off": 2.82,
+      "mat": "Aluminio",
+      "system": "Alumbrado",
+      "load": 0,
+      "a": [
+        -6.6,
+        -1.12
+      ],
+      "serviceDemo": true,
+      "b": [
+        6.36,
+        -1.12
+      ],
+      "id": 1204
+    },
+    {
+      "k": "cable",
+      "l": 1,
+      "type": "Cable de alimentación",
+      "w": 0.04,
+      "h": 0.04,
+      "off": 2.84,
+      "mat": "Rojo",
+      "system": "Alumbrado",
+      "load": 0,
+      "a": [
+        -6.6,
+        -1.12
+      ],
+      "serviceDemo": true,
+      "b": [
+        -6.6,
+        2.47
+      ],
+      "id": 1205
+    },
+    {
+      "k": "light",
+      "l": 1,
+      "type": "Panel LED",
+      "w": 0.6,
+      "h": 0.06,
+      "off": 2.83,
+      "mat": "Blanco",
+      "system": "Alumbrado",
+      "load": 24,
+      "a": [
+        -6.6,
+        0.11
+      ],
+      "serviceDemo": true,
+      "id": 1206
+    },
+    {
+      "k": "light",
+      "l": 1,
+      "type": "Panel LED",
+      "w": 0.6,
+      "h": 0.06,
+      "off": 2.83,
+      "mat": "Blanco",
+      "system": "Alumbrado",
+      "load": 24,
+      "a": [
+        -6.6,
+        2.47
+      ],
+      "serviceDemo": true,
+      "id": 1207
+    },
+    {
+      "k": "cable",
+      "l": 1,
+      "type": "Cable de alimentación",
+      "w": 0.04,
+      "h": 0.04,
+      "off": 2.84,
+      "mat": "Rojo",
+      "system": "Alumbrado",
+      "load": 0,
+      "a": [
+        -3.55,
+        -1.12
+      ],
+      "serviceDemo": true,
+      "b": [
+        -3.55,
+        2.47
+      ],
+      "id": 1208
+    },
+    {
+      "k": "light",
+      "l": 1,
+      "type": "Panel LED",
+      "w": 0.6,
+      "h": 0.06,
+      "off": 2.83,
+      "mat": "Blanco",
+      "system": "Alumbrado",
+      "load": 24,
+      "a": [
+        -3.55,
+        0.11
+      ],
+      "serviceDemo": true,
+      "id": 1209
+    },
+    {
+      "k": "light",
+      "l": 1,
+      "type": "Panel LED",
+      "w": 0.6,
+      "h": 0.06,
+      "off": 2.83,
+      "mat": "Blanco",
+      "system": "Alumbrado",
+      "load": 24,
+      "a": [
+        -3.55,
+        2.47
+      ],
+      "serviceDemo": true,
+      "id": 1210
+    },
+    {
+      "k": "cable",
+      "l": 1,
+      "type": "Cable de alimentación",
+      "w": 0.04,
+      "h": 0.04,
+      "off": 2.84,
+      "mat": "Rojo",
+      "system": "Alumbrado",
+      "load": 0,
+      "a": [
+        3.3,
+        -1.12
+      ],
+      "serviceDemo": true,
+      "b": [
+        3.3,
+        2.47
+      ],
+      "id": 1211
+    },
+    {
+      "k": "light",
+      "l": 1,
+      "type": "Panel LED",
+      "w": 0.6,
+      "h": 0.06,
+      "off": 2.83,
+      "mat": "Blanco",
+      "system": "Alumbrado",
+      "load": 24,
+      "a": [
+        3.3,
+        0.11
+      ],
+      "serviceDemo": true,
+      "id": 1212
+    },
+    {
+      "k": "light",
+      "l": 1,
+      "type": "Panel LED",
+      "w": 0.6,
+      "h": 0.06,
+      "off": 2.83,
+      "mat": "Blanco",
+      "system": "Alumbrado",
+      "load": 24,
+      "a": [
+        3.3,
+        2.47
+      ],
+      "serviceDemo": true,
+      "id": 1213
+    },
+    {
+      "k": "cable",
+      "l": 1,
+      "type": "Cable de alimentación",
+      "w": 0.04,
+      "h": 0.04,
+      "off": 2.84,
+      "mat": "Rojo",
+      "system": "Alumbrado",
+      "load": 0,
+      "a": [
+        6.36,
+        -1.12
+      ],
+      "serviceDemo": true,
+      "b": [
+        6.36,
+        2.47
+      ],
+      "id": 1214
+    },
+    {
+      "k": "light",
+      "l": 1,
+      "type": "Panel LED",
+      "w": 0.6,
+      "h": 0.06,
+      "off": 2.83,
+      "mat": "Blanco",
+      "system": "Alumbrado",
+      "load": 24,
+      "a": [
+        6.36,
+        0.11
+      ],
+      "serviceDemo": true,
+      "id": 1215
+    },
+    {
+      "k": "light",
+      "l": 1,
+      "type": "Panel LED",
+      "w": 0.6,
+      "h": 0.06,
+      "off": 2.83,
+      "mat": "Blanco",
+      "system": "Alumbrado",
+      "load": 24,
+      "a": [
+        6.36,
+        2.47
+      ],
+      "serviceDemo": true,
+      "id": 1216
+    }
+  ],
+  "types": {},
+  "views": {},
+  "notes": [],
+  "info": {
+    "autor": "",
+    "direccion": "",
+    "numero": "001"
+  },
+  "colors": {
+    "Enlucido blanco": "#faf9f5",
+    "Hormigón": "#c3c2bb",
+    "Grafito": "#424852",
+    "Vidrio": "#77b3ce",
+    "Roble": "#b48150",
+    "Cedro": "#b77344",
+    "Aluminio": "#78858c",
+    "Piedra": "#cabdaf",
+    "Agua": "#66c7da",
+    "Césped": "#aabc87",
+    "Vegetación": "#789558",
+    "Acero": "#8d98a1",
+    "Cobre": "#c25d3d",
+    "Azul": "#398ad2",
+    "Rojo": "#dc4538",
+    "Blanco": "#ffffff",
+    "Arena": "#e0d3bd",
+    "Ladrillo": "#ac624d"
+  },
+  "families": []
+}

@@ -1,0 +1,424 @@
+﻿"Ficha";"Panel";"Comando";"Nombre en inglés";"Clave";"Desplegable";3D;Planta;Selección;Portapapeles;Plano
+"Arquitectura";"Seleccionar";"Modificar";"Modify";"select";"";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Construir";"Muro";"Wall";"wall";"Sí";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Construir";"Puerta";"Door";"door";"";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Construir";"Ventana";"Window";"window";"";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Construir";"Componente";"Component";"sofa";"Sí";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Construir";"Pilar";"Column";"column";"Sí";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Construir";"Cubierta";"Roof";"roof";"Sí";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Construir";"Techo";"Ceiling";"ceiling";"";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Construir";"Suelo";"Floor";"floor";"Sí";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Construir";"Sistema de muro cortina";"Curtain System";"glass";"";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Construir";"Rejilla de muro cortina";"Curtain Grid";"curtain";"";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Construir";"Montante";"Mullion";"mullion";"";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Circulación";"Barandilla";"Railing";"rail";"Sí";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Circulación";"Rampa";"Ramp";"ramp";"";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Circulación";"Escalera";"Stair";"stairs";"Sí";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Modelo";"Texto modelado";"Model Text";"text";"";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Modelo";"Línea de modelo";"Model Line";"line";"";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Modelo";"Grupo de modelo";"Model Group";"group";"Sí";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Habitación y área";"Habitación";"Room";"room";"";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Habitación y área";"Separador de habitación";"Room Separator";"separator";"";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Habitación y área";"Etiquetar habitación";"Tag Room";"tag";"Sí";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Habitación y área";"Área";"Area";"area";"Sí";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Habitación y área";"Contorno de área";"Area Boundary";"areaBound";"";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Habitación y área";"Etiquetar área";"Tag Area";"areaTag";"Sí";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Hueco";"Por cara";"By Face";"byface";"";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Hueco";"Agujero";"Shaft";"shaft";"";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Hueco";"Muro";"Wall";"opening";"";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Hueco";"Vertical";"Vertical";"vertical";"";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Hueco";"Buhardilla";"Dormer";"dormer";"";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Referencia";"Nivel";"Level";"level";"";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Referencia";"Rejilla";"Grid";"grid";"";Inactivo;Activo;Activo;Activo;Inactivo
+"Arquitectura";"Plano de trabajo";"Definir";"Set";"plane";"Sí";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Plano de trabajo";"Mostrar";"Show";"show";"";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Plano de trabajo";"Plano de referencia";"Ref Plane";"ref";"";Activo;Activo;Activo;Activo;Activo
+"Arquitectura";"Plano de trabajo";"Visor";"Viewer";"viewer";"";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Seleccionar";"Modificar";"Modify";"select";"";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Estructura";"Viga";"Beam";"beam";"";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Estructura";"Muro";"Wall";"structwall";"Sí";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Estructura";"Pilar";"Column";"column";"Sí";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Estructura";"Suelo";"Floor";"floor";"Sí";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Estructura";"Celosía";"Truss";"truss";"";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Estructura";"Tornapunta";"Brace";"brace";"";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Estructura";"Sistema de vigas";"Beam System";"beamSys";"";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Conexión";"Conexión";"Connection";"joint";"";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Conexión";"Automatización de conexiones";"Connection Automation";"jointAuto";"";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Cimentación";"Aislada";"Isolated";"footing";"";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Cimentación";"Muro";"Wall";"basewall";"";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Cimentación";"Losa";"Slab";"slab";"";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Modelo";"Componente";"Component";"sofa";"Sí";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Modelo";"Texto modelado";"Model Text";"text";"";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Modelo";"Línea de modelo";"Model Line";"line";"";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Modelo";"Grupo de modelo";"Model Group";"group";"Sí";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Hueco";"Por cara";"By Face";"byface";"";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Hueco";"Agujero";"Shaft";"shaft";"";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Hueco";"Muro";"Wall";"opening";"";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Hueco";"Vertical";"Vertical";"vertical";"";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Hueco";"Buhardilla";"Dormer";"dormer";"";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Referencia";"Nivel";"Level";"level";"";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Referencia";"Rejilla";"Grid";"grid";"";Inactivo;Activo;Activo;Activo;Inactivo
+"Estructura";"Plano de trabajo";"Definir";"Set";"plane";"Sí";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Plano de trabajo";"Mostrar";"Show";"show";"";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Plano de trabajo";"Plano de referencia";"Ref Plane";"ref";"";Activo;Activo;Activo;Activo;Activo
+"Estructura";"Plano de trabajo";"Visor";"Viewer";"viewer";"";Activo;Activo;Activo;Activo;Activo
+"Hormigón";"Seleccionar";"Modificar";"Modify";"select";"";Activo;Activo;Activo;Activo;Activo
+"Hormigón";"Refuerzo";"Armadura";"Rebar";"rebar";"";Activo;Activo;Activo;Activo;Activo
+"Hormigón";"Refuerzo";"Camino";"Path";"rebarPath";"";Activo;Activo;Activo;Activo;Activo
+"Hormigón";"Refuerzo";"Adaptada";"Morphed";"rebarMorph";"";Activo;Activo;Activo;Activo;Activo
+"Hormigón";"Refuerzo";"Área";"Area";"rebarArea";"";Activo;Activo;Activo;Activo;Activo
+"Hormigón";"Refuerzo";"Área de mallazo";"Fabric Area";"mesh";"";Activo;Activo;Activo;Activo;Activo
+"Hormigón";"Refuerzo";"Lámina de mallazo";"Fabric Sheet";"meshSheet";"";Activo;Activo;Activo;Activo;Activo
+"Hormigón";"Refuerzo";"Recubrimiento";"Cover";"cover";"";Activo;Activo;Activo;Activo;Activo
+"Hormigón";"Configuración";"Configuración de recubrimiento";"Cover Settings";"coverConfig";"";Activo;Activo;Activo;Activo;Activo
+"Hormigón";"Configuración";"Configuración de armadura";"Reinforcement Settings";"rebarConfig";"";Activo;Activo;Activo;Activo;Activo
+"Hormigón";"Detallado de prefabricado";"Dividir";"Split";"preSplit";"";Activo;Activo;Activo;Activo;Activo
+"Hormigón";"Detallado de prefabricado";"Piezas de montaje";"Mounting Parts";"preMount";"";Activo;Activo;Activo;Activo;Activo
+"Hormigón";"Detallado de prefabricado";"Armadura";"Reinforcement";"preRebar";"";Activo;Activo;Activo;Activo;Activo
+"Hormigón";"Detallado de prefabricado";"Lámina de mallazo personalizada";"Custom Fabric Sheet";"preSheet";"";Activo;Activo;Activo;Activo;Activo
+"Hormigón";"Detallado de prefabricado";"Planos de taller";"Shop Drawings";"preShop";"";Activo;Activo;Activo;Activo;Activo
+"Hormigón";"Detallado de prefabricado";"Exportación CAM";"CAM Export";"preCAM";"";Activo;Activo;Activo;Activo;Activo
+"Hormigón";"Configuración de prefabricado";"Configuración";"Configuration";"preConfig";"";Activo;Activo;Activo;Activo;Activo
+"Hormigón";"Configuración de prefabricado";"Configuración CFS";"CFS Config";"preCFS";"";Activo;Activo;Activo;Activo;Activo
+"Hormigón";"Plano de trabajo";"Definir";"Set";"plane";"Sí";Activo;Activo;Activo;Activo;Activo
+"Hormigón";"Plano de trabajo";"Mostrar";"Show";"show";"";Activo;Activo;Activo;Activo;Activo
+"Hormigón";"Plano de trabajo";"Plano de referencia";"Ref Plane";"ref";"";Activo;Activo;Activo;Activo;Activo
+"Hormigón";"Plano de trabajo";"Visor";"Viewer";"viewer";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Seleccionar";"Modificar";"Modify";"select";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Conexión";"Conexión";"Connection";"joint";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Conexión";"Automatización de conexiones";"Connection Automation";"jointAuto";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Elementos de fabricación";"Pletina";"Plate";"plate";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Elementos de fabricación";"Tornillos";"Bolts";"bolts";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Elementos de fabricación";"Anclajes";"Anchors";"anchor";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Elementos de fabricación";"Agujeros";"Holes";"holes";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Elementos de fabricación";"Conectores";"Shear Studs";"shear";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Elementos de fabricación";"Soldadura";"Weld";"weld";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Cortes";"Corte de contorno";"Contour Cut";"contour";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Cortes";"Corte";"Cut";"cutsteel";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Cortes";"Corte de esquina";"Corner Cut";"corner";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Cortes paramétricos";"Muesca";"Notch";"notch";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Cortes paramétricos";"Acortar";"Shorten";"shorten";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Cortes paramétricos";"Muesca";"Cope";"cope";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Modificar";"Mover";"Move";"move";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Modificar";"Copiar";"Copy";"copy";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Modificar";"Girar";"Rotate";"rotate";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Modificar";"Simetría";"Mirror";"mirror";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Modificar";"Matriz";"Array";"array";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Modificar";"Suprimir";"Delete";"delete";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Modelo";"Perfil de acero";"Steel Beam";"steel";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Modelo";"Pilar de acero";"Steel Column";"steelcol";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Modelo";"Línea de modelo";"Model Line";"line";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Modelo";"Grupo de modelo";"Model Group";"group";"Sí";Activo;Activo;Activo;Activo;Activo
+"Acero";"Plano de trabajo";"Definir";"Set";"plane";"Sí";Activo;Activo;Activo;Activo;Activo
+"Acero";"Plano de trabajo";"Mostrar";"Show";"show";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Plano de trabajo";"Plano de referencia";"Ref Plane";"ref";"";Activo;Activo;Activo;Activo;Activo
+"Acero";"Plano de trabajo";"Visor";"Viewer";"viewer";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Seleccionar";"Modificar";"Modify";"select";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Climatización";"Conducto";"Duct";"duct";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Climatización";"Marcador de conducto";"Duct Placeholder";"placeholder";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Climatización";"Unión de conducto";"Duct Fitting";"fitduct";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Climatización";"Accesorio de conducto";"Duct Accessory";"ductaccessory";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Climatización";"Convertir a flexible";"Convert to Flex Duct";"convertFlex";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Climatización";"Conducto flexible";"Flex Duct";"flex";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Climatización";"Terminal de aire";"Air Terminal";"air";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Fabricación";"Pieza de fabricación";"Fabrication Part";"fabrication";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Fabricación";"Enrutamiento multipunto";"Multi-Point Routing";"multiRoute";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Modelador de P&ID";"Modelador de P&ID";"P&ID Modeler";"pid";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Mecánica";"Equipo mecánico";"Mechanical Equipment";"machine";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Fontanería y tuberías";"Tubería";"Pipe";"pipe";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Fontanería y tuberías";"Marcador de tubería";"Pipe Placeholder";"pipePlace";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Fontanería y tuberías";"Tuberías paralelas";"Parallel Pipes";"parallel";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Fontanería y tuberías";"Unión de tubería";"Pipe Fitting";"fitting";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Fontanería y tuberías";"Accesorio de tubería";"Pipe Accessory";"pipeaccessory";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Fontanería y tuberías";"Tubería flexible";"Flex Pipe";"flexPipe";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Fontanería y tuberías";"Aparato sanitario";"Plumbing Fixture";"plumbing";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Fontanería y tuberías";"Instalación sanitaria";"Sanitary";"sanitary";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Protección contra incendios";"Rociador";"Sprinkler";"sprinkler";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Electricidad";"Cable";"Wire";"cable";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Electricidad";"Bandeja de cables";"Cable Tray";"tray";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Electricidad";"Tubo";"Conduit";"conduit";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Electricidad";"Tubos paralelos";"Parallel Conduits";"parallelC";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Electricidad";"Unión de bandeja";"Cable Tray Fitting";"trayFitting";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Electricidad";"Unión de tubo";"Conduit Fitting";"conduitFitting";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Electricidad";"Equipo eléctrico";"Electrical Equipment";"panel";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Electricidad";"Dispositivo";"Device";"device";"Sí";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Electricidad";"Luminaria";"Lighting Fixture";"light";"Sí";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Modelo";"Texto modelado";"Model Text";"text";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Modelo";"Línea de modelo";"Model Line";"line";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Modelo";"Grupo de modelo";"Model Group";"group";"Sí";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Referencia";"Nivel";"Level";"level";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Referencia";"Rejilla";"Grid";"grid";"";Inactivo;Activo;Activo;Activo;Inactivo
+"Sistemas";"Plano de trabajo";"Definir";"Set";"plane";"Sí";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Plano de trabajo";"Mostrar";"Show";"show";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Plano de trabajo";"Plano de referencia";"Ref Plane";"ref";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Plano de trabajo";"Visor";"Viewer";"viewer";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Redes";"Coordinación MEP";"Coordination";"mepView";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Redes";"Sistemas MEP";"Systems Browser";"networks";"";Activo;Activo;Activo;Activo;Activo
+"Sistemas";"Redes";"Cálculo MEP";"MEP Sizing";"sizing";"";Activo;Activo;Activo;Activo;Activo
+"Insertar";"Seleccionar";"Modificar";"Modify";"select";"";Activo;Activo;Activo;Activo;Activo
+"Insertar";"Gestionar";"Gestionar vínculos";"Manage Links";"links";"";Activo;Activo;Activo;Activo;Activo
+"Insertar";"Vincular";"Vincular GABI";"Link GABI";"link";"";Activo;Activo;Activo;Activo;Activo
+"Insertar";"Vincular";"Vincular IFC";"Link IFC";"ifc";"";Activo;Activo;Activo;Activo;Activo
+"Insertar";"Vincular";"Vincular CAD";"Link CAD";"linkcad";"";Activo;Activo;Activo;Activo;Activo
+"Insertar";"Vincular";"Vincular topografía";"Link Topography";"topo";"";Activo;Activo;Activo;Activo;Activo
+"Insertar";"Vincular";"Marcas de revisión DWF";"DWF Markup";"dwf";"";Activo;Activo;Activo;Activo;Activo
+"Insertar";"Vincular";"Estampado";"Decal";"decal";"";Activo;Activo;Activo;Activo;Activo
+"Insertar";"Vincular";"Nube de puntos";"Point Cloud";"cloud";"";Activo;Activo;Activo;Activo;Activo
+"Insertar";"Vincular";"Modelo de coordinación";"Coordination Model";"coord";"";Activo;Activo;Activo;Activo;Activo
+"Insertar";"Vincular";"Vincular PDF";"Link PDF";"linkpdf";"";Activo;Activo;Activo;Activo;Activo
+"Insertar";"Vincular";"Vincular imagen";"Link Image";"linkimg";"";Activo;Activo;Activo;Activo;Activo
+"Insertar";"Vincular";"Propiedades extendidas";"Extended Properties";"extProps";"";Activo;Activo;Activo;Activo;Activo
+"Insertar";"Importar";"Importar CAD";"Import CAD";"import";"";Activo;Activo;Activo;Activo;Activo
+"Insertar";"Importar";"Importar gbXML";"Import gbXML";"gbxml";"";Activo;Activo;Activo;Activo;Activo
+"Insertar";"Importar";"Importar PDF";"Import PDF";"importpdf";"";Activo;Activo;Activo;Activo;Activo
+"Insertar";"Importar";"Importar imagen";"Import Image";"importImage";"";Activo;Activo;Activo;Activo;Activo
+"Insertar";"Importar";"Importar GABI";"Import GABI";"importGBI";"";Activo;Activo;Activo;Activo;Activo
+"Insertar";"Cargar desde biblioteca";"Cargar familia";"Load Family";"load";"";Activo;Activo;Activo;Activo;Activo
+"Insertar";"Cargar desde biblioteca";"Editor de familias";"Family Editor";"family";"";Activo;Activo;Activo;Activo;Activo
+"Insertar";"Cargar desde biblioteca";"Biblioteca";"Get Content";"lib";"";Activo;Activo;Activo;Activo;Activo
+"Insertar";"Cargar desde biblioteca";"Cargar grupo";"Load as Group";"addGroup";"";Activo;Activo;Activo;Activo;Activo
+"Insertar";"Cargar desde biblioteca";"Insertar desde archivo";"Insert from File";"fromfile";"Sí";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Seleccionar";"Modificar";"Modify";"select";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Cota";"Alineada";"Aligned";"dim";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Cota";"Lineal";"Linear";"linear";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Cota";"Angular";"Angular";"angular";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Cota";"Radial";"Radial";"radial";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Cota";"Diámetro";"Diameter";"diameter";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Cota";"Longitud de arco";"Arc Length";"arc";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Cota";"Cota de elevación";"Spot Elevation";"spot";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Cota";"Coordenadas";"Spot Coordinate";"coordinate";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Cota";"Pendiente";"Spot Slope";"slope";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Detalle";"Línea de detalle";"Detail Line";"detailLine";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Detalle";"Región";"Region";"region";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Detalle";"Componente";"Component";"sofa";"Sí";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Detalle";"Nube de revisión";"Revision Cloud";"revision";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Detalle";"Grupo de detalle";"Detail Group";"detailGroup";"Sí";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Detalle";"Aislamiento";"Insulation";"insulation";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Texto";"Texto";"Text";"note";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Texto";"Ortografía";"Check Spelling";"spell";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Texto";"Buscar/Reemplazar";"Find/ Replace";"find";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Etiqueta";"Etiquetar por categoría";"Tag by Category";"categoryTag";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Etiqueta";"Etiquetar todo";"Tag All";"allTags";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Etiqueta";"Multicategoría";"Multi- Category";"multiTag";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Etiqueta";"Etiqueta de material";"Material Tag";"materialTag";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Etiqueta";"Etiquetar área";"Tag Area";"areaTag";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Etiqueta";"Etiquetar habitación";"Tag Room";"tag";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Etiqueta";"Referencia de vista";"View Reference";"refTag";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Etiqueta";"Número de huella";"Tread Number";"tread";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Etiqueta";"Nota clave";"Keynote";"keynote";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Relleno de color";"Leyenda";"Color Fill Legend";"legend";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Símbolo";"Símbolo";"Symbol";"symbol";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Símbolo";"Dirección de la luz";"Span Direction";"span";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Símbolo";"Viga";"Beam";"beamAnno";"";Activo;Activo;Activo;Activo;Activo
+"Anotar";"Símbolo";"Camino de escalera";"Stair Path";"stairPath";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Seleccionar";"Modificar";"Modify";"select";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Modelo analítico estructural";"Miembro";"Member";"member";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Modelo analítico estructural";"Panel";"Panel";"anaPanel";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Modelo analítico estructural";"Vínculo";"Link";"anaLink";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Modelo analítico estructural";"Condiciones de contorno";"Boundary Conditions";"boundary";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Modelo analítico estructural";"Cargas";"Loads";"loads";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Herramientas";"Automatización analítica";"Analytical Automation";"automation";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Espacios y zonas";"Espacio";"Space";"space";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Espacios y zonas";"Separador de espacios";"Space Separator";"spaceSep";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Espacios y zonas";"Etiqueta de espacio";"Space Tag";"spaceTag";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Espacios y zonas";"Asignación de nombres";"Space Naming";"zoneName";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Espacios y zonas";"Zona";"Zone";"zone";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Informes y tablas";"Tablas de paneles";"Panel Schedules";"panels";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Informes y tablas";"Tablas de planificación";"Schedule/ Quantities";"schedule";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Informes y tablas";"Informe de conductos";"Duct Pressure Loss Report";"ductReport";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Informes y tablas";"Informe de tuberías";"Pipe Pressure Loss Report";"pipeReport";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Comprobar sistemas";"Comprobar conductos";"Check Duct Systems";"ductCheck";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Comprobar sistemas";"Comprobar tuberías";"Check Pipe Systems";"pipeCheck";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Comprobar sistemas";"Comprobar cables";"Check Circuits";"cableCheck";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Comprobar sistemas";"Mostrar conexiones";"Show Disconnects";"ports";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Relleno de color";"Leyenda de conductos";"Duct Legend";"colorDuct";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Relleno de color";"Leyenda de tuberías";"Pipe Legend";"colorPipe";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Relleno de color";"Leyenda";"Color Fill Legend";"legend";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Optimización energética";"Configuración energética";"Energy Settings";"energy";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Optimización energética";"Mostrar modelo energético";"Show Energy Model";"energyView";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Optimización energética";"Simulación";"Run Energy Simulation";"simulation";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Optimización energética";"Comparar resultados";"Results & Compare";"results";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Análisis de ruta";"Camino del recorrido";"Path of Travel";"pathTravel";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Plano de trabajo";"Definir";"Set";"plane";"Sí";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Plano de trabajo";"Mostrar";"Show";"show";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Plano de trabajo";"Plano de referencia";"Ref Plane";"ref";"";Activo;Activo;Activo;Activo;Activo
+"Analizar";"Plano de trabajo";"Visor";"Viewer";"viewer";"";Activo;Activo;Activo;Activo;Activo
+"Masa y emplazamiento";"Seleccionar";"Modificar";"Modify";"select";"";Activo;Activo;Activo;Activo;Activo
+"Masa y emplazamiento";"Masa conceptual";"Mostrar masa según vista";"Show Mass by View Settings";"massShow";"";Activo;Activo;Activo;Activo;Activo
+"Masa y emplazamiento";"Masa conceptual";"Masa in situ";"In-Place Mass";"mass";"";Activo;Activo;Activo;Activo;Activo
+"Masa y emplazamiento";"Masa conceptual";"Colocar masa";"Place Mass";"massPlace";"";Activo;Activo;Activo;Activo;Activo
+"Masa y emplazamiento";"Modelo por cara";"Sistema de muro cortina";"Curtain System";"faceGlass";"";Activo;Activo;Activo;Activo;Activo
+"Masa y emplazamiento";"Modelo por cara";"Cubierta";"Roof";"faceRoof";"";Activo;Activo;Activo;Activo;Activo
+"Masa y emplazamiento";"Modelo por cara";"Muro";"Wall";"faceWall";"";Activo;Activo;Activo;Activo;Activo
+"Masa y emplazamiento";"Modelo por cara";"Suelo";"Floor";"faceFloor";"";Activo;Activo;Activo;Activo;Activo
+"Masa y emplazamiento";"Modelar emplazamiento";"Sólido topográfico";"Toposolid";"site";"";Activo;Activo;Activo;Activo;Activo
+"Masa y emplazamiento";"Modelar emplazamiento";"Componente de emplazamiento";"Site Component";"tree";"Sí";Activo;Activo;Activo;Activo;Activo
+"Masa y emplazamiento";"Modelar emplazamiento";"Componente de aparcamiento";"Parking Component";"parking";"";Activo;Activo;Activo;Activo;Activo
+"Masa y emplazamiento";"Modificar emplazamiento";"Subdividir";"Sub-Divide";"subdivide";"";Activo;Activo;Activo;Activo;Activo
+"Masa y emplazamiento";"Modificar emplazamiento";"Línea de propiedad";"Property Line";"propertyLine";"";Activo;Activo;Activo;Activo;Activo
+"Masa y emplazamiento";"Modificar emplazamiento";"Región nivelada";"Graded Region";"graded";"";Activo;Activo;Activo;Activo;Activo
+"Masa y emplazamiento";"Modificar emplazamiento";"Etiquetar curvas de nivel";"Label Contours";"siteLabel";"";Activo;Activo;Activo;Activo;Activo
+"Masa y emplazamiento";"Plano de trabajo";"Definir";"Set";"plane";"Sí";Activo;Activo;Activo;Activo;Activo
+"Masa y emplazamiento";"Plano de trabajo";"Mostrar";"Show";"show";"";Activo;Activo;Activo;Activo;Activo
+"Masa y emplazamiento";"Plano de trabajo";"Plano de referencia";"Ref Plane";"ref";"";Activo;Activo;Activo;Activo;Activo
+"Masa y emplazamiento";"Plano de trabajo";"Visor";"Viewer";"viewer";"";Activo;Activo;Activo;Activo;Activo
+"Colaborar";"Seleccionar";"Modificar";"Modify";"select";"";Activo;Activo;Activo;Activo;Activo
+"Colaborar";"Solicitudes de edición";"Solicitudes de edición";"Editing Requests";"requests";"";Activo;Activo;Activo;Activo;Activo
+"Colaborar";"Administrar colaboración";"Colaborar";"Collaborate";"collab";"";Activo;Activo;Activo;Activo;Activo
+"Colaborar";"Administrar colaboración";"Subproyectos";"Worksets";"users";"";Activo;Activo;Activo;Activo;Activo
+"Colaborar";"Sincronizar";"Sincronizar";"Synchronize";"sync";"";Activo;Activo;Activo;Activo;Activo
+"Colaborar";"Sincronizar";"Volver a cargar lo más reciente";"Reload Latest";"reload";"";Activo;Activo;Activo;Activo;Activo
+"Colaborar";"Sincronizar";"Ceder todo lo mío";"Relinquish All Mine";"relinquish";"";Activo;Activo;Activo;Activo;Activo
+"Colaborar";"Gestionar modelos";"Monitor de compartición";"Worksharing Monitor";"workMonitor";"";Activo;Activo;Activo;Activo;Activo
+"Colaborar";"Gestionar modelos";"Mostrar historial";"Show History";"history";"";Activo;Activo;Activo;Activo;Activo
+"Colaborar";"Gestionar modelos";"Restaurar copia";"Restore Backup";"backup";"";Activo;Activo;Activo;Activo;Activo
+"Colaborar";"Gestionar modelos";"Configuración de publicación";"Publish Settings";"publish";"";Activo;Activo;Activo;Activo;Activo
+"Colaborar";"Coordinar";"Copiar/Supervisar";"Copy/Monitor";"monitor";"";Activo;Activo;Activo;Activo;Activo
+"Colaborar";"Coordinar";"Revisar coordinación";"Coordination Review";"compare";"";Activo;Activo;Activo;Activo;Activo
+"Colaborar";"Coordinar";"Configuración de coordinación";"Coordination Settings";"coordConfig";"";Activo;Activo;Activo;Activo;Activo
+"Colaborar";"Coordinar";"Reconciliar anfitrión";"Reconcile Hosting";"reconcile";"";Activo;Activo;Activo;Activo;Activo
+"Colaborar";"Coordinar";"Comprobación de interferencias";"Interference Check";"audit";"";Activo;Activo;Activo;Activo;Activo
+"Colaborar";"Coordinar";"Cambios de modelo de coordinación";"Coordination Model Changes";"coordChange";"";Activo;Activo;Activo;Activo;Activo
+"Colaborar";"Comunicar";"Incidencias";"Issues";"issues";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Seleccionar";"Modificar";"Modify";"select";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Gráficos";"Plantillas de vista";"View Templates";"viewTemplate";"";Activo;Activo;Activo;Activo;Inactivo
+"Vista";"Gráficos";"Visibilidad/Gráficos";"Visibility/ Graphics";"visibility";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Gráficos";"Filtros";"Filters";"viewFilter";"";Activo;Activo;Activo;Activo;Inactivo
+"Vista";"Gráficos";"Líneas finas";"Thin Lines";"thin";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Gráficos";"Visualización de gráficos";"Graphic Display";"graphics";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Gráficos";"Sombras";"Shadows";"shadow";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Gráficos";"Tema del lienzo";"Canvas Theme";"darkCanvas";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Presentación";"Renderizar";"Render";"render";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Presentación";"Galería de renderización";"Render Gallery";"renderGallery";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Crear";"Vista 3D";"3D View";"three";"Sí";Activo;Activo;Activo;Activo;Activo
+"Vista";"Crear";"Sección";"Section";"section";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Crear";"Llamada";"Callout";"callout";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Crear";"Vista de diseño";"Drafting View";"drafting";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Crear";"Alzado";"Elevation";"elevation";"Sí";Activo;Activo;Activo;Activo;Activo
+"Vista";"Crear";"Vistas de plano";"Plan Views";"plan";"Sí";Activo;Activo;Activo;Activo;Activo
+"Vista";"Crear";"Duplicar vista";"Duplicate View";"duplicate";"Sí";Activo;Activo;Activo;Activo;Activo
+"Vista";"Crear";"Leyendas";"Legends";"legends";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Crear";"Tablas de planificación";"Schedule/ Quantities";"schedule";"Sí";Activo;Activo;Activo;Activo;Activo
+"Vista";"Crear";"Caja de referencia";"Scope Box";"scope";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Composición de plano";"Plano";"Sheet";"sheet";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Composición de plano";"Cuadro de rotulación";"Title Block";"titleBlock";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Composición de plano";"Revisiones";"Revisions";"revisionSheet";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Composición de plano";"Rejilla guía";"Guide Grid";"guide";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Composición de plano";"Línea coincidente";"Matchline";"matchline";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Composición de plano";"Referencia de vista";"View Reference";"refTag";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Composición de plano";"Colocar vista";"Place View";"viewport";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Ventanas";"Cambiar ventanas";"Switch Windows";"switch";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Ventanas";"Cerrar inactivas";"Close Hidden";"closeViews";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Ventanas";"Replicar";"Replicate";"replicate";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Ventanas";"Vistas en fichas";"Tab Views";"single";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Ventanas";"Mosaico de vistas";"Tile";"tile";"";Activo;Activo;Activo;Activo;Activo
+"Vista";"Ventanas";"Interfaz de usuario";"User Interface";"ui";"Sí";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Seleccionar";"Modificar";"Modify";"select";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Configuración";"Materiales";"Materials";"materials";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Configuración";"Estilos de objeto";"Object Styles";"objectstyle";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Configuración";"Forzados de cursor";"Snaps";"snapSet";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Configuración";"Información de proyecto";"Project Information";"info";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Configuración";"Servicio de parámetros";"Parameters Service";"parametersService";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Configuración";"Parámetros de proyecto";"Project Parameters";"params";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Configuración";"Parámetros compartidos";"Shared Parameters";"sharedParams";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Configuración";"Parámetros globales";"Global Parameters";"globalParams";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Configuración";"Transferir normas de proyecto";"Transfer Project Standards";"transfer";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Configuración";"Limpiar elementos no utilizados";"Purge Unused";"purge";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Configuración";"Unidades de proyecto";"Project Units";"units";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Configuración";"Configuración estructural";"Structural Settings";"structuralSettings";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Configuración";"Configuración MEP";"MEP Settings";"mepSettings";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Configuración";"Plantillas de tabla de planificación de paneles";"Panel Schedule Templates";"panelTemplates";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Configuración";"Configuración adicional";"Additional Settings";"settings";"Sí";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Ubicación del proyecto";"Ubicación";"Location";"place";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Ubicación del proyecto";"Coordenadas";"Coordinates";"coordinates";"Sí";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Ubicación del proyecto";"Posición";"Position";"position";"Sí";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Opciones de diseño";"Opciones de diseño";"Design Options";"designOptions";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Opciones de diseño";"Añadir a conjunto";"Add to Set";"designAdd";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Opciones de diseño";"Designar para editar";"Pick to Edit";"designPick";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Diseño generativo";"Crear estudio";"Create Study";"studyNew";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Diseño generativo";"Explorar resultados";"Explore Outcomes";"studyOpen";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Gestionar proyecto";"Gestionar vínculos";"Manage Links";"links";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Gestionar proyecto";"Tipos de estampado";"Decal Types";"decalTypes";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Gestionar proyecto";"Vista inicial";"Starting View";"startView";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Proceso por fases";"Fases";"Phases";"phase";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Selección";"Guardar";"Save";"saveSelection";"";Inactivo;Inactivo;Activo;Activo;Inactivo
+"Gestionar";"Selección";"Cargar";"Load";"loadSelection";"";Inactivo;Inactivo;Activo;Activo;Activo
+"Gestionar";"Selección";"Editar";"Edit";"editSelection";"";Inactivo;Inactivo;Activo;Activo;Activo
+"Gestionar";"Consultar";"ID de selección";"IDs of Selection";"selectionIds";"";Inactivo;Inactivo;Activo;Activo;Inactivo
+"Gestionar";"Consultar";"Seleccionar por ID";"Select by ID";"selectId";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Consultar";"Revisar avisos";"Review Warnings";"review";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Macros";"Administrador de macros";"Macro Manager";"macroManager";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Macros";"Seguridad de macros";"Macro Security";"macroSecurity";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Programación visual";"Dynamo";"Dynamo";"dynamo";"";Activo;Activo;Activo;Activo;Activo
+"Gestionar";"Programación visual";"Reproductor de Dynamo";"Dynamo Player";"player";"";Activo;Activo;Activo;Activo;Activo
+"Complementos";"Seleccionar";"Modificar";"Modify";"select";"";Activo;Activo;Activo;Activo;Activo
+"Complementos";"Herramientas externas";"Herramientas externas";"External Tools";"external";"Sí";Activo;Activo;Activo;Activo;Activo
+"Complementos";"Entrega BIM";"Validar IDS";"Validate IDS";"auditIDS";"";Activo;Activo;Activo;Activo;Activo
+"Complementos";"Entrega BIM";"Clasificación";"Classification";"classBIM";"";Activo;Activo;Activo;Activo;Activo
+"Complementos";"Entrega BIM";"Presupuesto";"Cost estimate";"estimateBC3";"";Activo;Activo;Activo;Activo;Activo
+"Complementos";"Entrega BIM";"Eje IFC 4.3";"IFC alignment";"axisIFC";"";Activo;Activo;Activo;Activo;Activo
+"Complementos";"Entrega BIM";"Exportar BCF";"Export BCF";"issuesBCF";"";Activo;Activo;Activo;Activo;Activo
+"Complementos";"Entrega BIM";"Perfil OCCT";"OCCT profile";"solidOC";"";Activo;Activo;Activo;Activo;Activo
+"Complementos";"API 2027";"API 2027";"API 2027";"api";"";Activo;Activo;Activo;Activo;Activo
+"Complementos";"GABI · Cerchas";"Celosía";"Truss";"truss";"";Activo;Activo;Activo;Activo;Activo
+"Complementos";"GABI · Cerchas";"Configurar cercha";"Truss Designer";"trussSettings";"";Activo;Activo;Activo;Activo;Activo
+"Complementos";"GABI · Cerchas";"Exportar DXF";"Export DXF";"dxf";"";Activo;Activo;Activo;Activo;Activo
+"Complementos";"Intercambio";"Importar CAD";"Import CAD";"import";"";Activo;Activo;Activo;Activo;Activo
+"Complementos";"Intercambio";"Exportar OBJ";"Export OBJ";"obj";"";Activo;Activo;Activo;Activo;Activo
+"Complementos";"Intercambio";"Exportar STL";"Export STL";"stl";"";Activo;Activo;Activo;Activo;Activo
+"Complementos";"Intercambio";"Exportar CSV";"Export CSV";"csv";"";Activo;Activo;Activo;Activo;Activo
+"Complementos";"Familias";"Editor de familias";"Family Editor";"family";"";Activo;Activo;Activo;Activo;Activo
+"Complementos";"Familias";"Cargar familia";"Load Family";"load";"";Activo;Activo;Activo;Activo;Activo
+"Complementos";"Familias";"Guardar familia";"Save Family";"saveFamily";"";Activo;Activo;Activo;Activo;Activo
+"Complementos";"GABI";"Componente de emplazamiento";"Site Component";"tree";"";Activo;Activo;Activo;Activo;Activo
+"Complementos";"GABI";"Jardinera";"Planter";"plant";"";Activo;Activo;Activo;Activo;Activo
+"Complementos";"GABI";"Piscina";"Pool";"pool";"";Activo;Activo;Activo;Activo;Activo
+"Complementos";"GABI";"Guardar como";"Save As";"saveas";"";Activo;Activo;Activo;Activo;Activo
+"Complementos";"GABI";"Exportar";"Export";"export";"";Activo;Activo;Activo;Activo;Activo
+"Complementos";"GABI";"Imprimir";"Print";"print";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Seleccionar";"Modificar";"Modify";"select";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Propiedades";"Editar tipo";"Edit Type";"type";"";Inactivo;Inactivo;Activo;Activo;Inactivo
+"Modificar";"Propiedades";"Propiedades";"Properties";"props";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Portapapeles";"Pegar";"Paste";"paste";"Sí";Inactivo;Inactivo;Inactivo;Activo;Activo
+"Modificar";"Portapapeles";"Cortar";"Cut";"cut";"";Inactivo;Inactivo;Activo;Activo;Inactivo
+"Modificar";"Portapapeles";"Copiar";"Copy";"clipboard";"";Inactivo;Inactivo;Activo;Activo;Inactivo
+"Modificar";"Portapapeles";"Igualar tipo";"Match Type";"match";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Geometría";"Muesca";"Cope";"cope";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Geometría";"Cortar";"Cut";"cutGeo";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Geometría";"Unir";"Join";"join";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Geometría";"Separar geometría";"Unjoin Geometry";"unjoin";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Geometría";"Cambiar orden de unión";"Switch Join Order";"switchJoin";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Geometría";"Tipo de línea";"Linework";"linework";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Geometría";"Uniones de muros";"Wall Joins";"wallJoin";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Geometría";"Uniones de viga y pilar";"Beam/Column Joins";"beamJoin";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Geometría";"Derribar";"Demolish";"demolish";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Controles";"Activar";"Activate";"activate";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Modificar";"Alinear";"Align";"align";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Modificar";"Mover";"Move";"move";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Modificar";"Desfase";"Offset";"offset";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Modificar";"Copiar";"Copy";"copy";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Modificar";"Simetría";"Mirror";"mirror";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Modificar";"Girar";"Rotate";"rotate";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Modificar";"Simetría por eje";"Mirror - Draw Axis";"mirrorLine";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Modificar";"Recortar/Extender";"Trim/Extend";"trim";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Modificar";"Dividir";"Split Element";"split";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Modificar";"Matriz";"Array";"array";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Modificar";"Recortar un elemento";"Trim Single";"trimSingle";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Modificar";"Dividir con separación";"Split with Gap";"splitGap";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Modificar";"Escala";"Scale";"scaleEdit";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Modificar";"Recortar varios elementos";"Trim Multiple";"trimMulti";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Modificar";"Desbloquear";"Unpin";"unpin";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Modificar";"Bloquear";"Pin";"pin";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Modificar";"Suprimir";"Delete";"delete";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Vista";"Ocultar";"Hide";"hide";"Sí";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Vista";"Pintar";"Paint";"paint";"Sí";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Vista";"Perfil de corte";"Cut Profile";"profile";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Vista";"Caja de selección";"Selection Box";"box";"";Inactivo;Inactivo;Activo;Activo;Inactivo
+"Modificar";"Vista";"Mostrar líneas ocultas";"Show Hidden Lines";"lines";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Vista";"Restablecer";"Reset";"reset";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Medir";"Medir";"Measure";"ruler";"Sí";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Medir";"Alineada";"Aligned";"dim";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Crear";"Crear montaje";"Create Assembly";"assembly";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Crear";"Crear grupo";"Create Group";"createGroup";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Crear";"Crear piezas";"Create Parts";"parts";"";Activo;Activo;Activo;Activo;Activo
+"Modificar";"Crear";"Crear similar";"Create Similar";"similar";"";Activo;Activo;Activo;Activo;Activo

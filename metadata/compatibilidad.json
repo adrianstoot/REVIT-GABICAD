@@ -1,0 +1,20 @@
+[
+  {
+    "name": "examples/Casa del Lago.gbi",
+    "before": 216,
+    "after": 217,
+    "added": "Mesa paramétrica 1600"
+  },
+  {
+    "name": "output/playwright/desktop.gbi",
+    "before": 216,
+    "after": 217,
+    "added": "Mesa paramétrica 1600"
+  },
+  {
+    "name": "output/playwright/roundtrip.gbi",
+    "before": 5,
+    "after": 6,
+    "added": "Mesa paramétrica 1600"
+  }
+]

@@ -1,0 +1,3592 @@
+{
+  "ID_BUTTON_SELECT": {
+    "name": "Modificar",
+    "keys": "MD",
+    "page": 1
+  },
+  "ID_TOGGLE_ALLOW_LINK_SELECTION": {
+    "name": "Seleccionar vínculos",
+    "keys": "",
+    "page": 1
+  },
+  "ID_TOGGLE_ALLOW_UNDERLAY_SELECTION": {
+    "name": "Seleccionar elementos subyacentes",
+    "keys": "",
+    "page": 1
+  },
+  "ID_TOGGLE_ALLOW_PINNED_SELECTION": {
+    "name": "Seleccionar elementos bloqueados",
+    "keys": "",
+    "page": 1
+  },
+  "ID_TOGGLE_ALLOW_FACE_SELECTION": {
+    "name": "Selección elementos por cara",
+    "keys": "",
+    "page": 1
+  },
+  "ID_TOGGLE_ALLOW_DRAG_ON_SELECTION": {
+    "name": "Arrastrar elementos en selección",
+    "keys": "",
+    "page": 1
+  },
+  "ID_TOGGLE_PROPERTIES_PALETTE": {
+    "name": "Propiedades",
+    "keys": "PP#Ctrl+1#VP",
+    "page": 1
+  },
+  "ID_OBJECTS_FAMILYHOST": {
+    "name": "Parámetros y categoría de familia",
+    "keys": "",
+    "page": 1
+  },
+  "ID_FAMILY_TYPE": {
+    "name": "Tipos de familia",
+    "keys": "",
+    "page": 1
+  },
+  "ID_OBJECTS_EXTRUSION": {
+    "name": "Extrusión sólida",
+    "keys": "",
+    "page": 1
+  },
+  "ID_OBJECTS_BLEND": {
+    "name": "Fundido sólido",
+    "keys": "",
+    "page": 1
+  },
+  "ID_OBJECTS_REVOLUTION": {
+    "name": "Revolución sólida",
+    "keys": "",
+    "page": 1
+  },
+  "ID_OBJECTS_SWEEP": {
+    "name": "Barrido sólido",
+    "keys": "",
+    "page": 1
+  },
+  "ID_OBJECTS_SWEPTBLEND": {
+    "name": "Fundido de barrido sólido",
+    "keys": "",
+    "page": 1
+  },
+  "ID_OBJECTS_EXTRUSION_CUT": {
+    "name": "Formas vacías:Extrusión vacía",
+    "keys": "",
+    "page": 1
+  },
+  "ID_OBJECTS_BLEND_CUT": {
+    "name": "Formas vacías:Fundido vacío",
+    "keys": "",
+    "page": 1
+  },
+  "ID_OBJECTS_REVOLUTION_CUT": {
+    "name": "Formas vacías:Revolución vacía",
+    "keys": "",
+    "page": 1
+  },
+  "ID_OBJECTS_SWEEP_CUT": {
+    "name": "Formas vacías:Barrido vacío",
+    "keys": "",
+    "page": 1
+  },
+  "ID_OBJECTS_SWEPTBLEND_CUT": {
+    "name": "Formas vacías:Fundido de barrido vacío",
+    "keys": "",
+    "page": 1
+  },
+  "ID_OBJECTS_CURVE": {
+    "name": "Línea de modelo; Línea de contorno; Línea de armadura",
+    "keys": "LI",
+    "page": 1
+  },
+  "ID_OBJECTS_FAMSYM": {
+    "name": "Colocar un componente",
+    "keys": "CM",
+    "page": 1
+  },
+  "ID_OBJECTS_PLACE_GROUP": {
+    "name": "Grupo de modelo:Colocar grupo de modelo",
+    "keys": "",
+    "page": 1
+  },
+  "ID_EDIT_GROUP": {
+    "name": "Grupo de modelo:Crear grupo; Grupo de detalles:Crear grupo; Crear grupo",
+    "keys": "GP",
+    "page": 1
+  },
+  "ID_OBJECTS_MODELTEXT": {
+    "name": "Texto de modelo",
+    "keys": "",
+    "page": 1
+  },
+  "ID_OBJECTS_OPENING": {
+    "name": "Hueco",
+    "keys": "",
+    "page": 1
+  },
+  "ID_OBJECTS_CONTROL": {
+    "name": "Control",
+    "keys": "",
+    "page": 1
+  },
+  "ID_OBJECTS_REFERENCE_CURVE": {
+    "name": "Línea de referencia; Línea de referencia",
+    "keys": "",
+    "page": 1
+  },
+  "ID_OBJECTS_CLINE": {
+    "name": "Plano de referencia; Plano de referencia",
+    "keys": "RP",
+    "page": 1
+  },
+  "ID_SKETCH_PLANE_TOOL": {
+    "name": "Definir plano de trabajo",
+    "keys": "",
+    "page": 1
+  },
+  "ID_SKETCH_GRID_VIS": {
+    "name": "Mostrar plano de trabajo",
+    "keys": "",
+    "page": 1
+  },
+  "ID_WORKPLANE_VIEW": {
+    "name": "Visor de plano de trabajo",
+    "keys": "",
+    "page": 1
+  },
+  "ID_FILE_IMPORT": {
+    "name": "Importar CAD",
+    "keys": "",
+    "page": 1
+  },
+  "ID_INSERT_VIEWS_FROM_FILE": {
+    "name": "Insertar desde archivo:Insertar vistas desde archivo",
+    "keys": "",
+    "page": 1
+  },
+  "ID_INSERT_2D_ELEMENTS_FROM_FILE": {
+    "name": "Insertar desde archivo:Insertar elementos 2D desde archivo",
+    "keys": "",
+    "page": 1
+  },
+  "ID_OBJECTS_RASTER": {
+    "name": "Imagen",
+    "keys": "",
+    "page": 1
+  },
+  "ID_EDIT_RASTER_SYMBOLS": {
+    "name": "Gestionar imágenes",
+    "keys": "",
+    "page": 1
+  },
+  "ID_FAMILY_LOAD": {
+    "name": "Cargar familia; Cargar familia de armazón; Cargar formas",
+    "keys": "",
+    "page": 1
+  },
+  "ID_LOAD_GROUP": {
+    "name": "Cargar como grupo",
+    "keys": "",
+    "page": 1
+  },
+  "ID_ANNOTATIONS_DIMENSION_ALIGNED": {
+    "name": "Cota alineada",
+    "keys": "DI",
+    "page": 1
+  },
+  "ID_ANNOTATIONS_DIMENSION_ANGULAR": {
+    "name": "Cota angular",
+    "keys": "",
+    "page": 1
+  },
+  "ID_ANNOTATIONS_DIMENSION_RADIAL": {
+    "name": "Cota radial",
+    "keys": "",
+    "page": 1
+  },
+  "ID_ANNOTATIONS_DIMENSION_DIAMETER": {
+    "name": "Cota diametral",
+    "keys": "",
+    "page": 2
+  },
+  "ID_ANNOTATIONS_DIMENSION_ARCLENGTH": {
+    "name": "Cota de longitud de arco",
+    "keys": "",
+    "page": 2
+  },
+  "ID_SETTINGS_DIMENSIONS_LINEAR": {
+    "name": "Tipos de cota lineal",
+    "keys": "",
+    "page": 2
+  },
+  "ID_SETTINGS_DIMENSIONS_ANGULAR": {
+    "name": "Tipos de cota angular",
+    "keys": "",
+    "page": 2
+  },
+  "ID_SETTINGS_DIMENSIONS_RADIAL": {
+    "name": "Tipos de cota radial",
+    "keys": "",
+    "page": 2
+  },
+  "ID_SETTINGS_DIMENSIONS_DIAMETER": {
+    "name": "Tipos de cota diametral",
+    "keys": "",
+    "page": 2
+  },
+  "ID_OBJECTS_VIEW_DIR_SPEC_CURVE": {
+    "name": "Línea simbólica",
+    "keys": "",
+    "page": 2
+  },
+  "ID_OBJECTS_FAMDETAIL": {
+    "name": "Componente de detalle; Componente de detalle",
+    "keys": "",
+    "page": 2
+  },
+  "ID_OBJECTS_PLACE_DETAIL_GROUP": {
+    "name": "Grupo de detalles:Colocar grupo de detalles",
+    "keys": "",
+    "page": 2
+  },
+  "ID_OBJECTS_FAM_ANN_INST": {
+    "name": "Símbolo",
+    "keys": "",
+    "page": 2
+  },
+  "ID_MASKING_REGION": {
+    "name": "Región de máscara; Región de máscara",
+    "keys": "",
+    "page": 2
+  },
+  "ID_OBJECTS_TEXT_NOTE": {
+    "name": "Texto",
+    "keys": "TX",
+    "page": 2
+  },
+  "ID_CHECK_SPELLING": {
+    "name": "Corrección ortográfica",
+    "keys": "",
+    "page": 2
+  },
+  "ID_FIND_REPLACE": {
+    "name": "Buscar/Reemplazar",
+    "keys": "FR",
+    "page": 2
+  },
+  "ID_VIEW_CATEGORY_VISIBILITY": {
+    "name": "Visibilidad/Gráficos",
+    "keys": "VG#VV",
+    "page": 2
+  },
+  "ID_THIN_LINES": {
+    "name": "Líneas finas; Líneas finas",
+    "keys": "TL",
+    "page": 2
+  },
+  "ID_VIEW_DEFAULT_3DVIEW": {
+    "name": "Vista 3D; Vista 3D por defecto",
+    "keys": "",
+    "page": 2
+  },
+  "ID_VIEW_NEW_3DVIEW": {
+    "name": "Vista 3D:Cámara; Vista 3D por defecto:Cámara",
+    "keys": "",
+    "page": 2
+  },
+  "ID_VIEW_NEW_WALKTHROUGH": {
+    "name": "Vista 3D:Recorrido; Vista 3D por defecto:Recorrido",
+    "keys": "",
+    "page": 2
+  },
+  "ID_VIEW_NEW_SECTION": {
+    "name": "Sección",
+    "keys": "",
+    "page": 2
+  },
+  "ID_VIEW_NEW_PLAN": {
+    "name": "Vistas de plano:Plano de planta",
+    "keys": "",
+    "page": 2
+  },
+  "ID_VIEW_NEW_RCP": {
+    "name": "Vistas de plano:Plano de techo reflejado",
+    "keys": "",
+    "page": 2
+  },
+  "ID_NEW_PLAN_REGION": {
+    "name": "Vistas de plano:Región de plano",
+    "keys": "",
+    "page": 2
+  },
+  "ID_VIEW_NEW_AREASCHEME": {
+    "name": "Vistas de plano:Plano de área; Área:Plano de área",
+    "keys": "",
+    "page": 2
+  },
+  "ID_BUTTON_BRACING_ELEVATION": {
+    "name": "Alzado; Alzado:Alzado de estructura",
+    "keys": "",
+    "page": 2
+  },
+  "ID_BUTTON_INTERIOR_ROOM_ELEVATION": {
+    "name": "Alzado:Alzado de edificio",
+    "keys": "",
+    "page": 2
+  },
+  "ID_PRJBROWSER_COPY": {
+    "name": "Duplicar vista:Duplicar vista",
+    "keys": "",
+    "page": 2
+  },
+  "ID_DUPLICATE_WITH_DETAILING": {
+    "name": "Duplicar vista:Duplicar con detalles",
+    "keys": "",
+    "page": 2
+  },
+  "ID_CREATE_DEPENDENT_VIEW": {
+    "name": "Duplicar vista:Duplicar como dependiente",
+    "keys": "",
+    "page": 2
+  },
+  "ID_VIEW_NEW_LEGEND": {
+    "name": "Leyendas:Leyenda",
+    "keys": "",
+    "page": 2
+  },
+  "ID_VIEW_NEW_KEYNOTE_LEGEND": {
+    "name": "Leyendas:Leyenda de nota clave",
+    "keys": "",
+    "page": 2
+  },
+  "ID_VIEW_NEW_SCHEDULE": {
+    "name": "Tablas de planificación:Tabla de planificación/Cantidades",
+    "keys": "",
+    "page": 2
+  },
+  "ID_VIEW_NEW_MATERIAL_TAKEOFF": {
+    "name": "Tablas de planificación:Cómputo de materiales",
+    "keys": "",
+    "page": 2
+  },
+  "ID_VIEW_NEW_DRAWING_LIST": {
+    "name": "Tablas de planificación:Lista de planos",
+    "keys": "",
+    "page": 2
+  },
+  "ID_VIEW_NEW_NOTE_BLOCK": {
+    "name": "Tablas de planificación:Bloque de notas",
+    "keys": "",
+    "page": 2
+  },
+  "ID_NEW_VIEWLIST": {
+    "name": "Tablas de planificación:Lista de vistas",
+    "keys": "",
+    "page": 2
+  },
+  "ID_WINDOW_CLOSE_HIDDEN": {
+    "name": "Cerrar ventanas ocultas",
+    "keys": "",
+    "page": 2
+  },
+  "ID_WINDOW_NEW": {
+    "name": "Replicar ventana",
+    "keys": "",
+    "page": 2
+  },
+  "ID_WINDOW_CASCADE": {
+    "name": "Cascada",
+    "keys": "WC",
+    "page": 2
+  },
+  "ID_WINDOW_TILE_VERT": {
+    "name": "Mosaico",
+    "keys": "WT",
+    "page": 2
+  },
+  "ID_SHOW_VIEWCUBE": {
+    "name": "ViewCube",
+    "keys": "",
+    "page": 2
+  },
+  "ID_NAVIGATION_BAR": {
+    "name": "Barra de navegación",
+    "keys": "",
+    "page": 2
+  },
+  "ID_VIEW_PROJECTEXPLORER": {
+    "name": "Navegador de proyectos",
+    "keys": "",
+    "page": 2
+  },
+  "ID_VIEW_STATUS_BAR": {
+    "name": "Barra de estado",
+    "keys": "",
+    "page": 2
+  },
+  "ID_STARTUP_PAGE": {
+    "name": "Archivos recientes",
+    "keys": "",
+    "page": 2
+  },
+  "ID_BROWSER_ORGANIZATION": {
+    "name": "Organización de navegador",
+    "keys": "",
+    "page": 2
+  },
+  "ID_KEYBOARD_SHORTCUT_DIALOG": {
+    "name": "Teclas de acceso rápido",
+    "keys": "KS",
+    "page": 2
+  },
+  "ID_SETTINGS_MATERIALS": {
+    "name": "Materiales",
+    "keys": "",
+    "page": 2
+  },
+  "ID_SETTINGS_OBJECTSTYLES": {
+    "name": "Estilos de objeto",
+    "keys": "",
+    "page": 2
+  },
+  "ID_SETTINGS_SNAPPING": {
+    "name": "Forzados de cursor",
+    "keys": "",
+    "page": 2
+  },
+  "ID_FILE_EXTERNAL_PARAMETERS": {
+    "name": "Parámetros compartidos",
+    "keys": "",
+    "page": 2
+  },
+  "ID_TRANSFER_PROJECT_STANDARDS": {
+    "name": "Transferir normas de proyecto",
+    "keys": "",
+    "page": 2
+  },
+  "ID_PURGE_UNUSED": {
+    "name": "Limpiar elementos no utilizados",
+    "keys": "",
+    "page": 2
+  },
+  "ID_SETTINGS_UNITS": {
+    "name": "Unidades",
+    "keys": "UN",
+    "page": 2
+  },
+  "ID_SETTINGS_FILLPATTERNS": {
+    "name": "Configuración adicional:Patrones de relleno",
+    "keys": "",
+    "page": 2
+  },
+  "ID_SETTINGS_LINE_STYLES": {
+    "name": "Configuración adicional:Estilos de línea",
+    "keys": "",
+    "page": 2
+  },
+  "ID_SETTINGS_PENS": {
+    "name": "Configuración adicional:Grosores de línea",
+    "keys": "",
+    "page": 2
+  },
+  "ID_SETTINGS_PEN_FONTS": {
+    "name": "Configuración adicional:Patrones de línea",
+    "keys": "",
+    "page": 2
+  },
+  "ID_VIEWTAGSTYLES_SECTIONTAGS": {
+    "name": "Configuración adicional:Etiquetas de sección",
+    "keys": "",
+    "page": 2
+  },
+  "ID_SETTINGS_ANNOTATIONS_LEADERS": {
+    "name": "Configuración adicional:Puntas de flecha",
+    "keys": "",
+    "page": 2
+  },
+  "ID_SETTINGS_DIMENSIONS": {
+    "name": "Configuración adicional:Cotas temporales",
+    "keys": "",
+    "page": 2
+  },
+  "ID_SETTINGS_KEYNOTING": {
+    "name": "Configuración adicional:Configuración de creación de notas clave",
+    "keys": "",
+    "page": 2
+  },
+  "ID_DETAIL_LEVEL": {
+    "name": "Configuración adicional:Nivel de detalle",
+    "keys": "",
+    "page": 3
+  },
+  "ID_SETTINGS_ASSEMBLY_CODE": {
+    "name": "Configuración adicional:Código de montaje",
+    "keys": "",
+    "page": 3
+  },
+  "ID_IDS_OF_SELECTION": {
+    "name": "ID de elemento de selección",
+    "keys": "",
+    "page": 3
+  },
+  "ID_SELECT_BY_ID": {
+    "name": "Seleccionar por ID",
+    "keys": "",
+    "page": 3
+  },
+  "ID_REVIEW_WARNINGS": {
+    "name": "Comprobar avisos",
+    "keys": "",
+    "page": 3
+  },
+  "ID_EDIT_PASTE": {
+    "name": "Pegar; Pegar desde portapapeles",
+    "keys": "",
+    "page": 3
+  },
+  "ID_EDIT_PASTE_ALIGNED_LEVEL_BY_NAME": {
+    "name": "Pegar:Alineado con niveles seleccionados",
+    "keys": "",
+    "page": 3
+  },
+  "ID_EDIT_PASTE_ALIGNED_VIEWS_BY_NAME": {
+    "name": "Pegar:Alineado con vistas seleccionadas",
+    "keys": "",
+    "page": 3
+  },
+  "ID_EDIT_PASTE_ALIGNED": {
+    "name": "Pegar:Alineado con vista actual",
+    "keys": "",
+    "page": 3
+  },
+  "ID_EDIT_PASTE_ALIGNED_SAME_PLACE": {
+    "name": "Pegar:Alineado en el mismo sitio",
+    "keys": "",
+    "page": 3
+  },
+  "ID_EDIT_PASTE_ALIGNED_PICK_LEVEL": {
+    "name": "Pegar:Alineado con nivel seleccionado",
+    "keys": "",
+    "page": 3
+  },
+  "ID_EDIT_CUT": {
+    "name": "Cortar a portapapeles",
+    "keys": "",
+    "page": 3
+  },
+  "ID_EDIT_COPY": {
+    "name": "Copiar en el portapapeles",
+    "keys": "",
+    "page": 3
+  },
+  "ID_EDIT_MATCH_TYPE": {
+    "name": "Igualar propiedades de tipo",
+    "keys": "MA",
+    "page": 3
+  },
+  "ID_EDIT_PAINT": {
+    "name": "Pintar",
+    "keys": "PT",
+    "page": 3
+  },
+  "ID_EDIT_UNPAINT": {
+    "name": "Pintura:Eliminar pintura",
+    "keys": "",
+    "page": 3
+  },
+  "ID_CUT_HOST": {
+    "name": "Cortar; Cortar geometría",
+    "keys": "",
+    "page": 3
+  },
+  "ID_UNCUT_HOST": {
+    "name": "Cortar:Deshacer corte de geometría",
+    "keys": "",
+    "page": 3
+  },
+  "ID_JOIN_ELEMENTS_EDITOR": {
+    "name": "Unir; Unir geometría",
+    "keys": "",
+    "page": 3
+  },
+  "ID_UNJOIN_ELEMENTS_EDITOR": {
+    "name": "Unir:Separar geometría",
+    "keys": "",
+    "page": 3
+  },
+  "ID_SPLIT_FACE": {
+    "name": "Dividir cara",
+    "keys": "SF",
+    "page": 3
+  },
+  "ID_EDIT_MOVE": {
+    "name": "Mover",
+    "keys": "MV",
+    "page": 3
+  },
+  "ID_EDIT_MOVE_COPY": {
+    "name": "Copiar",
+    "keys": "CO#CC",
+    "page": 3
+  },
+  "ID_EDIT_CREATE_PATTERN": {
+    "name": "Copiar:Matriz",
+    "keys": "AR",
+    "page": 3
+  },
+  "ID_EDIT_ROTATE": {
+    "name": "Rotar",
+    "keys": "RO",
+    "page": 3
+  },
+  "ID_TRIM_EXTEND_CORNER": {
+    "name": "Recortar",
+    "keys": "TR",
+    "page": 3
+  },
+  "ID_TRIM_EXTEND_SINGLE": {
+    "name": "Recortar:Recortar/Extender elemento simple",
+    "keys": "",
+    "page": 3
+  },
+  "ID_TRIM_EXTEND_MULTIPLE": {
+    "name": "Recortar:Recortar/Extender varios elementos",
+    "keys": "",
+    "page": 3
+  },
+  "ID_ALIGN": {
+    "name": "Alinear",
+    "keys": "AL",
+    "page": 3
+  },
+  "ID_EDIT_MIRROR_LINE": {
+    "name": "Reflejar",
+    "keys": "DM",
+    "page": 3
+  },
+  "ID_EDIT_MIRROR": {
+    "name": "Reflejar:Reflejar - Seleccionar eje",
+    "keys": "MM",
+    "page": 3
+  },
+  "ID_SPLIT": {
+    "name": "Dividir",
+    "keys": "SL",
+    "page": 3
+  },
+  "ID_SPLIT_WITH_GAP": {
+    "name": "Dividir:Dividir con separación",
+    "keys": "",
+    "page": 3
+  },
+  "ID_OFFSET": {
+    "name": "Desfase",
+    "keys": "OF",
+    "page": 3
+  },
+  "ID_EDIT_SCALE": {
+    "name": "Escala",
+    "keys": "RE",
+    "page": 3
+  },
+  "ID_LOCK_ELEMENTS": {
+    "name": "Bloquear",
+    "keys": "PN",
+    "page": 3
+  },
+  "ID_UNLOCK_ELEMENTS": {
+    "name": "Desbloquear",
+    "keys": "UP",
+    "page": 3
+  },
+  "ID_BUTTON_DELETE": {
+    "name": "Suprimir",
+    "keys": "DE",
+    "page": 3
+  },
+  "ID_MEASURE_LINE": {
+    "name": "Medir:Medir entre dos referencias",
+    "keys": "",
+    "page": 3
+  },
+  "ID_MEASURE_PICK_LINES": {
+    "name": "Medir:Medir a lo largo de un elemento",
+    "keys": "",
+    "page": 3
+  },
+  "ID_EDIT_CREATE_SIMILAR": {
+    "name": "Crear similar",
+    "keys": "CS",
+    "page": 3
+  },
+  "ID_OBJECTS_FILLED_REGION": {
+    "name": "Región rellenada; Región rellenada",
+    "keys": "",
+    "page": 3
+  },
+  "ID_OBJECTS_TAG_NOTE": {
+    "name": "Texto de etiqueta",
+    "keys": "",
+    "page": 3
+  },
+  "ID_VIEW_NEW_REVISION_SCHEDULE": {
+    "name": "Tabla de planificación de revisiones",
+    "keys": "",
+    "page": 3
+  },
+  "ID_MAJOR_SEGMENT": {
+    "name": "Segmento principal",
+    "keys": "",
+    "page": 3
+  },
+  "ID_OBJECTS_WALL": {
+    "name": "Muro; Muro:Muro: Arquitectónico",
+    "keys": "WA",
+    "page": 3
+  },
+  "ID_OBJECTS_STRUCTURAL_WALL": {
+    "name": "Muro:Muro: estructural",
+    "keys": "",
+    "page": 3
+  },
+  "ID_INPLACE_WALL": {
+    "name": "Muro:Muro in situ",
+    "keys": "",
+    "page": 3
+  },
+  "ID_OBJECTS_CORNICE": {
+    "name": "Muro:Muro: barrido",
+    "keys": "",
+    "page": 3
+  },
+  "ID_OBJECTS_REVEAL": {
+    "name": "Muro:Muro: telar",
+    "keys": "",
+    "page": 3
+  },
+  "ID_OBJECTS_DOOR": {
+    "name": "Puerta",
+    "keys": "DR",
+    "page": 3
+  },
+  "ID_OBJECTS_WINDOW": {
+    "name": "Ventana",
+    "keys": "WN",
+    "page": 3
+  },
+  "ID_OBJECTS_STRUCTURAL_COLUMN": {
+    "name": "Pilar; Pilar estructural",
+    "keys": "",
+    "page": 3
+  },
+  "ID_OBJECTS_COLUMN": {
+    "name": "Pilar:Pilar: arquitectónico",
+    "keys": "",
+    "page": 3
+  },
+  "ID_ROOF_FOOTPRINT": {
+    "name": "Cubierta; Cubierta por perímetro",
+    "keys": "",
+    "page": 3
+  },
+  "ID_ROOF_EXTRUSION": {
+    "name": "Cubierta:Cubierta por extrusión",
+    "keys": "",
+    "page": 3
+  },
+  "ID_CREATE_SOFFIT_TB": {
+    "name": "Cubierta:Cubierta: cielo raso",
+    "keys": "",
+    "page": 3
+  },
+  "ID_CREATE_FASCIA_TB": {
+    "name": "Cubierta:Cubierta: imposta",
+    "keys": "",
+    "page": 3
+  },
+  "ID_CREATE_GUTTER_TB": {
+    "name": "Cubierta:Cubierta: canalón",
+    "keys": "",
+    "page": 3
+  },
+  "ID_OBJECTS_CEILING": {
+    "name": "Techo; Techo automático",
+    "keys": "",
+    "page": 3
+  },
+  "ID_OBJECTS_FLOOR": {
+    "name": "Suelo; Suelo:Suelo: arquitectónico",
+    "keys": "",
+    "page": 3
+  },
+  "ID_OBJECTS_SLAB": {
+    "name": "Suelo:Suelo: Estructural",
+    "keys": "",
+    "page": 3
+  },
+  "ID_CREATE_SLAB_EDGE_TB": {
+    "name": "Suelo:Suelo: borde de losa",
+    "keys": "",
+    "page": 4
+  },
+  "ID_OBJECTS_CW_GRID": {
+    "name": "Rejilla de muro cortina",
+    "keys": "",
+    "page": 4
+  },
+  "ID_OBJECTS_MULLION": {
+    "name": "Montante de muro cortina",
+    "keys": "",
+    "page": 4
+  },
+  "ID_OBJECTS_RAILING": {
+    "name": "Barandilla",
+    "keys": "",
+    "page": 4
+  },
+  "ID_OBJECTS_RAILING_ON_HOST": {
+    "name": "Barandilla:Colocar en anfitrión",
+    "keys": "",
+    "page": 4
+  },
+  "ID_OBJECTS_RAMP": {
+    "name": "Rampa",
+    "keys": "",
+    "page": 4
+  },
+  "ID_OBJECTS_STAIRS": {
+    "name": "Escalera",
+    "keys": "",
+    "page": 4
+  },
+  "ID_OBJECTS_STAIRS_LEGACY": {
+    "name": "Escalera:Escalera por boceto",
+    "keys": "",
+    "page": 4
+  },
+  "ID_OBJECTS_PROJECT_CURVE": {
+    "name": "Línea de modelo",
+    "keys": "LI",
+    "page": 4
+  },
+  "ID_LOAD_INTO_PROJECTS": {
+    "name": "Grupo de modelo:Cargar como grupo en proyectos abiertos; Cargar en proyecto",
+    "keys": "",
+    "page": 4
+  },
+  "ID_OBJECTS_ROOM": {
+    "name": "Habitación",
+    "keys": "RM",
+    "page": 4
+  },
+  "ID_OBJECTS_AREA_SEPARATION": {
+    "name": "Separador de habitación",
+    "keys": "",
+    "page": 4
+  },
+  "ID_OBJECTS_ROOM_TAG": {
+    "name": "Etiquetar habitación; Etiquetar habitación; Etiqueta de habitación",
+    "keys": "RT",
+    "page": 4
+  },
+  "ID_OBJECTS_AREA_TAG": {
+    "name": "Etiquetar habitación:Etiquetar área; Etiquetar área; Etiqueta de área",
+    "keys": "",
+    "page": 4
+  },
+  "ID_BUTTON_TAG_ALL": {
+    "name": "elementos no etiquetados",
+    "keys": "",
+    "page": 4
+  },
+  "ID_OBJECTS_AREA": {
+    "name": "Área",
+    "keys": "",
+    "page": 4
+  },
+  "ID_OBJECTS_AREASCHEME_BOUNDARY": {
+    "name": "Contorno de área",
+    "keys": "",
+    "page": 4
+  },
+  "ID_SETTINGS_COLORFILLSCHEMES": {
+    "name": "Esquemas de color",
+    "keys": "",
+    "page": 4
+  },
+  "ID_SETTING_AREACALCULATIONS": {
+    "name": "Cálculos de área",
+    "keys": "",
+    "page": 4
+  },
+  "ID_CREATE_OPENING_BY_FACE_TB": {
+    "name": "Hueco por cara",
+    "keys": "",
+    "page": 4
+  },
+  "ID_CREATE_SHAFT_OPENING_TB": {
+    "name": "Abertura de agujero",
+    "keys": "",
+    "page": 4
+  },
+  "ID_CREATE_WALL_OPENING_TB": {
+    "name": "Hueco de muro",
+    "keys": "",
+    "page": 4
+  },
+  "ID_CREATE_VERTICAL_OPENING_TB": {
+    "name": "Hueco vertical",
+    "keys": "",
+    "page": 4
+  },
+  "ID_CREATE_DORMER_OPENING_TB": {
+    "name": "Hueco de buhardilla",
+    "keys": "",
+    "page": 4
+  },
+  "ID_OBJECTS_LEVEL": {
+    "name": "Nivel",
+    "keys": "LL",
+    "page": 4
+  },
+  "ID_OBJECTS_GRID": {
+    "name": "Rejilla",
+    "keys": "GR",
+    "page": 4
+  },
+  "ID_OBJECTS_BEAM": {
+    "name": "Armazón estructural: Viga",
+    "keys": "",
+    "page": 4
+  },
+  "ID_OBJECTS_BRACE": {
+    "name": "Armazón estructural: Tornapunta",
+    "keys": "",
+    "page": 4
+  },
+  "ID_OBJECTS_ISOLATED_FOOTING": {
+    "name": "Cimentación estructural: aislada",
+    "keys": "",
+    "page": 4
+  },
+  "ID_OBJECTS_CONTINUOUS_FOOTING": {
+    "name": "Cimentación estructural: muro",
+    "keys": "",
+    "page": 4
+  },
+  "ID_RVTDOC_LINK": {
+    "name": "Vincular Revit",
+    "keys": "",
+    "page": 4
+  },
+  "ID_IFC_LINK": {
+    "name": "Vincular IFC",
+    "keys": "",
+    "page": 4
+  },
+  "ID_FILE_CADFORMAT_LINK": {
+    "name": "Vincular CAD",
+    "keys": "",
+    "page": 4
+  },
+  "ID_MARKUPS_LOAD": {
+    "name": "Marcas de revisión DWF",
+    "keys": "",
+    "page": 4
+  },
+  "ID_LINKED_DWG": {
+    "name": "Gestionar vínculos",
+    "keys": "",
+    "page": 4
+  },
+  "ID_ANNOTATIONS_DIMENSION_LINEAR": {
+    "name": "Cota lineal",
+    "keys": "",
+    "page": 4
+  },
+  "ID_SPOT_ELEVATION": {
+    "name": "Cota de elevación; Cota de elevación",
+    "keys": "EL",
+    "page": 4
+  },
+  "ID_SPOT_COORDINATE": {
+    "name": "Cota de coordenadas de punto; Cota de coordenadas de punto",
+    "keys": "",
+    "page": 4
+  },
+  "ID_SPOT_SLOPE": {
+    "name": "Cota de pendiente; Cota de pendiente",
+    "keys": "",
+    "page": 4
+  },
+  "ID_SETTINGS_SPOT_ELEVATION": {
+    "name": "Tipos de cota de elevación",
+    "keys": "",
+    "page": 4
+  },
+  "ID_SETTINGS_SPOT_COORDINATE": {
+    "name": "Tipos de cota de coordenadas de punto",
+    "keys": "",
+    "page": 4
+  },
+  "ID_SETTINGS_SPOT_SLOPE": {
+    "name": "Tipos de cota de pendiente",
+    "keys": "",
+    "page": 4
+  },
+  "ID_OBJECTS_DETAIL_CURVES": {
+    "name": "Línea de detalle",
+    "keys": "DL",
+    "page": 4
+  },
+  "ID_OBJECTS_REPEATING_DETAIL": {
+    "name": "Componente de detalle repetido",
+    "keys": "",
+    "page": 4
+  },
+  "ID_OBJECTS_LEGEND_COMPONENT": {
+    "name": "Componente de leyenda",
+    "keys": "",
+    "page": 4
+  },
+  "ID_OBJECTS_CLOUD": {
+    "name": "Nube de revisión",
+    "keys": "",
+    "page": 4
+  },
+  "ID_OBJECTS_INSULATION": {
+    "name": "Aislamiento",
+    "keys": "",
+    "page": 4
+  },
+  "ID_BUTTON_TAG": {
+    "name": "Etiquetar por categoría; Etiquetar por categoría",
+    "keys": "TG",
+    "page": 4
+  },
+  "ID_TAG_MULTI": {
+    "name": "Etiqueta de multicategoría",
+    "keys": "",
+    "page": 4
+  },
+  "ID_TAG_MATERIAL": {
+    "name": "Etiqueta de material",
+    "keys": "",
+    "page": 4
+  },
+  "ID_NEW_REFERENCE_VIEWER": {
+    "name": "Referencia a vista",
+    "keys": "",
+    "page": 4
+  },
+  "ID_STAIRS_TRISER_NUMBER": {
+    "name": "Números de huellas/contrahuellas de escalera",
+    "keys": "",
+    "page": 4
+  },
+  "ID_KEYNOTE_ELEMENT": {
+    "name": "Nota clave de elemento",
+    "keys": "",
+    "page": 4
+  },
+  "ID_KEYNOTE_MATERIAL": {
+    "name": "Nota clave de material",
+    "keys": "",
+    "page": 4
+  },
+  "ID_KEYNOTE_USER": {
+    "name": "Nota clave de usuario",
+    "keys": "",
+    "page": 4
+  },
+  "ID_SETTINGS_TAGS": {
+    "name": "Etiquetas y símbolos cargados",
+    "keys": "",
+    "page": 4
+  },
+  "ID_OBJECTS_ROOM_FILL": {
+    "name": "Leyenda de relleno de color",
+    "keys": "",
+    "page": 4
+  },
+  "ID_OBJECTS_STAIRS_PATH": {
+    "name": "Camino de escalera",
+    "keys": "",
+    "page": 4
+  },
+  "ID_SITE_TOPO_SURFACE": {
+    "name": "Superficie topográfica",
+    "keys": "",
+    "page": 4
+  },
+  "ID_SITE_COMPONENT": {
+    "name": "Componente de emplazamiento",
+    "keys": "",
+    "page": 4
+  },
+  "ID_SITE_PARKING_COMPONENT": {
+    "name": "Componente de aparcamiento",
+    "keys": "",
+    "page": 4
+  },
+  "ID_SITE_BUILDINGPAD": {
+    "name": "Plataforma de construcción",
+    "keys": "",
+    "page": 5
+  },
+  "ID_SPLIT_SURFACE": {
+    "name": "Dividir superficie",
+    "keys": "",
+    "page": 5
+  },
+  "ID_MERGE_SURFACE": {
+    "name": "Fusionar superficies",
+    "keys": "",
+    "page": 5
+  },
+  "ID_SITE_AREA": {
+    "name": "Subregión",
+    "keys": "",
+    "page": 5
+  },
+  "ID_SITE_PROPERTYLINE": {
+    "name": "Línea de propiedad",
+    "keys": "",
+    "page": 5
+  },
+  "ID_SITE_GRADE": {
+    "name": "Región nivelada",
+    "keys": "",
+    "page": 5
+  },
+  "ID_SITE_LABEL_CONTOURS": {
+    "name": "Etiquetar curvas de nivel",
+    "keys": "",
+    "page": 5
+  },
+  "ID_APPLY_VIEW_TEMPLATE": {
+    "name": "Plantillas de vista:Aplicar propiedades de plantilla a vista actual",
+    "keys": "",
+    "page": 5
+  },
+  "ID_CREATE_VIEW_TEMPLATE": {
+    "name": "Plantillas de vista:Crear plantilla a partir de vista actual",
+    "keys": "",
+    "page": 5
+  },
+  "ID_SETTINGS_VIEWTEMPLATES": {
+    "name": "Plantillas de vista:Gestionar plantillas de vista",
+    "keys": "",
+    "page": 5
+  },
+  "ID_HIDE_ELEMENTS_EDITOR": {
+    "name": "Mostrar líneas ocultas por elemento",
+    "keys": "",
+    "page": 5
+  },
+  "ID_UNHIDE_ELEMENTS_EDITOR": {
+    "name": "Eliminar líneas ocultas por elemento",
+    "keys": "",
+    "page": 5
+  },
+  "ID_EDIT_CUT_BOUNDARY": {
+    "name": "Perfil de corte",
+    "keys": "",
+    "page": 5
+  },
+  "ID_PHOTO_RENDER_IN_CLOUD": {
+    "name": "Renderizar en la nube",
+    "keys": "RD",
+    "page": 5
+  },
+  "ID_PHOTO_RENDER_GALLERY": {
+    "name": "Galería de renderización",
+    "keys": "RG",
+    "page": 5
+  },
+  "ID_VIEW_NEW_CALLOUT": {
+    "name": "Llamada",
+    "keys": "",
+    "page": 5
+  },
+  "ID_VIEW_NEW_CALLOUT_SKETCH": {
+    "name": "Llamada:Boceto",
+    "keys": "",
+    "page": 5
+  },
+  "ID_VIEW_NEW_DRAFTING": {
+    "name": "Vista de diseño",
+    "keys": "",
+    "page": 5
+  },
+  "ID_VOLUME_OF_INTEREST": {
+    "name": "Caja de referencia",
+    "keys": "",
+    "page": 5
+  },
+  "ID_VIEW_NEW_SHEET": {
+    "name": "Plano; Nuevo plano",
+    "keys": "",
+    "page": 5
+  },
+  "ID_VIEW_PLACE_VIEW": {
+    "name": "Colocar vista",
+    "keys": "",
+    "page": 5
+  },
+  "ID_OBJECTS_PLACE_TITLEBLOCK": {
+    "name": "Cuadro de rotulación",
+    "keys": "",
+    "page": 5
+  },
+  "ID_SETTINGS_REVISIONS": {
+    "name": "Versiones/Revisiones de plano; Configuración adicional:Versiones/Revisiones de plano",
+    "keys": "",
+    "page": 5
+  },
+  "ID_CREATE_GUIDE_GRID": {
+    "name": "Rejilla guía",
+    "keys": "",
+    "page": 5
+  },
+  "ID_NEW_MATCHLINE": {
+    "name": "Línea coincidente",
+    "keys": "",
+    "page": 5
+  },
+  "ID_VIEWPORT_ACTIVATE": {
+    "name": "Ventanas gráficas:Activar vista; Activar vista",
+    "keys": "",
+    "page": 5
+  },
+  "ID_VIEWPORT_ACTIVATE_BASE": {
+    "name": "Ventanas gráficas:Desactivar vista",
+    "keys": "",
+    "page": 5
+  },
+  "ID_SETTINGS_PROJECT_INFORMATION": {
+    "name": "Información del proyecto",
+    "keys": "",
+    "page": 5
+  },
+  "ID_SETTINGS_PROJECT_PARAMETERS": {
+    "name": "Parámetros de proyecto",
+    "keys": "",
+    "page": 5
+  },
+  "ID_SETTINGS_RENDERING_APPEARANCE": {
+    "name": "Configuración adicional:Materiales",
+    "keys": "",
+    "page": 5
+  },
+  "ID_SETTINGS_HALFTONE": {
+    "name": "Configuración adicional:Tramado/Subyacente",
+    "keys": "",
+    "page": 5
+  },
+  "ID_SETTINGS_SUNANDSHADOWSSETTINGS": {
+    "name": "Configuración adicional:Configuración de sol",
+    "keys": "SU",
+    "page": 5
+  },
+  "ID_VIEWTAGSTYLES_CALLOUTTAGS": {
+    "name": "Configuración adicional:Etiquetas de llamada",
+    "keys": "",
+    "page": 5
+  },
+  "ID_VIEWTAGSTYLES_ELEVATIONTAGS": {
+    "name": "Configuración adicional:Etiquetas de alzado",
+    "keys": "",
+    "page": 5
+  },
+  "ID_GEO_MANAGE_LOCATIONS": {
+    "name": "Ubicación",
+    "keys": "",
+    "page": 5
+  },
+  "ID_SPECIFY_SHARED_COORDINATES": {
+    "name": "Coordenadas:Especificar coordenadas en punto",
+    "keys": "",
+    "page": 5
+  },
+  "ID_REPORT_COORDINATES": {
+    "name": "Coordenadas:Informe de coordenadas",
+    "keys": "",
+    "page": 5
+  },
+  "ID_RELOCATE_PROJECT": {
+    "name": "Posición:Volver a ubicar proyecto",
+    "keys": "",
+    "page": 5
+  },
+  "ID_ROTATE_TRUE_NORTH": {
+    "name": "Posición:Rotar norte real",
+    "keys": "",
+    "page": 5
+  },
+  "ID_MIRROR_PROJECT": {
+    "name": "Posición:Reflejar proyecto",
+    "keys": "",
+    "page": 5
+  },
+  "ID_ROTATE_PROJECT": {
+    "name": "Posición:Rotar norte de proyecto",
+    "keys": "",
+    "page": 5
+  },
+  "ID_TOGGLE_HOST_BY_LINK_BROWSER": {
+    "name": "Reconciliar anfitrión; Reconciliar anfitrión",
+    "keys": "",
+    "page": 5
+  },
+  "ID_FILE_BACKUPS": {
+    "name": "Restaurar copia de seguridad",
+    "keys": "",
+    "page": 5
+  },
+  "ID_SETTINGS_PHASES": {
+    "name": "Fases",
+    "keys": "",
+    "page": 5
+  },
+  "ID_SWITCH_JOIN_ORDER_EDITOR": {
+    "name": "Unir:Cambiar orden de unión",
+    "keys": "",
+    "page": 5
+  },
+  "ID_JOIN_ROOF": {
+    "name": "Unir/Separar cubierta",
+    "keys": "",
+    "page": 5
+  },
+  "ID_EDIT_BEAM_JOINS": {
+    "name": "Uniones de viga/pilar",
+    "keys": "",
+    "page": 5
+  },
+  "ID_EDIT_WALL_JOINS": {
+    "name": "Uniones de muros",
+    "keys": "",
+    "page": 5
+  },
+  "ID_EDIT_DEMOLISH": {
+    "name": "Derribar",
+    "keys": "",
+    "page": 5
+  },
+  "ID_VIEW_HIDE_ELEMENTS": {
+    "name": "Ocultar en vista:Ocultar elementos",
+    "keys": "EH",
+    "page": 5
+  },
+  "ID_VIEW_HIDE_CATEGORY": {
+    "name": "Ocultar en vista: Ocultar categoría",
+    "keys": "VH",
+    "page": 5
+  },
+  "ID_DISPLACEMENT_CREATE": {
+    "name": "desplazar elementos",
+    "keys": "",
+    "page": 5
+  },
+  "ID_VIEW_OVERRIDE_ELEMENTS": {
+    "name": "Modificar gráficos en vista:Modificar por elemento",
+    "keys": "EOD",
+    "page": 5
+  },
+  "ID_VIEW_OVERRIDE_CATEGORY": {
+    "name": "Modificar gráficos en vista:Modificar por categoría",
+    "keys": "",
+    "page": 5
+  },
+  "ID_EDIT_LINEWORK": {
+    "name": "Tipo de línea",
+    "keys": "LW",
+    "page": 5
+  },
+  "ID_VIEW_APPLY_SELECTION_BOX": {
+    "name": "cuadro de selección",
+    "keys": "BX",
+    "page": 5
+  },
+  "ID_LOAD_INTO_PROJECTS_CLOSE": {
+    "name": "Cargar en proyectos y cerrar",
+    "keys": "",
+    "page": 5
+  },
+  "ID_RBS_TOGGLE_END_REFERENCE": {
+    "name": "Punto de control de pendiente",
+    "keys": "",
+    "page": 5
+  },
+  "ID_RBS_FINISH_JUSTIFY_SLOPE_EDITMODE": {
+    "name": "Acabado",
+    "keys": "",
+    "page": 5
+  },
+  "ID_RBS_CANCEL_JUSTIFY_SLOPE_EDITMODE": {
+    "name": "Cancelar",
+    "keys": "",
+    "page": 5
+  },
+  "ID_CANCEL_SKETCH": {
+    "name": "Cancelar modo de edición",
+    "keys": "",
+    "page": 5
+  },
+  "ID_FINISH_SKETCH": {
+    "name": "Finalizar modo de edición",
+    "keys": "",
+    "page": 6
+  },
+  "ID_BUTTON_STAIRS_LANDING_SKETCH": {
+    "name": "Contorno",
+    "keys": "",
+    "page": 6
+  },
+  "ID_BUTTON_STAIRS_PATH": {
+    "name": "Camino de escaleras; Camino de escaleras",
+    "keys": "",
+    "page": 6
+  },
+  "ID_QUIT_SKETCH_PROFILE": {
+    "name": "Cancelar modo de edición",
+    "keys": "",
+    "page": 6
+  },
+  "ID_FINISH_SKETCH_PROFILE": {
+    "name": "Finalizar modo de edición",
+    "keys": "",
+    "page": 6
+  },
+  "ID_OBJECTS_AXIS": {
+    "name": "Línea de eje",
+    "keys": "",
+    "page": 6
+  },
+  "ID_DISPLACEMENT_ADD_ELEMENT": {
+    "name": "Añadir a desplazamiento",
+    "keys": "",
+    "page": 6
+  },
+  "ID_DISPLACEMENT_REMOVE_ELEMENT": {
+    "name": "Eliminar de desplazamiento",
+    "keys": "",
+    "page": 6
+  },
+  "ID_DISPLACEMENT_FINISH_EDIT": {
+    "name": "Acabado",
+    "keys": "",
+    "page": 6
+  },
+  "ID_DISPLACEMENT_CANCEL_EDIT": {
+    "name": "Cancelar",
+    "keys": "",
+    "page": 6
+  },
+  "ID_EDIT_BLEND_BASE": {
+    "name": "Editar base",
+    "keys": "",
+    "page": 6
+  },
+  "ID_EDIT_VERTEX_CONNECTIONS": {
+    "name": "Editar vértices",
+    "keys": "",
+    "page": 6
+  },
+  "ID_RAILING_SET_HOST": {
+    "name": "Seleccionar nuevo anfitrión; Seleccionar nuevo anfitrión",
+    "keys": "",
+    "page": 6
+  },
+  "ID_RAILING_EDIT_JOINS": {
+    "name": "Editar juntas",
+    "keys": "",
+    "page": 6
+  },
+  "ID_RAILING_EDIT_MODE_TOGGLE_PREVIEW": {
+    "name": "Vista previa",
+    "keys": "",
+    "page": 6
+  },
+  "ID_RAILPATH_EDITMODE_QUIT": {
+    "name": "Cancelar modo de edición",
+    "keys": "",
+    "page": 6
+  },
+  "ID_RAILPATH_EDITMODE_FINISH": {
+    "name": "Finalizar modo de edición",
+    "keys": "",
+    "page": 6
+  },
+  "ID_EDIT_CONTINUOUS_RAIL_JOINS": {
+    "name": "Editar juntas de barandilla",
+    "keys": "",
+    "page": 6
+  },
+  "ID_QUIT_SWEEP": {
+    "name": "Cancelar modo de edición",
+    "keys": "",
+    "page": 6
+  },
+  "ID_FINISH_SWEEP": {
+    "name": "Finalizar modo de edición",
+    "keys": "",
+    "page": 6
+  },
+  "ID_SKETCH_2D_PATH": {
+    "name": "Boceto de camino",
+    "keys": "",
+    "page": 6
+  },
+  "ID_PICK_PATH": {
+    "name": "Seleccionar camino",
+    "keys": "",
+    "page": 6
+  },
+  "ID_SWEEP_PROFILE": {
+    "name": "Seleccionar perfil",
+    "keys": "",
+    "page": 6
+  },
+  "ID_QUIT_PICK_BOUNDARY": {
+    "name": "Cancelar modo de edición",
+    "keys": "",
+    "page": 6
+  },
+  "ID_FINISH_PICK_BOUNDARY": {
+    "name": "Finalizar modo de edición",
+    "keys": "",
+    "page": 6
+  },
+  "ID_PICK_DORMER_BOUNDARY": {
+    "name": "Seleccionar bordes de cubierta/muro",
+    "keys": "",
+    "page": 6
+  },
+  "ID_ADD_LIGHT_TO_GROUP": {
+    "name": "Añadir a grupo",
+    "keys": "",
+    "page": 6
+  },
+  "ID_REMOVE_LIGHT_FROM_GROUP": {
+    "name": "Eliminar de grupo",
+    "keys": "",
+    "page": 6
+  },
+  "ID_FINISH_LIGHT_GROUP_EDIT": {
+    "name": "Acabado",
+    "keys": "",
+    "page": 6
+  },
+  "ID_CANCEL_LIGHT_GROUP_EDIT": {
+    "name": "Cancelar",
+    "keys": "",
+    "page": 6
+  },
+  "ID_QUIT_SWEPT_BLEND": {
+    "name": "Cancelar modo de edición",
+    "keys": "",
+    "page": 6
+  },
+  "ID_FINISH_SWEPT_BLEND": {
+    "name": "Finalizar modo de edición",
+    "keys": "",
+    "page": 6
+  },
+  "ID_SKETCH_PROFILE_1": {
+    "name": "Seleccionar perfil 1",
+    "keys": "",
+    "page": 6
+  },
+  "ID_SKETCH_PROFILE_2": {
+    "name": "Seleccionar perfil 2",
+    "keys": "",
+    "page": 6
+  },
+  "ID_EDIT_CONTINUOUS_RAIL_PATH": {
+    "name": "Editar camino",
+    "keys": "",
+    "page": 6
+  },
+  "ID_RESET_CONTINUOUS_RAIL": {
+    "name": "Restablecer barandal",
+    "keys": "",
+    "page": 6
+  },
+  "ID_SKETCH_SHAFTOPENING_SYMBOL": {
+    "name": "Línea simbólica",
+    "keys": "",
+    "page": 6
+  },
+  "ID_EDITSFILTER_ADD_TO_FILTER": {
+    "name": "Añadir a selección",
+    "keys": "",
+    "page": 6
+  },
+  "ID_EDITSFILTER_REMOVE_FROM_FILTER": {
+    "name": "Eliminar de selección",
+    "keys": "",
+    "page": 6
+  },
+  "ID_FINISH_SFILTER_EDIT_MODE": {
+    "name": "Finalizar selección",
+    "keys": "",
+    "page": 6
+  },
+  "ID_CANCEL_SFILTER_EDIT_MODE": {
+    "name": "Cancelar selección",
+    "keys": "",
+    "page": 6
+  },
+  "ID_SKETCH_DEFINE_SLOPE": {
+    "name": "Flecha de pendiente",
+    "keys": "",
+    "page": 6
+  },
+  "ID_ADD_ALL_LEVEL_LANDINGS": {
+    "name": "Añadir descansillos",
+    "keys": "",
+    "page": 6
+  },
+  "ID_REMOVE_ALL_LEVEL_LANDINGS": {
+    "name": "Eliminar descansillos",
+    "keys": "",
+    "page": 6
+  },
+  "ID_FINISH_LEVEL_LANDINGS_EDIT": {
+    "name": "Acabado",
+    "keys": "",
+    "page": 6
+  },
+  "ID_QUIT_LEVEL_LANDINGS_EDIT": {
+    "name": "Cancelar",
+    "keys": "",
+    "page": 6
+  },
+  "ID_STAIRSEDITMODE_QUIT": {
+    "name": "Cancelar modo de edición",
+    "keys": "",
+    "page": 6
+  },
+  "ID_STAIRSEDITMODE_FINISH": {
+    "name": "Finalizar modo de edición",
+    "keys": "",
+    "page": 6
+  },
+  "ID_STAIRS_RUN": {
+    "name": "Tramo",
+    "keys": "",
+    "page": 6
+  },
+  "ID_STAIRS_LANDING": {
+    "name": "Descansillo",
+    "keys": "",
+    "page": 6
+  },
+  "ID_STAIRS_SUPPORT": {
+    "name": "Soporte",
+    "keys": "",
+    "page": 6
+  },
+  "ID_STAIRS_CONVERT_TO_CUSTOM": {
+    "name": "Convertir a basada en boceto",
+    "keys": "",
+    "page": 6
+  },
+  "ID_EDIT_SKETCH": {
+    "name": "Editar boceto",
+    "keys": "",
+    "page": 6
+  },
+  "ID_FLIP_STAIRS_DIRECTION": {
+    "name": "Voltear",
+    "keys": "",
+    "page": 6
+  },
+  "ID_SET_RAILINGS_TYPE": {
+    "name": "Barandilla",
+    "keys": "",
+    "page": 6
+  },
+  "ID_BTN_FILTER_SELECTION": {
+    "name": "Filtro",
+    "keys": "",
+    "page": 6
+  },
+  "ID_SELECT_ALL_PASTED": {
+    "name": "Selec. todo",
+    "keys": "",
+    "page": 6
+  },
+  "ID_FINALIZE_SELECTED_ELEMENTS": {
+    "name": "Finalizar selección",
+    "keys": "",
+    "page": 7
+  },
+  "ID_FINISH_PASTE_EDIT_MODE": {
+    "name": "Acabado",
+    "keys": "",
+    "page": 7
+  },
+  "ID_QUIT_PASTE_EDIT_MODE": {
+    "name": "Cancelar",
+    "keys": "",
+    "page": 7
+  },
+  "ID_QUIT_PICK_PATH": {
+    "name": "Cancelar modo de edición",
+    "keys": "",
+    "page": 7
+  },
+  "ID_FINISH_PICK_PATH": {
+    "name": "Finalizar modo de edición",
+    "keys": "",
+    "page": 7
+  },
+  "ID_PICK_EDGES": {
+    "name": "Seleccionar bordes 3D",
+    "keys": "",
+    "page": 7
+  },
+  "ID_PICK_DIRSPAN_EDGE": {
+    "name": "Dirección de viga",
+    "keys": "",
+    "page": 7
+  },
+  "ID_FLOOR_PICK_DISPAN_EDGE": {
+    "name": "Dirección de la luz",
+    "keys": "",
+    "page": 7
+  },
+  "ID_FINISH_PROOF": {
+    "name": "Finalizar modo de edición",
+    "keys": "",
+    "page": 7
+  },
+  "ID_SKETCH_DEFINE_ROOF_SLOPE": {
+    "name": "Flecha de pendiente",
+    "keys": "",
+    "page": 7
+  },
+  "ID_SKETCH_ALIGN_EAVES": {
+    "name": "Alinear aleros",
+    "keys": "",
+    "page": 7
+  },
+  "ID_FABRICATION_PART_ROUTE_PREVIOUS": {
+    "name": "Solución anterior",
+    "keys": "",
+    "page": 7
+  },
+  "ID_FABRICATION_PART_ROUTE_NEXT": {
+    "name": "Solución siguiente",
+    "keys": "",
+    "page": 7
+  },
+  "ID_FABRICATION_PART_ROUTE_TOGGLE_FABPART_BROWSER": {
+    "name": "Pieza de fabricación",
+    "keys": "",
+    "page": 7
+  },
+  "ID_FABRICATION_PART_ROUTE_SMART_SNAPPING": {
+    "name": "Forzado de cursor inteligente",
+    "keys": "",
+    "page": 7
+  },
+  "ID_FABRICATION_PART_ROUTE_CUT_INTO": {
+    "name": "Cortar en",
+    "keys": "",
+    "page": 7
+  },
+  "ID_FABRICATION_PART_ROUTE_FINISH_EDIT_MODE": {
+    "name": "Acabado",
+    "keys": "",
+    "page": 7
+  },
+  "ID_FABRICATION_PART_ROUTE_CANCEL_EDIT_MODE": {
+    "name": "Cancelar",
+    "keys": "",
+    "page": 7
+  },
+  "ID_EDIT_BLEND_TOP": {
+    "name": "Editar parte superior",
+    "keys": "",
+    "page": 7
+  },
+  "ID_STRUCT_CONNECTIVITY_EDIT_MODE_FINISH": {
+    "name": "Acabado",
+    "keys": "",
+    "page": 7
+  },
+  "ID_STRUCT_CONNECTIVITY_EDIT_MODE_CANCEL": {
+    "name": "Cancelar",
+    "keys": "",
+    "page": 7
+  },
+  "ID_STRUCT_CONN_OFFSET_REF_ENABLED": {
+    "name": "Alinear",
+    "keys": "",
+    "page": 7
+  },
+  "ID_STRUCT_CONN_OFFSET_REF_TOP_LEFT": {
+    "name": "Alineación superior izquierda",
+    "keys": "",
+    "page": 7
+  },
+  "ID_STRUCT_CONN_OFFSET_REF_MIDDLE_LEFT": {
+    "name": "Alineación medio izquierda",
+    "keys": "",
+    "page": 7
+  },
+  "ID_STRUCT_CONN_OFFSET_REF_BOTTOM_LEFT": {
+    "name": "Alineación inferior izquierda",
+    "keys": "",
+    "page": 7
+  },
+  "ID_STRUCT_CONN_OFFSET_REF_TOP_CENTER": {
+    "name": "Alineación superior centro",
+    "keys": "",
+    "page": 7
+  },
+  "ID_STRUCT_CONN_OFFSET_REF_MIDDLE_CENTER": {
+    "name": "Alineación medio centro",
+    "keys": "",
+    "page": 7
+  },
+  "ID_STRUCT_CONN_OFFSET_REF_BOTTOM_CENTER": {
+    "name": "Alineación inferior centro",
+    "keys": "",
+    "page": 7
+  },
+  "ID_STRUCT_CONN_OFFSET_REF_TOP_RIGHT": {
+    "name": "Alineación superior derecha",
+    "keys": "",
+    "page": 7
+  },
+  "ID_STRUCT_CONN_OFFSET_REF_MIDDLE_RIGHT": {
+    "name": "Alineación medio derecha",
+    "keys": "",
+    "page": 7
+  },
+  "ID_STRUCT_CONN_OFFSET_REF_BOTTOM_RIGHT": {
+    "name": "Alineación inferior derecha",
+    "keys": "",
+    "page": 7
+  },
+  "ID_BUTTON_STAIRS_RUN_BOUNDARY": {
+    "name": "Contorno",
+    "keys": "",
+    "page": 7
+  },
+  "ID_BUTTON_STAIRS_RISER": {
+    "name": "Contrahuella",
+    "keys": "",
+    "page": 7
+  },
+  "ID_RBS_PICKALIGNMENT_LINE": {
+    "name": "Línea de alineación",
+    "keys": "",
+    "page": 7
+  },
+  "ID_JUSTIFY_TOP_LEFT": {
+    "name": "Alineación superior izquierda",
+    "keys": "",
+    "page": 7
+  },
+  "ID_JUSTIFY_MIDDLE_LEFT": {
+    "name": "Alineación medio izquierda",
+    "keys": "",
+    "page": 7
+  },
+  "ID_JUSTIFY_BOTTOM_LEFT": {
+    "name": "Alineación inferior izquierda",
+    "keys": "",
+    "page": 7
+  },
+  "ID_JUSTIFY_TOP_CENTER": {
+    "name": "Alineación superior centro",
+    "keys": "",
+    "page": 7
+  },
+  "ID_JUSTIFY_MIDDLE_CENTER": {
+    "name": "Alineación medio centro",
+    "keys": "",
+    "page": 7
+  },
+  "ID_JUSTIFY_BOTTOM_CENTER": {
+    "name": "Alineación inferior centro",
+    "keys": "",
+    "page": 7
+  },
+  "ID_JUSTIFY_TOP_RIGHT": {
+    "name": "Alineación superior derecha",
+    "keys": "",
+    "page": 7
+  },
+  "ID_JUSTIFY_MIDDLE_RIGHT": {
+    "name": "Alineación medio derecha",
+    "keys": "",
+    "page": 7
+  },
+  "ID_JUSTIFY_BOTTOM_RIGHT": {
+    "name": "Alineación inferior derecha",
+    "keys": "",
+    "page": 7
+  },
+  "ID_PLACE_REF_POINT": {
+    "name": "Punto de referencia",
+    "keys": "",
+    "page": 7
+  },
+  "ID_QUIT_CONNECTED_LEVELS_EDIT": {
+    "name": "Cancelar",
+    "keys": "",
+    "page": 7
+  },
+  "ID_FINISH_CONNECTED_LEVELS_EDIT": {
+    "name": "Acabado",
+    "keys": "",
+    "page": 7
+  },
+  "ID_ADD_CONNECTED_LEVELS_TO_MULTISTORY_STAIRS": {
+    "name": "Conectar niveles",
+    "keys": "",
+    "page": 7
+  },
+  "ID_REMOVE_CONNECTED_LEVELS_FROM_MULTISTORY_STAIRS": {
+    "name": "Desconectar niveles",
+    "keys": "",
+    "page": 7
+  },
+  "ID_EDITGROUP_ADD_TO_GROUP": {
+    "name": "Añadir a grupo",
+    "keys": "AP",
+    "page": 7
+  },
+  "ID_EDITGROUP_REMOVE_FROM_GROUP": {
+    "name": "Eliminar de grupo",
+    "keys": "RG",
+    "page": 7
+  },
+  "ID_EDITGROUP_ATTACH_TO_GROUP": {
+    "name": "Enlazar grupo de detalles",
+    "keys": "AD",
+    "page": 7
+  },
+  "ID_FINISH_GROUP_EDIT_MODE": {
+    "name": "Acabado",
+    "keys": "FG",
+    "page": 7
+  },
+  "ID_CANCEL_GROUP_EDIT_MODE": {
+    "name": "Cancelar",
+    "keys": "CG",
+    "page": 7
+  },
+  "ID_CANCEL_SURFACE": {
+    "name": "Cancelar superficie",
+    "keys": "",
+    "page": 7
+  },
+  "ID_FINISH_SURFACE": {
+    "name": "Finalizar superficie",
+    "keys": "",
+    "page": 7
+  },
+  "ID_SURFACE_POINTS": {
+    "name": "Colocar punto",
+    "keys": "",
+    "page": 7
+  },
+  "ID_SITE_IMPORT": {
+    "name": "Crear desde importación:Seleccionar ejemplar de importación",
+    "keys": "",
+    "page": 7
+  },
+  "ID_SITE_IMPORT_POINTS": {
+    "name": "Crear desde importación:Especificar archivo de puntos",
+    "keys": "",
+    "page": 7
+  },
+  "ID_SITE_SIMPLIFY_SURFACE": {
+    "name": "Simplificar superficie",
+    "keys": "",
+    "page": 7
+  },
+  "ID_EDITGROUP_ATTACH_ELEM_TO_GROUP": {
+    "name": "Añadir a grupo",
+    "keys": "",
+    "page": 7
+  },
+  "ID_EDITGROUP_DETACH_ELEM_FROM_GROUP": {
+    "name": "Eliminar de grupo",
+    "keys": "",
+    "page": 8
+  },
+  "ID_FINISH_ATTACHED_GROUP_EDIT_MODE": {
+    "name": "Acabado",
+    "keys": "",
+    "page": 8
+  },
+  "ID_CANCEL_ATTACHED_GROUP_EDIT_MODE": {
+    "name": "Cancelar",
+    "keys": "",
+    "page": 8
+  },
+  "ID_QUIT_SKETCH_PATH": {
+    "name": "Cancelar modo de edición",
+    "keys": "",
+    "page": 8
+  },
+  "ID_FINISH_SKETCH_PATH": {
+    "name": "Finalizar modo de edición",
+    "keys": "",
+    "page": 8
+  },
+  "ID_RUN": {
+    "name": "Tramo",
+    "keys": "",
+    "page": 8
+  },
+  "ID_BUTTON_STAIRS_BOUNDARY": {
+    "name": "Contorno",
+    "keys": "",
+    "page": 8
+  },
+  "ID_AUTO_CEILING": {
+    "name": "Techo automático",
+    "keys": "",
+    "page": 8
+  },
+  "ID_FABRIC_SINGLE_PLACEMENT": {
+    "name": "Colocación de lámina de mallazo única",
+    "keys": "",
+    "page": 8
+  },
+  "ID_CLEAN_MANUALLY_ADJUSTED": {
+    "name": "Restablecer desfases de borde manuales",
+    "keys": "",
+    "page": 8
+  },
+  "ID_SELECT_HOST": {
+    "name": "Seleccionar anfitrión",
+    "keys": "",
+    "page": 8
+  },
+  "ID_PICK_HOST_IND_TAG": {
+    "name": "Seleccionar nuevo anfitrión",
+    "keys": "",
+    "page": 8
+  },
+  "ID_EDIT_CONTINUOUS_RAIL": {
+    "name": "Editar barandal",
+    "keys": "",
+    "page": 8
+  },
+  "ID_RESET_RAILING": {
+    "name": "Restablecer barandillas",
+    "keys": "",
+    "page": 8
+  },
+  "ID_MULTI_REFERENCE_ANNOTATION_SELECT_TAG": {
+    "name": "Seleccionar etiqueta",
+    "keys": "",
+    "page": 8
+  },
+  "ID_MULTI_REFERENCE_ANNOTATION_SELECT_DIMENSION": {
+    "name": "Seleccionar cota",
+    "keys": "",
+    "page": 8
+  },
+  "ID_RBS_MECHANICAL_DIFFUSER_TO_DUCT": {
+    "name": "Terminal de aire en conducto",
+    "keys": "",
+    "page": 8
+  },
+  "ID_CHANGE_BEAM_END_REFERENCE": {
+    "name": "Cambiar referencia final",
+    "keys": "",
+    "page": 8
+  },
+  "ID_RBS_CONVERTTO_FABRICATIONPARTS": {
+    "name": "Diseño a fabricación",
+    "keys": "",
+    "page": 8
+  },
+  "ID_OVERRIDE_FAB_PART_BENDS": {
+    "name": "Codos",
+    "keys": "",
+    "page": 8
+  },
+  "ID_OVERRIDE_FAB_PART_TEES": {
+    "name": "Tes",
+    "keys": "",
+    "page": 8
+  },
+  "ID_OVERRIDE_FAB_PART_CROSSES": {
+    "name": "Cruces",
+    "keys": "",
+    "page": 8
+  },
+  "ID_RESTORE_IMAGE_SIZE": {
+    "name": "Restablecer tamaño",
+    "keys": "",
+    "page": 8
+  },
+  "ID_RESIZE_IMAGE_ROWS": {
+    "name": "Cambiar tamaño",
+    "keys": "",
+    "page": 8
+  },
+  "ID_COMPONENTREPEATER_REMOVEREPEATER": {
+    "name": "Eliminar repetidor",
+    "keys": "",
+    "page": 8
+  },
+  "ID_FABRICATION_PART_TAKEOFF_DIALOG": {
+    "name": "Editar pieza",
+    "keys": "",
+    "page": 8
+  },
+  "ID_FABRICATION_PART_PRE_ROTATE": {
+    "name": "Rotar pieza",
+    "keys": "",
+    "page": 8
+  },
+  "ID_FABRICATION_PART_TOGGLE_CONNECTOR": {
+    "name": "Activar / Desactivar conector",
+    "keys": "",
+    "page": 8
+  },
+  "ID_FABRICATION_PART_INSERT": {
+    "name": "Insertar pieza",
+    "keys": "",
+    "page": 8
+  },
+  "ID_FABRICATION_PART_CONNECT_AS_TAP": {
+    "name": "Conectar como injerto",
+    "keys": "",
+    "page": 8
+  },
+  "ID_FABRICATION_PART_SMART_SNAPPING": {
+    "name": "Forzado de cursor inteligente",
+    "keys": "",
+    "page": 8
+  },
+  "ID_FABRICATION_PART_SHOW_TOOLTIP": {
+    "name": "Mostrar info herr. de Ayuda",
+    "keys": "",
+    "page": 8
+  },
+  "ID_FABRICATION_HANGER_ATTACH": {
+    "name": "Enlazar a estructura",
+    "keys": "",
+    "page": 8
+  },
+  "ID_FABRICATION_OPTIMIZE_LENGTH": {
+    "name": "Optimizar las longitudes",
+    "keys": "",
+    "page": 8
+  },
+  "ID_FABRICATION_PART_ROTATE_45DEGREES": {
+    "name": "Rotar 45°",
+    "keys": "",
+    "page": 8
+  },
+  "ID_FABRICATION_PART_ROTATE_90DEGREES": {
+    "name": "Rotar 90°",
+    "keys": "",
+    "page": 8
+  },
+  "ID_FABRICATION_PART_ROTATE_180DEGREES": {
+    "name": "Rotar 180°",
+    "keys": "",
+    "page": 8
+  },
+  "ID_FABRICATION_PART_POST_TOGGLE_CONNECTOR": {
+    "name": "Activar / Desactivar conector",
+    "keys": "",
+    "page": 8
+  },
+  "ID_FABRICATION_PART_ROUTE_AND_FILL": {
+    "name": "Enrutamiento y relleno",
+    "keys": "",
+    "page": 8
+  },
+  "ID_FABRICATION_PART_SHOW_SERVICE_IN_PART_BROWSER": {
+    "name": "Mostrar servicio",
+    "keys": "",
+    "page": 8
+  },
+  "ID_ADD_PARAMETER": {
+    "name": "Crear parámetro",
+    "keys": "",
+    "page": 8
+  },
+  "ID_TEXTEDITOR_SHOWBORDER": {
+    "name": "Mostrar borde al editar",
+    "keys": "",
+    "page": 9
+  },
+  "ID_TEXTEDITOR_SHOWOPAQUEBK": {
+    "name": "Mostrar fondo opaco al editar",
+    "keys": "",
+    "page": 9
+  },
+  "ID_EDITGROUP_GROUP_EDIT": {
+    "name": "Editar grupo",
+    "keys": "EG",
+    "page": 9
+  },
+  "ID_EDITGROUP_UNGROUP": {
+    "name": "Desagrupar",
+    "keys": "UG",
+    "page": 9
+  },
+  "ID_REPLACE_GROUP_WITH_LINK": {
+    "name": "Vincular",
+    "keys": "LG",
+    "page": 9
+  },
+  "ID_RESTORE_ALL_EXCLUDED": {
+    "name": "Restaurar todos los excluidos",
+    "keys": "RA",
+    "page": 9
+  },
+  "ID_VIEW_UNHIDE_ELEMENTS": {
+    "name": "Mostrar elemento",
+    "keys": "EU",
+    "page": 9
+  },
+  "ID_VIEW_UNHIDE_BY_CATEGORY": {
+    "name": "Mostrar categoría",
+    "keys": "VU",
+    "page": 9
+  },
+  "ID_VIEW_FRAME_REVEALHIDDEN": {
+    "name": "Pasar a mostrar elementos ocultos",
+    "keys": "RH",
+    "page": 9
+  },
+  "ID_EDIT_REBAR_JOINS": {
+    "name": "Editar restricciones",
+    "keys": "",
+    "page": 11
+  },
+  "ID_RESET_TARGET": {
+    "name": "Restablecer destino",
+    "keys": "",
+    "page": 11
+  },
+  "ID_HIDE_COLUMNS": {
+    "name": "Ocultar columnas",
+    "keys": "",
+    "page": 12
+  },
+  "ID_UNHIDE_ALL_COLUMNS": {
+    "name": "Mostrar todas las columnas",
+    "keys": "",
+    "page": 12
+  },
+  "ID_SCHEDULE_CELL_EDIT_SHADING": {
+    "name": "Sombreado",
+    "keys": "",
+    "page": 12
+  },
+  "ID_SCHEDULE_CELL_EDIT_BORDER": {
+    "name": "Bordes",
+    "keys": "",
+    "page": 12
+  },
+  "ID_SCHEDULE_RESET_OVERRIDE": {
+    "name": "Restablecer",
+    "keys": "",
+    "page": 12
+  },
+  "ID_SCHEDULE_TEXT_EDIT_FONT": {
+    "name": "Tipo de letra",
+    "keys": "",
+    "page": 12
+  },
+  "ID_SCHEDULE_TEXT_HORIZONTAL_ALIGN_LEFT": {
+    "name": "Alinear horizontalmente:Izquierda",
+    "keys": "",
+    "page": 12
+  },
+  "ID_SCHEDULE_TEXT_HORIZONTAL_ALIGN_CENTER": {
+    "name": "Alinear horizontalmente:Centro",
+    "keys": "",
+    "page": 12
+  },
+  "ID_SCHEDULE_TEXT_HORIZONTAL_ALIGN_RIGHT": {
+    "name": "Alinear horizontalmente:Derecha",
+    "keys": "",
+    "page": 12
+  },
+  "ID_SCHEDULE_TEXT_VERTICAL_ALIGN_TOP": {
+    "name": "Alinear verticalmente:Parte superior",
+    "keys": "",
+    "page": 12
+  },
+  "ID_SCHEDULE_TEXT_VERTICAL_ALIGN_MIDDLE": {
+    "name": "Alinear verticalmente:Medio",
+    "keys": "",
+    "page": 12
+  },
+  "ID_SCHEDULE_TEXT_VERTICAL_ALIGN_BOTTOM": {
+    "name": "Alinear verticalmente:Parte inferior",
+    "keys": "",
+    "page": 12
+  },
+  "ID_SCHEDULE_PARAM_FORMATUNITS": {
+    "name": "Formato de unidad",
+    "keys": "",
+    "page": 12
+  },
+  "ID_SCHEDULE_PARAM_CALCULATE": {
+    "name": "Calculado",
+    "keys": "",
+    "page": 12
+  },
+  "ID_SCHEDULE_PARAM_COMBINE": {
+    "name": "Combinar parámetros",
+    "keys": "",
+    "page": 12
+  },
+  "ID_SCHEDULE_CELL_MERGE_UNMERGE": {
+    "name": "Fusionar",
+    "keys": "",
+    "page": 12
+  },
+  "ID_SCHEDULE_CELL_INSERT_GRAPHIC": {
+    "name": "Insertar imagen",
+    "keys": "",
+    "page": 12
+  },
+  "ID_SCHEDULE_CLEAR_CELL": {
+    "name": "Borrar celda",
+    "keys": "",
+    "page": 12
+  },
+  "ID_SCHEDULE_COLUMN_INSERT_RIGHT": {
+    "name": "Insertar",
+    "keys": "",
+    "page": 12
+  },
+  "ID_SCHEDULE_COLUMN_DELETE": {
+    "name": "Suprimir",
+    "keys": "",
+    "page": 12
+  },
+  "ID_SCHEDULE_COLUMN_RESIZE": {
+    "name": "Cambiar tamaño",
+    "keys": "",
+    "page": 12
+  },
+  "ID_SCHEDULE_FREEZE_COLANDROW": {
+    "name": "Inmovilizar filas y columnas",
+    "keys": "",
+    "page": 12
+  },
+  "ID_SCHEDULE_ROW_INSERT_ABOVE": {
+    "name": "Insertar:Encima de la selección",
+    "keys": "",
+    "page": 12
+  },
+  "ID_SCHEDULE_ROW_INSERT_BELOW": {
+    "name": "Insertar:Debajo de la selección",
+    "keys": "",
+    "page": 12
+  },
+  "ID_INSERT_ROW": {
+    "name": "Insertar fila de datos",
+    "keys": "",
+    "page": 12
+  },
+  "ID_DELETE_ROWS": {
+    "name": "Suprimir",
+    "keys": "",
+    "page": 12
+  },
+  "ID_SCHEDULE_ROW_RESIZE": {
+    "name": "Cambiar tamaño",
+    "keys": "",
+    "page": 12
+  },
+  "ID_SHOW_RELATED_WARNINGS": {
+    "name": "Mostrar avisos relacionados",
+    "keys": "",
+    "page": 12
+  },
+  "ID_TEXTEDITOR_CLOSE": {
+    "name": "Cerrar editor de texto",
+    "keys": "Ctrl+Q",
+    "page": 12
+  },
+  "ID_PICK_HOST_ROOM_TAG": {
+    "name": "Seleccionar nuevo anfitrión",
+    "keys": "",
+    "page": 13
+  },
+  "ID_OBJECTS_GRID_CHAIN": {
+    "name": "Rejilla multisegmento",
+    "keys": "",
+    "page": 13
+  },
+  "ID_LOAD_BC_REHOST": {
+    "name": "Seleccionar nuevo anfitrión",
+    "keys": "",
+    "page": 13
+  },
+  "ID_DISPLACEMENT_EDIT": {
+    "name": "Editar",
+    "keys": "",
+    "page": 13
+  },
+  "ID_DISPLACEMENT_RESET": {
+    "name": "Restablecer",
+    "keys": "",
+    "page": 13
+  },
+  "ID_DISPLACEMENT_PATH": {
+    "name": "Camino",
+    "keys": "",
+    "page": 13
+  },
+  "ID_APP_EXIT": {
+    "name": "Cerrar Revit",
+    "keys": "",
+    "page": 13
+  },
+  "ID_OPTIONS": {
+    "name": "Opciones",
+    "keys": "",
+    "page": 13
+  },
+  "ID_FILE_NEW_CHOOSE_TEMPLATE": {
+    "name": "Nuevo; Proyecto",
+    "keys": "",
+    "page": 13
+  },
+  "ID_FAMILY_NEW": {
+    "name": "Familia",
+    "keys": "",
+    "page": 13
+  },
+  "ID_TITLEBLOCK_NEW": {
+    "name": "Cuadro de rotulación",
+    "keys": "",
+    "page": 13
+  },
+  "ID_ANNOTATION_SYMBOL_NEW": {
+    "name": "Símbolo de anotación",
+    "keys": "",
+    "page": 13
+  },
+  "ID_REVIT_FILE_OPEN": {
+    "name": "Abrir; Archivo de Revit",
+    "keys": "",
+    "page": 13
+  },
+  "ID_APPMENU_PROJECT_OPEN": {
+    "name": "Proyecto",
+    "keys": "",
+    "page": 13
+  },
+  "ID_FAMILY_OPEN": {
+    "name": "Familia",
+    "keys": "",
+    "page": 13
+  },
+  "ID_IMPORT_IFC": {
+    "name": "IFC",
+    "keys": "",
+    "page": 13
+  },
+  "ID_IFC_IMPORT_OPTIONS": {
+    "name": "Opciones IFC",
+    "keys": "",
+    "page": 13
+  },
+  "ID_SAMPLES_OPEN": {
+    "name": "Archivos de ejemplo",
+    "keys": "",
+    "page": 13
+  },
+  "ID_REVIT_FILE_SAVE": {
+    "name": "Guardar",
+    "keys": "",
+    "page": 13
+  },
+  "ID_REVIT_FILE_SAVE_AS": {
+    "name": "Proyecto",
+    "keys": "",
+    "page": 13
+  },
+  "ID_REVIT_SAVE_AS_FAMILY": {
+    "name": "Familia",
+    "keys": "",
+    "page": 13
+  },
+  "ID_REVIT_SAVE_AS_TEMPLATE": {
+    "name": "Plantilla",
+    "keys": "",
+    "page": 13
+  },
+  "ID_SAVE_FAMILY_ANY": {
+    "name": "Familia",
+    "keys": "",
+    "page": 13
+  },
+  "ID_SAVE_GROUP": {
+    "name": "Grupo",
+    "keys": "",
+    "page": 13
+  },
+  "ID_SAVE_VIEWS_TO_FILE": {
+    "name": "Ver",
+    "keys": "",
+    "page": 13
+  },
+  "ID_EXPORT_DWG": {
+    "name": "DWG",
+    "keys": "",
+    "page": 13
+  },
+  "ID_EXPORT_DXF": {
+    "name": "DXF",
+    "keys": "",
+    "page": 13
+  },
+  "ID_EXPORT_DGN": {
+    "name": "DGN",
+    "keys": "",
+    "page": 13
+  },
+  "ID_EXPORT_DWF": {
+    "name": "DWF/DWFx",
+    "keys": "",
+    "page": 13
+  },
+  "ID_EXPORT_FBX": {
+    "name": "FBX",
+    "keys": "",
+    "page": 13
+  },
+  "ID_EXPORT_IFC": {
+    "name": "IFC",
+    "keys": "",
+    "page": 13
+  },
+  "ID_RM_ANIMATION": {
+    "name": "Recorrido",
+    "keys": "",
+    "page": 13
+  },
+  "ID_FILE_PRINT_TO_IMAGE": {
+    "name": "Imagen",
+    "keys": "",
+    "page": 13
+  },
+  "ID_FILE_EXPORT_SCHEDULE": {
+    "name": "Schedule",
+    "keys": "",
+    "page": 13
+  },
+  "ID_ROOM_AREA_REPORT": {
+    "name": "Informe de habitación/área",
+    "keys": "",
+    "page": 13
+  },
+  "ID_SETTINGS_EXPORT_SETUPS_DWGDXF": {
+    "name": "Configuraciones de exportación DWG/DXF",
+    "keys": "",
+    "page": 13
+  },
+  "ID_SETTINGS_EXPORT_SETUPS_DGN": {
+    "name": "Configuraciones de exportación DGN",
+    "keys": "",
+    "page": 13
+  },
+  "ID_IFC_OPTIONS": {
+    "name": "Opciones IFC",
+    "keys": "",
+    "page": 13
+  },
+  "ID_POSTTOBUZZSAW_DWF": {
+    "name": "Publicar; DWF en Autodesk Buzzsaw",
+    "keys": "",
+    "page": 13
+  },
+  "ID_POSTTOBUZZSAW_DWG": {
+    "name": "DWF en Autodesk Buzzsaw",
+    "keys": "",
+    "page": 13
+  },
+  "ID_POSTTOBUZZSAW_DXF": {
+    "name": "DXF en Autodesk Buzzsaw",
+    "keys": "",
+    "page": 14
+  },
+  "ID_POSTTOBUZZSAW_DGN": {
+    "name": "DGN en Autodesk Buzzsaw",
+    "keys": "",
+    "page": 14
+  },
+  "ID_REVIT_FILE_PRINT": {
+    "name": "Imprimir",
+    "keys": "",
+    "page": 14
+  },
+  "ID_REVIT_FILE_PRINT_PREVIEW": {
+    "name": "Vista preliminar",
+    "keys": "",
+    "page": 14
+  },
+  "ID_REVIT_FILE_PRINT_SETUP": {
+    "name": "Configuración de impresión",
+    "keys": "",
+    "page": 14
+  },
+  "ID_REVIT_FILE_CLOSE": {
+    "name": "Cerrar",
+    "keys": "",
+    "page": 14
+  },
+  "ID_BUTTON_UNDO": {
+    "name": "Deshacer",
+    "keys": "",
+    "page": 14
+  },
+  "ID_BUTTON_REDO": {
+    "name": "Rehacer",
+    "keys": "",
+    "page": 14
+  },
+  "ID_HELP_FINDER": {
+    "name": "Ayuda F1",
+    "keys": "",
+    "page": 14
+  },
+  "ID_HELP_NEWS": {
+    "name": "Novedades",
+    "keys": "",
+    "page": 14
+  },
+  "ID_HELP_VIDEOS": {
+    "name": "Comunidad de Revit LT",
+    "keys": "",
+    "page": 14
+  },
+  "ID_HELP_SUPPORT_KNOWLEDGE_BASE": {
+    "name": "Base de información de soporte",
+    "keys": "",
+    "page": 14
+  },
+  "ID_HELP_WEBCONTENTLIBURL": {
+    "name": "Biblioteca de contenido web de Revit",
+    "keys": "",
+    "page": 14
+  },
+  "ID_HELP_PRODUCTURL": {
+    "name": "Autodesk.com/revitlt",
+    "keys": "",
+    "page": 14
+  },
+  "ID_HELP_THIRDPARTYLEARNINGCONTENT": {
+    "name": "Contenido de aprendizaje de otros fabricantes",
+    "keys": "",
+    "page": 14
+  },
+  "ID_HELP_DESKTOP_ANALYTICS": {
+    "name": "Análisis del escritorio",
+    "keys": "",
+    "page": 14
+  },
+  "ID_APP_ABOUT": {
+    "name": "Acerca de Autodesk Revit LT Kepler",
+    "keys": "",
+    "page": 14
+  },
+  "ID_OBJECTS_CURVE_ARC_TAN": {
+    "name": "Línea:Arco por tangente y punto final",
+    "keys": "",
+    "page": 14
+  },
+  "ID_WALL_ARC_THREE_PNT": {
+    "name": "Muro arquitectónico:Arco por inicio-fin-radio",
+    "keys": "",
+    "page": 14
+  },
+  "ID_OBJECTS_CURVE_ARC_THREE_PNT": {
+    "name": "Línea:Arco por inicio-fin-radio",
+    "keys": "",
+    "page": 14
+  },
+  "ID_ORIENT_TO_BACK_RIGHT": {
+    "name": "Orientar hacia la parte posterior derecha",
+    "keys": "",
+    "page": 14
+  },
+  "ID_VIEWCUBE_HELP": {
+    "name": "Ayuda",
+    "keys": "",
+    "page": 14
+  },
+  "ID_SNAP_OVERRIDE_END": {
+    "name": "Puntos finales",
+    "keys": "SE",
+    "page": 14
+  },
+  "ID_SET_FOCAL_LENGTH": {
+    "name": "Aumentar/reducir distancia focal",
+    "keys": "",
+    "page": 14
+  },
+  "ID_VIEWCUBE_TOGGLE_BETWEEN_PERSP_AND_ORTHO": {
+    "name": "Cambiar a vista 3D paralela/vista 3D en perspectiva",
+    "keys": "",
+    "page": 14
+  },
+  "ID_VIEWCUBE_RESET_FRONT": {
+    "name": "Restablecer frontal",
+    "keys": "",
+    "page": 14
+  },
+  "ID_WALL_STRUCT_POLY_CIRCUMSCRIBED": {
+    "name": "Muro estructural:Polígono circunscrito",
+    "keys": "",
+    "page": 14
+  },
+  "ID_VIEW_OVERRIDE_CATEGORY_GHOST": {
+    "name": "Modificación de gráficos por categoría en vista: alternar superficie fantasma",
+    "keys": "VOG",
+    "page": 14
+  },
+  "ID_REPOSITION_LINK_ORIGIN_TO_HOST": {
+    "name": "Reubicar de origen a origen",
+    "keys": "",
+    "page": 14
+  },
+  "ID_NAVWHEEL_SAVEVIEW": {
+    "name": "Guardar vista",
+    "keys": "",
+    "page": 14
+  },
+  "ID_SNAP_OVERRIDE_NO_SNAP": {
+    "name": "Forzado de cursor desactivado",
+    "keys": "SO",
+    "page": 14
+  },
+  "ID_WALL_PICK_FACES": {
+    "name": "Muro arquitectónico:Seleccionar caras",
+    "keys": "",
+    "page": 14
+  },
+  "ID_NAVWHEEL_DECREASEWALKSPEED": {
+    "name": "Desacelerar paseo",
+    "keys": "",
+    "page": 14
+  },
+  "ID_WALL_STRUCT_ARC_THREE_PNT": {
+    "name": "Muro estructural:Arco por inicio-fin-radio",
+    "keys": "",
+    "page": 14
+  },
+  "ID_RESTORE_VIEW_PROPERTIES": {
+    "name": "Restaurar propiedades de vista temporal",
+    "keys": "",
+    "page": 14
+  },
+  "ID_VIEWCUBE_LOCK_SELECTION": {
+    "name": "Bloquear en la selección",
+    "keys": "",
+    "page": 14
+  },
+  "ID_SEL_ALL_IN_PRJ_IN_OPTION": {
+    "name": "Seleccionar todos los ejemplares en opción activa: en todo el proyecto",
+    "keys": "",
+    "page": 14
+  },
+  "ID_WALL_STRUCT_PICK_FACES": {
+    "name": "Muro estructural:Seleccionar caras",
+    "keys": "",
+    "page": 14
+  },
+  "ID_IMAGE_HIDDENLINE": {
+    "name": "Línea oculta",
+    "keys": "HL",
+    "page": 14
+  },
+  "ID_SNAP_OVERRIDE_REMOTE": {
+    "name": "Forzado de cursor a objetos remotos",
+    "keys": "SR",
+    "page": 14
+  },
+  "ID_WALL_STRUCT_ARC_FILLET": {
+    "name": "Muro estructural:Arco de empalme",
+    "keys": "",
+    "page": 14
+  },
+  "ID_OBJECTS_CURVE_ELLIPSE_PARTIAL": {
+    "name": "Línea:Elipse parcial",
+    "keys": "",
+    "page": 14
+  },
+  "ID_LOCKUNLOCK3DVIEW_UNLOCK": {
+    "name": "Desbloquear vista 3D",
+    "keys": "",
+    "page": 14
+  },
+  "ID_NAVWHEEL_UNDOVIEWORIENTATIONCHANGES": {
+    "name": "Deshacer cambios de orientación de vista",
+    "keys": "",
+    "page": 14
+  },
+  "ID_MOVE_CROP_BOUNDARY": {
+    "name": "Mover contorno de recorte",
+    "keys": "",
+    "page": 14
+  },
+  "ID_WALL_POLY_INSCRIBED": {
+    "name": "Muro arquitectónico:Polígono inscrito",
+    "keys": "",
+    "page": 14
+  },
+  "ID_SHOW_COMPASS": {
+    "name": "Mostrar brújula",
+    "keys": "",
+    "page": 14
+  },
+  "ID_DEFAULT_ROTATION_CENTER": {
+    "name": "Definir el centro de rotación en posición por defecto",
+    "keys": "",
+    "page": 14
+  },
+  "ID_GRAPHIC_DISPLAY_OPTIONS": {
+    "name": "Opciones de visualización de gráficos",
+    "keys": "GD",
+    "page": 14
+  },
+  "ID_ELEM_GROUP_EXCLUDED_MEMBER": {
+    "name": "Restaurar elemento excluido",
+    "keys": "RB",
+    "page": 14
+  },
+  "ID_WALL_STRUCT_ARC_TAN": {
+    "name": "Muro estructural:Arco por tangente y punto final",
+    "keys": "",
+    "page": 14
+  },
+  "ID_ORIENT_TO_OTHER_VIEW": {
+    "name": "Orientar a otra vista",
+    "keys": "",
+    "page": 14
+  },
+  "ID_SNAP_OVERRIDE_CLOSE": {
+    "name": "Cerrar",
+    "keys": "SZ",
+    "page": 14
+  },
+  "ID_SELECT_IN_HOST_ALL_FABRIC": {
+    "name": "Seleccionar todos los mallazos en el anfitrión",
+    "keys": "",
+    "page": 14
+  },
+  "ID_VIEW_FRAME_TOGGLE_ANALYTICAL_MODEL_VISIBILITY": {
+    "name": "Mostrar/Ocultar modelo analítico",
+    "keys": "",
+    "page": 14
+  },
+  "ID_PARALLEL_INDICATOR": {
+    "name": "Procesos en segundo plano",
+    "keys": "",
+    "page": 14
+  },
+  "ID_TEMPHIDE_ISOLATE": {
+    "name": "Aislar elemento",
+    "keys": "HI",
+    "page": 14
+  },
+  "ID_WALL_PICK_LINES": {
+    "name": "Muro arquitectónico:Seleccionar líneas",
+    "keys": "",
+    "page": 14
+  },
+  "ID_LOCKUNLOCK3DVIEW_LOCKANDSAVE": {
+    "name": "Guardar orientación y bloquear vista 3D",
+    "keys": "",
+    "page": 15
+  },
+  "ID_ORIENT_TO_TOP": {
+    "name": "Orientar hacia la parte superior",
+    "keys": "",
+    "page": 15
+  },
+  "ID_IMAGE_SHADING": {
+    "name": "Sombreado",
+    "keys": "",
+    "page": 15
+  },
+  "ID_ORIENT_SOUTH_DIRECTION": {
+    "name": "Orientar hacia el Sur",
+    "keys": "",
+    "page": 15
+  },
+  "ID_WALL_CIRCLE": {
+    "name": "Muro arquitectónico:Círculo",
+    "keys": "",
+    "page": 15
+  },
+  "ID_FILE_NEW_WITH_TEMPLATE4": {
+    "name": "Plantilla predeterminada 4 de archivo nuevo",
+    "keys": "",
+    "page": 15
+  },
+  "ID_ENABLE_TEMPORARY_VIEW_PROPERTIES": {
+    "name": "Activar propiedades de vista temporal",
+    "keys": "",
+    "page": 15
+  },
+  "ID_SETTINGS_SNAPS_NOOVERRIDE": {
+    "name": "Desactivar modificación",
+    "keys": "SS",
+    "page": 15
+  },
+  "ID_DETAIL_LEVEL_MEDIUM": {
+    "name": "Detalle medio",
+    "keys": "",
+    "page": 15
+  },
+  "ID_WALL_POLY_CIRCUMSCRIBED": {
+    "name": "Muro arquitectónico:Polígono circunscrito",
+    "keys": "",
+    "page": 15
+  },
+  "ID_TEMPHIDE_ISOLATECAT": {
+    "name": "Aislar categoría",
+    "keys": "IC",
+    "page": 15
+  },
+  "ID_SNAP_OVERRIDE_TANGENT": {
+    "name": "Tangentes",
+    "keys": "ST",
+    "page": 15
+  },
+  "ID_SEL_ALL_IN_VIEW": {
+    "name": "Seleccionar todos los ejemplares: visibles en la vista",
+    "keys": "",
+    "page": 15
+  },
+  "ID_FILE_NEW_WITH_TEMPLATE3": {
+    "name": "Plantilla predeterminada 3 de archivo nuevo",
+    "keys": "",
+    "page": 15
+  },
+  "ID_ZOOM_OUT_X2": {
+    "name": "Reducir (2x)",
+    "keys": "ZO#ZV",
+    "page": 15
+  },
+  "ID_ORIENT_SOUTHEAST_DIRECTION": {
+    "name": "Orientar hacia el Sudeste",
+    "keys": "",
+    "page": 15
+  },
+  "ID_NAVBAR_3DCONTROLLER_FLY": {
+    "name": "Modo de vuelo",
+    "keys": "3F",
+    "page": 15
+  },
+  "ID_VIEW_OVERRIDE_CATEGORY_TRANSPARENT": {
+    "name": "Modificación de gráficos por categoría en vista: alternar transparencia",
+    "keys": "VOT",
+    "page": 15
+  },
+  "ID_NAVBAR_3DCONTROLLER_OBJECT": {
+    "name": "Modo de objeto",
+    "keys": "3O",
+    "page": 15
+  },
+  "ID_OBJECTS_CURVE_POLY_CIRCUMSCRIBED": {
+    "name": "Línea:Polígono circunscrito",
+    "keys": "",
+    "page": 15
+  },
+  "ID_SNAP_OVERRIDE_CENTER": {
+    "name": "Centros",
+    "keys": "SC",
+    "page": 15
+  },
+  "ID_FIND_VIEW_GENERATOR": {
+    "name": "Buscar vistas de referencia",
+    "keys": "",
+    "page": 15
+  },
+  "ID_ORIENT_NORTH_DIRECTION": {
+    "name": "Orientar hacia el Norte",
+    "keys": "",
+    "page": 15
+  },
+  "Control_Revit_ExplodedViewMode": {
+    "name": "Activar o desactivar resalte de conjuntos de desplazamiento",
+    "keys": "",
+    "page": 15
+  },
+  "ID_SNAP_OVERRIDE_MID": {
+    "name": "Puntos medios",
+    "keys": "SM",
+    "page": 15
+  },
+  "ID_NAVWHEEL_LEVELCAMERA": {
+    "name": "Nivelar cámara",
+    "keys": "",
+    "page": 15
+  },
+  "ID_OBJECTS_CURVE_ARC_FILLET": {
+    "name": "Línea:Arco de empalme",
+    "keys": "",
+    "page": 15
+  },
+  "ID_EXCLUDE_GROUP_MEMBERS": {
+    "name": "Excluir",
+    "keys": "EX",
+    "page": 15
+  },
+  "ID_IMAGE_FLAT_COLORS": {
+    "name": "Colores coherentes",
+    "keys": "",
+    "page": 15
+  },
+  "ID_NAVWHEEL_MINI_EIGHT_WHEEL": {
+    "name": "Rueda pequeña de navegación completa",
+    "keys": "",
+    "page": 15
+  },
+  "ID_DETAIL_LEVEL_COARSE": {
+    "name": "Detalle bajo",
+    "keys": "",
+    "page": 15
+  },
+  "ID_NAVWHEEL_CLOSE": {
+    "name": "Cerrar",
+    "keys": "",
+    "page": 15
+  },
+  "ID_NAVWHEEL_OPTIONS": {
+    "name": "Opciones",
+    "keys": "",
+    "page": 15
+  },
+  "ID_NAVWHEEL_MINI_MINI_WHEEL": {
+    "name": "Rueda pequeña de visualización de objetos",
+    "keys": "",
+    "page": 15
+  },
+  "ID_VIEW_OVERRIDE_ELEMENTS_GHOST": {
+    "name": "Modificación de gráficos por elemento en vista: alternar superficie fantasma",
+    "keys": "EOG",
+    "page": 15
+  },
+  "ID_DETAIL_LEVEL_FINE": {
+    "name": "Detalle alto",
+    "keys": "",
+    "page": 15
+  },
+  "ID_TEMPORARILY_APPLY_TEMPLATE_PROPERTIES": {
+    "name": "Aplicar temporalmente propiedades de plantilla",
+    "keys": "",
+    "page": 15
+  },
+  "ID_IMAGE_SHADOW_ON": {
+    "name": "Sombras activadas",
+    "keys": "",
+    "page": 15
+  },
+  "ID_NAVWHEEL_INTERIOR_WHEEL": {
+    "name": "Tour Building Wheel",
+    "keys": "",
+    "page": 15
+  },
+  "ID_VIEW_ZOOMANDPAN_NEXTVIEW": {
+    "name": "Encuadre/zoom siguiente",
+    "keys": "",
+    "page": 15
+  },
+  "ID_IMAGE_WIREFRAME": {
+    "name": "Estructura alámbrica",
+    "keys": "WF",
+    "page": 15
+  },
+  "ID_ORIENT_TO_LEFT": {
+    "name": "Orientar hacia la izquierda",
+    "keys": "",
+    "page": 15
+  },
+  "ID_GRID_ARC_CENTER_ENDS": {
+    "name": "Rejilla:Arco por centro y puntos finales",
+    "keys": "",
+    "page": 15
+  },
+  "ID_RUN_LINE": {
+    "name": "Tramo de escalera:Línea",
+    "keys": "",
+    "page": 15
+  },
+  "ID_WALL_ARC_CENTER_ENDS": {
+    "name": "Muro arquitectónico:Arco por centro y puntos finales",
+    "keys": "",
+    "page": 15
+  },
+  "ID_REPEAT_LASTCOMMAND": {
+    "name": "Repetir último comando",
+    "keys": "RC",
+    "page": 15
+  },
+  "ID_WALL_STRUCT_LINE": {
+    "name": "Muro estructural:Línea",
+    "keys": "",
+    "page": 15
+  },
+  "ID_NAVWHEEL_MINI_OTHER_WHEEL": {
+    "name": "Rueda pequeña de visita de edificio",
+    "keys": "",
+    "page": 15
+  },
+  "ID_ORIENT_WEST_DIRECTION": {
+    "name": "Orientar hacia el Oeste",
+    "keys": "",
+    "page": 15
+  },
+  "ID_TEMPHIDE_MAKEPERM": {
+    "name": "Aplicar Aislar/Ocultar a la vista",
+    "keys": "",
+    "page": 15
+  },
+  "ID_NAVWHEEL_EXTERIOR_WHEEL": {
+    "name": "View Object Wheel",
+    "keys": "",
+    "page": 15
+  },
+  "ID_IMAGE_REALISTIC": {
+    "name": "Realista",
+    "keys": "",
+    "page": 15
+  },
+  "ID_OBJECTS_CURVE_RECT": {
+    "name": "Línea:Rectángulo",
+    "keys": "",
+    "page": 15
+  },
+  "ID_FILE_NEW_WITH_TEMPLATE5": {
+    "name": "Plantilla predeterminada 5 de archivo nuevo",
+    "keys": "",
+    "page": 15
+  },
+  "ID_ACTIVATE_CONTEXTUAL_TAB": {
+    "name": "Activar la primera ficha contextual",
+    "keys": "Ctrl+`",
+    "page": 15
+  },
+  "ID_SKETCH_PICK_WALLS": {
+    "name": "Línea:Seleccionar muro existente",
+    "keys": "",
+    "page": 15
+  },
+  "ID_OBJECTS_CURVE_ARC_CENTER_ENDS": {
+    "name": "Línea:Arco por centro y puntos finales",
+    "keys": "",
+    "page": 15
+  },
+  "ID_NAVBAR_3DCONTROLLER_WALK": {
+    "name": "Modo de paseo",
+    "keys": "3W",
+    "page": 16
+  },
+  "ID_TEMPHIDE_RESET": {
+    "name": "Restablecer Aislar/Ocultar temporalmente",
+    "keys": "HR",
+    "page": 16
+  },
+  "ID_SNAP_OVERRIDE_QUADRANT": {
+    "name": "Cuadrantes",
+    "keys": "SQ",
+    "page": 16
+  },
+  "ID_SNAP_OVERRIDE_POINT_CLOUDS": {
+    "name": "Forzar cursor a nubes de puntos",
+    "keys": "PC",
+    "page": 16
+  },
+  "ID_NAVWHEEL_RECENTERCROPBOUNDARY": {
+    "name": "Volver a centrar contorno de recorte",
+    "keys": "",
+    "page": 16
+  },
+  "ID_OBJECTS_CURVE_LINE": {
+    "name": "Línea:Línea",
+    "keys": "",
+    "page": 16
+  },
+  "ID_ORIENT_NORTHEAST_DIRECTION": {
+    "name": "Orientar hacia el Nordeste",
+    "keys": "",
+    "page": 16
+  },
+  "ID_ZOOM_ALL_ALL": {
+    "name": "Ajustar todo en ventana",
+    "keys": "ZA",
+    "page": 16
+  },
+  "ID_PAN_VIEW": {
+    "name": "Encuadrar vista activa",
+    "keys": "",
+    "page": 16
+  },
+  "ID_ORIENT_TO_RIGHT": {
+    "name": "Orientar hacia la derecha",
+    "keys": "",
+    "page": 16
+  },
+  "ID_IMAGE_SHADING_WITH_EDGES": {
+    "name": "Sombreado con bordes",
+    "keys": "SD",
+    "page": 16
+  },
+  "ID_GRID_ARC_THREE_PNT": {
+    "name": "Rejilla:Arco por inicio-fin-radio",
+    "keys": "",
+    "page": 16
+  },
+  "ID_VIEW_OVERRIDE_ELEMENTS_HALFTONE": {
+    "name": "Modificación de gráficos por elemento en vista: alternar tramado",
+    "keys": "EOH",
+    "page": 16
+  },
+  "ID_ORIENT_NORTHWEST_DIRECTION": {
+    "name": "Orientar hacia el Noroeste",
+    "keys": "",
+    "page": 16
+  },
+  "ID_EDIT_SELECT_PREVIOUS": {
+    "name": "Previo",
+    "keys": "",
+    "page": 16
+  },
+  "ID_VIEWCUBE_SET_HOME": {
+    "name": "Definir vista actual como Inicio",
+    "keys": "",
+    "page": 16
+  },
+  "ID_VIEWCUBE_HOME": {
+    "name": "Ir al inicio",
+    "keys": "",
+    "page": 16
+  },
+  "ID_SNAP_OVERRIDE_SKETCH_GRID": {
+    "name": "Rejilla de plano de trabajo",
+    "keys": "SW",
+    "page": 16
+  },
+  "ID_WALL_STRUCT_CIRCLE": {
+    "name": "Muro estructural:Círculo",
+    "keys": "",
+    "page": 16
+  },
+  "ID_ORIENT_TOP_DIRECTION": {
+    "name": "Orientar hacia arriba",
+    "keys": "",
+    "page": 16
+  },
+  "ID_VIEWCUBE_OPTIONS": {
+    "name": "Opciones",
+    "keys": "",
+    "page": 16
+  },
+  "ID_SNAP_OVERRIDE_POINT": {
+    "name": "Puntos",
+    "keys": "SX",
+    "page": 16
+  },
+  "ID_SELECT_IN_HOST_ALL_REBAR": {
+    "name": "Seleccione todas las armaduras en el anfitrión",
+    "keys": "",
+    "page": 16
+  },
+  "ID_VIEW_RANGE": {
+    "name": "Rango de vista",
+    "keys": "VR",
+    "page": 16
+  },
+  "ID_WALL_STRUCT_POLY_INSCRIBED": {
+    "name": "Muro estructural:Polígono inscrito",
+    "keys": "",
+    "page": 16
+  },
+  "ID_ZOOM_FIT": {
+    "name": "Ajustar en ventana",
+    "keys": "ZE#ZF#ZX",
+    "page": 16
+  },
+  "ID_NAVBAR_3DCONTROLLER_2D": {
+    "name": "Modo 2D",
+    "keys": "32",
+    "page": 16
+  },
+  "ID_ZOOM_IN": {
+    "name": "Ampliar región",
+    "keys": "ZR#ZZ",
+    "page": 16
+  },
+  "ID_WALL_ARC_TAN": {
+    "name": "Muro arquitectónico:Arco por tangente y punto final",
+    "keys": "",
+    "page": 16
+  },
+  "ID_WALL_STRUCT_ARC_CENTER_ENDS": {
+    "name": "Muro estructural:Arco por centro y puntos finales",
+    "keys": "",
+    "page": 16
+  },
+  "ID_ORIENT_SOUTHWEST_DIRECTION": {
+    "name": "Orientar hacia el Sudoeste",
+    "keys": "",
+    "page": 16
+  },
+  "ID_WALL_RECT": {
+    "name": "Muro arquitectónico:Rectángulo",
+    "keys": "",
+    "page": 16
+  },
+  "ID_SEL_ALL_IN_PRJ": {
+    "name": "Seleccionar todos los ejemplares: en todo el proyecto",
+    "keys": "SA",
+    "page": 16
+  },
+  "ID_WALL_LINE": {
+    "name": "Muro arquitectónico:Línea",
+    "keys": "",
+    "page": 16
+  },
+  "ID_NAVWHEEL_FULL_WHEEL": {
+    "name": "Rueda de navegación completa",
+    "keys": "",
+    "page": 16
+  },
+  "ID_NAVWHEEL_INCREASEWALKSPEED": {
+    "name": "Acelerar paseo",
+    "keys": "",
+    "page": 16
+  },
+  "ID_OBJECTS_CURVE_ELLIPSE": {
+    "name": "Línea:Elipse",
+    "keys": "",
+    "page": 16
+  },
+  "ID_RUN_ARC_CENTER_ENDS": {
+    "name": "Tramo de escalera:Arco por centro y puntos finales",
+    "keys": "",
+    "page": 16
+  },
+  "ID_FILE_NEW_WITH_TEMPLATE2": {
+    "name": "Plantilla predeterminada 2 de archivo nuevo",
+    "keys": "",
+    "page": 16
+  },
+  "ID_NAVWHEEL_RESTOREORIGINALCENTER": {
+    "name": "Restablecer centro original",
+    "keys": "",
+    "page": 16
+  },
+  "ID_ZOOM_SHEET": {
+    "name": "Ajustar tamaño de plano",
+    "keys": "ZS",
+    "page": 16
+  },
+  "ID_MOVE_GROUP_MEMBER_TO_PROJECT": {
+    "name": "Mover a proyecto",
+    "keys": "MP",
+    "page": 16
+  },
+  "ID_WALL_ARC_FILLET": {
+    "name": "Muro arquitectónico:Arco de empalme",
+    "keys": "",
+    "page": 16
+  },
+  "ID_ORIENT_TO_FRONT_LEFT": {
+    "name": "Orientar hacia la parte frontal izquierda",
+    "keys": "",
+    "page": 16
+  },
+  "ID_ORIENT_PLANE": {
+    "name": "Orientar a un plano",
+    "keys": "",
+    "page": 16
+  },
+  "ID_FILE_NEW_WITH_TEMPLATE1": {
+    "name": "Plantilla predeterminada 1 de archivo nuevo",
+    "keys": "",
+    "page": 16
+  },
+  "ID_DEFINE_ROTATION_CENTER": {
+    "name": "Definir un nuevo centro de rotación",
+    "keys": "R3",
+    "page": 16
+  },
+  "ID_IMAGE_SHADOW_OFF": {
+    "name": "Sombras desactivadas",
+    "keys": "",
+    "page": 16
+  },
+  "ID_GRID_LINE": {
+    "name": "Rejilla:Línea",
+    "keys": "",
+    "page": 16
+  },
+  "ID_OBJECTS_CURVE_SPLINE": {
+    "name": "Línea:Spline",
+    "keys": "",
+    "page": 16
+  },
+  "ID_NAVWHEEL_FITTOWINDOW": {
+    "name": "Ajustar a ventana",
+    "keys": "",
+    "page": 16
+  },
+  "ID_REPOSITION_LINK_BASEPOINT_TO_HOST": {
+    "name": "Reubicar a punto base del proyecto",
+    "keys": "",
+    "page": 16
+  },
+  "ID_SET_FRONT_TO_CURRENT_VIEW": {
+    "name": "Definir frontal para vista actual",
+    "keys": "",
+    "page": 16
+  },
+  "ID_ORIENT_TO_FRONT_RIGHT": {
+    "name": "Orientar hacia la parte frontal derecha",
+    "keys": "",
+    "page": 16
+  },
+  "ID_TEMPHIDE_HIDE": {
+    "name": "Ocultar elemento",
+    "keys": "HH",
+    "page": 16
+  },
+  "ID_OBJECTS_CURVE_CIRCLE": {
+    "name": "Línea:Círculo",
+    "keys": "",
+    "page": 16
+  },
+  "ID_TOGGLE_REVEAL_CONSTRAINTS": {
+    "name": "Activar/desactivar modo Mostrar restricciones",
+    "keys": "CX",
+    "page": 16
+  },
+  "ID_NAVWHEEL_HELP": {
+    "name": "Ayuda",
+    "keys": "",
+    "page": 16
+  },
+  "ID_ORIENT_TO_BACK": {
+    "name": "Orientar hacia la parte posterior",
+    "keys": "",
+    "page": 17
+  },
+  "ID_VIEW_ZOOMANDPAN_PREVIOUSVIEW": {
+    "name": "Encuadre/zoom anterior",
+    "keys": "ZP#ZC",
+    "page": 17
+  },
+  "ID_SHOW_PROPERTIES_PALETTE": {
+    "name": "Propiedades",
+    "keys": "",
+    "page": 17
+  },
+  "ID_VIEW_OVERRIDE_ELEMENTS_TRANSPARENT": {
+    "name": "Modificación de gráficos por elemento en vista: alternar transparencia",
+    "keys": "EOT",
+    "page": 17
+  },
+  "ID_TEMPHIDE_HIDECAT": {
+    "name": "Ocultar categoría",
+    "keys": "HC",
+    "page": 17
+  },
+  "ID_OBJECTS_CURVE_POLY_INSCRIBED": {
+    "name": "Línea:Polígono inscrito",
+    "keys": "",
+    "page": 17
+  },
+  "ID_ORIENT_TO_FRONT": {
+    "name": "Orientar hacia la parte frontal",
+    "keys": "",
+    "page": 17
+  },
+  "ID_SNAP_OVERRIDE_INTERSECT": {
+    "name": "Intersecciones",
+    "keys": "SI",
+    "page": 17
+  },
+  "ID_VIEW_OVERRIDE_CATEGORY_HALFTONE": {
+    "name": "Modificación de gráficos por categoría en vista: alternar tramado",
+    "keys": "VOH",
+    "page": 17
+  },
+  "ID_SEL_ALL_IN_VIEW_IN_OPTION": {
+    "name": "Seleccionar todos los ejemplares en opción activa: visibles en la vista",
+    "keys": "",
+    "page": 17
+  },
+  "ID_SELECT_IN_HOST_ALL_REINFORCEMENT": {
+    "name": "Seleccionar todos los refuerzos en el anfitrión",
+    "keys": "",
+    "page": 17
+  },
+  "ID_WALL_STRUCT_RECT": {
+    "name": "Muro estructural:Rectángulo",
+    "keys": "",
+    "page": 17
+  },
+  "ID_GRID_PICK_LINES": {
+    "name": "Rejilla:Seleccionar líneas",
+    "keys": "",
+    "page": 17
+  },
+  "ID_ORIENT_EAST_DIRECTION": {
+    "name": "Orientar hacia el Este",
+    "keys": "",
+    "page": 17
+  },
+  "ID_LOCKUNLOCK3DVIEW_LOCKANDRESTORE": {
+    "name": "Restaurar orientación y bloquear vista 3D",
+    "keys": "",
+    "page": 17
+  },
+  "ID_SNAP_OVERRIDE_INTERIOR": {
+    "name": "Más cercano",
+    "keys": "SN",
+    "page": 17
+  },
+  "ID_OBJECTS_CURVE_PICK_LINES": {
+    "name": "Línea:Seleccionar líneas",
+    "keys": "",
+    "page": 17
+  },
+  "ID_ORIENT_TO_BACK_LEFT": {
+    "name": "Orientar hacia la parte posterior izquierda",
+    "keys": "",
+    "page": 17
+  },
+  "ID_WALL_STRUCT_PICK_LINES": {
+    "name": "Muro estructural:Seleccionar líneas",
+    "keys": "",
+    "page": 17
+  },
+  "ID_SNAP_OVERRIDE_PERP": {
+    "name": "Perpendicular",
+    "keys": "SP",
+    "page": 17
+  }
+}

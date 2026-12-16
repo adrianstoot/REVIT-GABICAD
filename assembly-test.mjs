@@ -1,0 +1,48 @@
+import {launch} from './preview.mjs'
+import assert from 'node:assert/strict'
+import {blank,add,make,validate} from './src/model.js'
+import {applyLayers,netArea} from './src/layers.js'
+const test=blank()
+const host=add(test,make('wall',0,{a:[0,0],b:[5,0]}))
+const win=add(test,make('window',0,{host:host.id,t:2,w:1.5,h:1,a:[2,0]}))
+const floor=add(test,make('floor',0,{a:[0,0],b:[4,3]}))
+add(test,make('shaft',0,{a:[1,1],b:[2,2]}))
+validate(test)
+assert.equal(netArea(test,host),13.5); assert.equal(netArea(test,floor),11)
+const layers=[{fn:'Estructura',mat:'Hormigón',t:.2},{fn:'Acabado 1',mat:'Roble',t:.09}]
+applyLayers(floor,layers)
+assert.equal(floor.off+floor.h,0)
+const {page:p,browser,shot,errors}=await launch()
+p.setDefaultTimeout(4500)
+const click=s=>p.locator(s).first().click(),cmd=k=>click('#ribbon [data-c="'+k+'"]'),tab=k=>click('#tabs [data-tab="'+k+'"]'),key=k=>p.keyboard.press(k),accept=()=>click('dialog .primary'), model=()=>p.evaluate(()=>JSON.parse(localStorage.gabiRecovery))
+try{
+ await key('Control+n');await accept()
+ await p.keyboard.type('wa')
+ await p.mouse.click(558,428);await p.mouse.click(1050,428);await key('Escape');await key('Escape')
+ await p.mouse.click(692,428)
+ await click('#properties [data-c=editAssembly]')
+ await click('[data-layer=sample]')
+ await shot('assembly')
+ await accept()
+ const e=(await model()).items[0]
+ assert.equal(e.layers.length,4);assert(Math.abs(e.w-.365)<1e-6)
+ await p.locator('#properties [data-field=created]').selectOption({index:0})
+ await key('Escape')
+ await tab('Gestionar');await cmd('phase')
+ await click('[data-dir=after]')
+ await p.locator('.phaseRows input').last().fill('Reforma')
+ await accept()
+ assert.equal((await model()).phases[2],'Reforma')
+ await p.locator('[data-field=phase]').selectOption({index:2})
+ await p.mouse.click(694,428)
+ await cmd('demolish')
+ assert.equal((await model()).items[0].demolished,2)
+ await p.locator('[data-field=phaseFilter]').selectOption({index:1})
+ assert.equal(await p.locator('#plan [data-id]').count(),0)
+ await p.locator('[data-field=phase]').selectOption({index:1})
+ assert.equal(await p.locator('#plan [data-id]').count(),1)
+ await p.keyboard.type('3d')
+ await shot('layeredWall')
+ assert.equal(errors.length,0)
+ console.log('Capas, cantidades netas y fases verificadas.')
+}catch(e){console.error(errors,e);await shot('failedAssembly');process.exitCode=1}finally{await browser.close()}

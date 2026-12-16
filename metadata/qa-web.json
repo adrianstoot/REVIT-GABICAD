@@ -1,0 +1,6974 @@
+{
+  "passed": 27197,
+  "failures": [],
+  "cases": [
+    {
+      "name": "Arranque",
+      "ok": true
+    },
+    {
+      "name": "ES 930 Arquitectura",
+      "ok": true
+    },
+    {
+      "name": "ES 930 Estructura",
+      "ok": true
+    },
+    {
+      "name": "ES 930 Hormigón",
+      "ok": true
+    },
+    {
+      "name": "ES 930 Acero",
+      "ok": true
+    },
+    {
+      "name": "ES 930 Sistemas",
+      "ok": true
+    },
+    {
+      "name": "ES 930 Insertar",
+      "ok": true
+    },
+    {
+      "name": "ES 930 Anotar",
+      "ok": true
+    },
+    {
+      "name": "ES 930 Analizar",
+      "ok": true
+    },
+    {
+      "name": "ES 930 Masa y emplazamiento",
+      "ok": true
+    },
+    {
+      "name": "ES 930 Colaborar",
+      "ok": true
+    },
+    {
+      "name": "ES 930 Vista",
+      "ok": true
+    },
+    {
+      "name": "ES 930 Gestionar",
+      "ok": true
+    },
+    {
+      "name": "ES 930 Complementos",
+      "ok": true
+    },
+    {
+      "name": "ES 930 Modificar",
+      "ok": true
+    },
+    {
+      "name": "ES 1024 Arquitectura",
+      "ok": true
+    },
+    {
+      "name": "ES 1024 Estructura",
+      "ok": true
+    },
+    {
+      "name": "ES 1024 Hormigón",
+      "ok": true
+    },
+    {
+      "name": "ES 1024 Acero",
+      "ok": true
+    },
+    {
+      "name": "ES 1024 Sistemas",
+      "ok": true
+    },
+    {
+      "name": "ES 1024 Insertar",
+      "ok": true
+    },
+    {
+      "name": "ES 1024 Anotar",
+      "ok": true
+    },
+    {
+      "name": "ES 1024 Analizar",
+      "ok": true
+    },
+    {
+      "name": "ES 1024 Masa y emplazamiento",
+      "ok": true
+    },
+    {
+      "name": "ES 1024 Colaborar",
+      "ok": true
+    },
+    {
+      "name": "ES 1024 Vista",
+      "ok": true
+    },
+    {
+      "name": "ES 1024 Gestionar",
+      "ok": true
+    },
+    {
+      "name": "ES 1024 Complementos",
+      "ok": true
+    },
+    {
+      "name": "ES 1024 Modificar",
+      "ok": true
+    },
+    {
+      "name": "ES 1280 Arquitectura",
+      "ok": true
+    },
+    {
+      "name": "ES 1280 Estructura",
+      "ok": true
+    },
+    {
+      "name": "ES 1280 Hormigón",
+      "ok": true
+    },
+    {
+      "name": "ES 1280 Acero",
+      "ok": true
+    },
+    {
+      "name": "ES 1280 Sistemas",
+      "ok": true
+    },
+    {
+      "name": "ES 1280 Insertar",
+      "ok": true
+    },
+    {
+      "name": "ES 1280 Anotar",
+      "ok": true
+    },
+    {
+      "name": "ES 1280 Analizar",
+      "ok": true
+    },
+    {
+      "name": "ES 1280 Masa y emplazamiento",
+      "ok": true
+    },
+    {
+      "name": "ES 1280 Colaborar",
+      "ok": true
+    },
+    {
+      "name": "ES 1280 Vista",
+      "ok": true
+    },
+    {
+      "name": "ES 1280 Gestionar",
+      "ok": true
+    },
+    {
+      "name": "ES 1280 Complementos",
+      "ok": true
+    },
+    {
+      "name": "ES 1280 Modificar",
+      "ok": true
+    },
+    {
+      "name": "ES 1366 Arquitectura",
+      "ok": true
+    },
+    {
+      "name": "ES 1366 Estructura",
+      "ok": true
+    },
+    {
+      "name": "ES 1366 Hormigón",
+      "ok": true
+    },
+    {
+      "name": "ES 1366 Acero",
+      "ok": true
+    },
+    {
+      "name": "ES 1366 Sistemas",
+      "ok": true
+    },
+    {
+      "name": "ES 1366 Insertar",
+      "ok": true
+    },
+    {
+      "name": "ES 1366 Anotar",
+      "ok": true
+    },
+    {
+      "name": "ES 1366 Analizar",
+      "ok": true
+    },
+    {
+      "name": "ES 1366 Masa y emplazamiento",
+      "ok": true
+    },
+    {
+      "name": "ES 1366 Colaborar",
+      "ok": true
+    },
+    {
+      "name": "ES 1366 Vista",
+      "ok": true
+    },
+    {
+      "name": "ES 1366 Gestionar",
+      "ok": true
+    },
+    {
+      "name": "ES 1366 Complementos",
+      "ok": true
+    },
+    {
+      "name": "ES 1366 Modificar",
+      "ok": true
+    },
+    {
+      "name": "ES 1440 Arquitectura",
+      "ok": true
+    },
+    {
+      "name": "ES 1440 Estructura",
+      "ok": true
+    },
+    {
+      "name": "ES 1440 Hormigón",
+      "ok": true
+    },
+    {
+      "name": "ES 1440 Acero",
+      "ok": true
+    },
+    {
+      "name": "ES 1440 Sistemas",
+      "ok": true
+    },
+    {
+      "name": "ES 1440 Insertar",
+      "ok": true
+    },
+    {
+      "name": "ES 1440 Anotar",
+      "ok": true
+    },
+    {
+      "name": "ES 1440 Analizar",
+      "ok": true
+    },
+    {
+      "name": "ES 1440 Masa y emplazamiento",
+      "ok": true
+    },
+    {
+      "name": "ES 1440 Colaborar",
+      "ok": true
+    },
+    {
+      "name": "ES 1440 Vista",
+      "ok": true
+    },
+    {
+      "name": "ES 1440 Gestionar",
+      "ok": true
+    },
+    {
+      "name": "ES 1440 Complementos",
+      "ok": true
+    },
+    {
+      "name": "ES 1440 Modificar",
+      "ok": true
+    },
+    {
+      "name": "ES 1550 Arquitectura",
+      "ok": true
+    },
+    {
+      "name": "ES 1550 Estructura",
+      "ok": true
+    },
+    {
+      "name": "ES 1550 Hormigón",
+      "ok": true
+    },
+    {
+      "name": "ES 1550 Acero",
+      "ok": true
+    },
+    {
+      "name": "ES 1550 Sistemas",
+      "ok": true
+    },
+    {
+      "name": "ES 1550 Insertar",
+      "ok": true
+    },
+    {
+      "name": "ES 1550 Anotar",
+      "ok": true
+    },
+    {
+      "name": "ES 1550 Analizar",
+      "ok": true
+    },
+    {
+      "name": "ES 1550 Masa y emplazamiento",
+      "ok": true
+    },
+    {
+      "name": "ES 1550 Colaborar",
+      "ok": true
+    },
+    {
+      "name": "ES 1550 Vista",
+      "ok": true
+    },
+    {
+      "name": "ES 1550 Gestionar",
+      "ok": true
+    },
+    {
+      "name": "ES 1550 Complementos",
+      "ok": true
+    },
+    {
+      "name": "ES 1550 Modificar",
+      "ok": true
+    },
+    {
+      "name": "ES 1920 Arquitectura",
+      "ok": true
+    },
+    {
+      "name": "ES 1920 Estructura",
+      "ok": true
+    },
+    {
+      "name": "ES 1920 Hormigón",
+      "ok": true
+    },
+    {
+      "name": "ES 1920 Acero",
+      "ok": true
+    },
+    {
+      "name": "ES 1920 Sistemas",
+      "ok": true
+    },
+    {
+      "name": "ES 1920 Insertar",
+      "ok": true
+    },
+    {
+      "name": "ES 1920 Anotar",
+      "ok": true
+    },
+    {
+      "name": "ES 1920 Analizar",
+      "ok": true
+    },
+    {
+      "name": "ES 1920 Masa y emplazamiento",
+      "ok": true
+    },
+    {
+      "name": "ES 1920 Colaborar",
+      "ok": true
+    },
+    {
+      "name": "ES 1920 Vista",
+      "ok": true
+    },
+    {
+      "name": "ES 1920 Gestionar",
+      "ok": true
+    },
+    {
+      "name": "ES 1920 Complementos",
+      "ok": true
+    },
+    {
+      "name": "ES 1920 Modificar",
+      "ok": true
+    },
+    {
+      "name": "ES 2560 Arquitectura",
+      "ok": true
+    },
+    {
+      "name": "ES 2560 Estructura",
+      "ok": true
+    },
+    {
+      "name": "ES 2560 Hormigón",
+      "ok": true
+    },
+    {
+      "name": "ES 2560 Acero",
+      "ok": true
+    },
+    {
+      "name": "ES 2560 Sistemas",
+      "ok": true
+    },
+    {
+      "name": "ES 2560 Insertar",
+      "ok": true
+    },
+    {
+      "name": "ES 2560 Anotar",
+      "ok": true
+    },
+    {
+      "name": "ES 2560 Analizar",
+      "ok": true
+    },
+    {
+      "name": "ES 2560 Masa y emplazamiento",
+      "ok": true
+    },
+    {
+      "name": "ES 2560 Colaborar",
+      "ok": true
+    },
+    {
+      "name": "ES 2560 Vista",
+      "ok": true
+    },
+    {
+      "name": "ES 2560 Gestionar",
+      "ok": true
+    },
+    {
+      "name": "ES 2560 Complementos",
+      "ok": true
+    },
+    {
+      "name": "ES 2560 Modificar",
+      "ok": true
+    },
+    {
+      "name": "ES 3840 Arquitectura",
+      "ok": true
+    },
+    {
+      "name": "ES 3840 Estructura",
+      "ok": true
+    },
+    {
+      "name": "ES 3840 Hormigón",
+      "ok": true
+    },
+    {
+      "name": "ES 3840 Acero",
+      "ok": true
+    },
+    {
+      "name": "ES 3840 Sistemas",
+      "ok": true
+    },
+    {
+      "name": "ES 3840 Insertar",
+      "ok": true
+    },
+    {
+      "name": "ES 3840 Anotar",
+      "ok": true
+    },
+    {
+      "name": "ES 3840 Analizar",
+      "ok": true
+    },
+    {
+      "name": "ES 3840 Masa y emplazamiento",
+      "ok": true
+    },
+    {
+      "name": "ES 3840 Colaborar",
+      "ok": true
+    },
+    {
+      "name": "ES 3840 Vista",
+      "ok": true
+    },
+    {
+      "name": "ES 3840 Gestionar",
+      "ok": true
+    },
+    {
+      "name": "ES 3840 Complementos",
+      "ok": true
+    },
+    {
+      "name": "ES 3840 Modificar",
+      "ok": true
+    },
+    {
+      "name": "EN 930 Arquitectura",
+      "ok": true
+    },
+    {
+      "name": "EN 930 Estructura",
+      "ok": true
+    },
+    {
+      "name": "EN 930 Hormigón",
+      "ok": true
+    },
+    {
+      "name": "EN 930 Acero",
+      "ok": true
+    },
+    {
+      "name": "EN 930 Sistemas",
+      "ok": true
+    },
+    {
+      "name": "EN 930 Insertar",
+      "ok": true
+    },
+    {
+      "name": "EN 930 Anotar",
+      "ok": true
+    },
+    {
+      "name": "EN 930 Analizar",
+      "ok": true
+    },
+    {
+      "name": "EN 930 Masa y emplazamiento",
+      "ok": true
+    },
+    {
+      "name": "EN 930 Colaborar",
+      "ok": true
+    },
+    {
+      "name": "EN 930 Vista",
+      "ok": true
+    },
+    {
+      "name": "EN 930 Gestionar",
+      "ok": true
+    },
+    {
+      "name": "EN 930 Complementos",
+      "ok": true
+    },
+    {
+      "name": "EN 930 Modificar",
+      "ok": true
+    },
+    {
+      "name": "EN 1024 Arquitectura",
+      "ok": true
+    },
+    {
+      "name": "EN 1024 Estructura",
+      "ok": true
+    },
+    {
+      "name": "EN 1024 Hormigón",
+      "ok": true
+    },
+    {
+      "name": "EN 1024 Acero",
+      "ok": true
+    },
+    {
+      "name": "EN 1024 Sistemas",
+      "ok": true
+    },
+    {
+      "name": "EN 1024 Insertar",
+      "ok": true
+    },
+    {
+      "name": "EN 1024 Anotar",
+      "ok": true
+    },
+    {
+      "name": "EN 1024 Analizar",
+      "ok": true
+    },
+    {
+      "name": "EN 1024 Masa y emplazamiento",
+      "ok": true
+    },
+    {
+      "name": "EN 1024 Colaborar",
+      "ok": true
+    },
+    {
+      "name": "EN 1024 Vista",
+      "ok": true
+    },
+    {
+      "name": "EN 1024 Gestionar",
+      "ok": true
+    },
+    {
+      "name": "EN 1024 Complementos",
+      "ok": true
+    },
+    {
+      "name": "EN 1024 Modificar",
+      "ok": true
+    },
+    {
+      "name": "EN 1280 Arquitectura",
+      "ok": true
+    },
+    {
+      "name": "EN 1280 Estructura",
+      "ok": true
+    },
+    {
+      "name": "EN 1280 Hormigón",
+      "ok": true
+    },
+    {
+      "name": "EN 1280 Acero",
+      "ok": true
+    },
+    {
+      "name": "EN 1280 Sistemas",
+      "ok": true
+    },
+    {
+      "name": "EN 1280 Insertar",
+      "ok": true
+    },
+    {
+      "name": "EN 1280 Anotar",
+      "ok": true
+    },
+    {
+      "name": "EN 1280 Analizar",
+      "ok": true
+    },
+    {
+      "name": "EN 1280 Masa y emplazamiento",
+      "ok": true
+    },
+    {
+      "name": "EN 1280 Colaborar",
+      "ok": true
+    },
+    {
+      "name": "EN 1280 Vista",
+      "ok": true
+    },
+    {
+      "name": "EN 1280 Gestionar",
+      "ok": true
+    },
+    {
+      "name": "EN 1280 Complementos",
+      "ok": true
+    },
+    {
+      "name": "EN 1280 Modificar",
+      "ok": true
+    },
+    {
+      "name": "EN 1366 Arquitectura",
+      "ok": true
+    },
+    {
+      "name": "EN 1366 Estructura",
+      "ok": true
+    },
+    {
+      "name": "EN 1366 Hormigón",
+      "ok": true
+    },
+    {
+      "name": "EN 1366 Acero",
+      "ok": true
+    },
+    {
+      "name": "EN 1366 Sistemas",
+      "ok": true
+    },
+    {
+      "name": "EN 1366 Insertar",
+      "ok": true
+    },
+    {
+      "name": "EN 1366 Anotar",
+      "ok": true
+    },
+    {
+      "name": "EN 1366 Analizar",
+      "ok": true
+    },
+    {
+      "name": "EN 1366 Masa y emplazamiento",
+      "ok": true
+    },
+    {
+      "name": "EN 1366 Colaborar",
+      "ok": true
+    },
+    {
+      "name": "EN 1366 Vista",
+      "ok": true
+    },
+    {
+      "name": "EN 1366 Gestionar",
+      "ok": true
+    },
+    {
+      "name": "EN 1366 Complementos",
+      "ok": true
+    },
+    {
+      "name": "EN 1366 Modificar",
+      "ok": true
+    },
+    {
+      "name": "EN 1440 Arquitectura",
+      "ok": true
+    },
+    {
+      "name": "EN 1440 Estructura",
+      "ok": true
+    },
+    {
+      "name": "EN 1440 Hormigón",
+      "ok": true
+    },
+    {
+      "name": "EN 1440 Acero",
+      "ok": true
+    },
+    {
+      "name": "EN 1440 Sistemas",
+      "ok": true
+    },
+    {
+      "name": "EN 1440 Insertar",
+      "ok": true
+    },
+    {
+      "name": "EN 1440 Anotar",
+      "ok": true
+    },
+    {
+      "name": "EN 1440 Analizar",
+      "ok": true
+    },
+    {
+      "name": "EN 1440 Masa y emplazamiento",
+      "ok": true
+    },
+    {
+      "name": "EN 1440 Colaborar",
+      "ok": true
+    },
+    {
+      "name": "EN 1440 Vista",
+      "ok": true
+    },
+    {
+      "name": "EN 1440 Gestionar",
+      "ok": true
+    },
+    {
+      "name": "EN 1440 Complementos",
+      "ok": true
+    },
+    {
+      "name": "EN 1440 Modificar",
+      "ok": true
+    },
+    {
+      "name": "EN 1550 Arquitectura",
+      "ok": true
+    },
+    {
+      "name": "EN 1550 Estructura",
+      "ok": true
+    },
+    {
+      "name": "EN 1550 Hormigón",
+      "ok": true
+    },
+    {
+      "name": "EN 1550 Acero",
+      "ok": true
+    },
+    {
+      "name": "EN 1550 Sistemas",
+      "ok": true
+    },
+    {
+      "name": "EN 1550 Insertar",
+      "ok": true
+    },
+    {
+      "name": "EN 1550 Anotar",
+      "ok": true
+    },
+    {
+      "name": "EN 1550 Analizar",
+      "ok": true
+    },
+    {
+      "name": "EN 1550 Masa y emplazamiento",
+      "ok": true
+    },
+    {
+      "name": "EN 1550 Colaborar",
+      "ok": true
+    },
+    {
+      "name": "EN 1550 Vista",
+      "ok": true
+    },
+    {
+      "name": "EN 1550 Gestionar",
+      "ok": true
+    },
+    {
+      "name": "EN 1550 Complementos",
+      "ok": true
+    },
+    {
+      "name": "EN 1550 Modificar",
+      "ok": true
+    },
+    {
+      "name": "EN 1920 Arquitectura",
+      "ok": true
+    },
+    {
+      "name": "EN 1920 Estructura",
+      "ok": true
+    },
+    {
+      "name": "EN 1920 Hormigón",
+      "ok": true
+    },
+    {
+      "name": "EN 1920 Acero",
+      "ok": true
+    },
+    {
+      "name": "EN 1920 Sistemas",
+      "ok": true
+    },
+    {
+      "name": "EN 1920 Insertar",
+      "ok": true
+    },
+    {
+      "name": "EN 1920 Anotar",
+      "ok": true
+    },
+    {
+      "name": "EN 1920 Analizar",
+      "ok": true
+    },
+    {
+      "name": "EN 1920 Masa y emplazamiento",
+      "ok": true
+    },
+    {
+      "name": "EN 1920 Colaborar",
+      "ok": true
+    },
+    {
+      "name": "EN 1920 Vista",
+      "ok": true
+    },
+    {
+      "name": "EN 1920 Gestionar",
+      "ok": true
+    },
+    {
+      "name": "EN 1920 Complementos",
+      "ok": true
+    },
+    {
+      "name": "EN 1920 Modificar",
+      "ok": true
+    },
+    {
+      "name": "EN 2560 Arquitectura",
+      "ok": true
+    },
+    {
+      "name": "EN 2560 Estructura",
+      "ok": true
+    },
+    {
+      "name": "EN 2560 Hormigón",
+      "ok": true
+    },
+    {
+      "name": "EN 2560 Acero",
+      "ok": true
+    },
+    {
+      "name": "EN 2560 Sistemas",
+      "ok": true
+    },
+    {
+      "name": "EN 2560 Insertar",
+      "ok": true
+    },
+    {
+      "name": "EN 2560 Anotar",
+      "ok": true
+    },
+    {
+      "name": "EN 2560 Analizar",
+      "ok": true
+    },
+    {
+      "name": "EN 2560 Masa y emplazamiento",
+      "ok": true
+    },
+    {
+      "name": "EN 2560 Colaborar",
+      "ok": true
+    },
+    {
+      "name": "EN 2560 Vista",
+      "ok": true
+    },
+    {
+      "name": "EN 2560 Gestionar",
+      "ok": true
+    },
+    {
+      "name": "EN 2560 Complementos",
+      "ok": true
+    },
+    {
+      "name": "EN 2560 Modificar",
+      "ok": true
+    },
+    {
+      "name": "EN 3840 Arquitectura",
+      "ok": true
+    },
+    {
+      "name": "EN 3840 Estructura",
+      "ok": true
+    },
+    {
+      "name": "EN 3840 Hormigón",
+      "ok": true
+    },
+    {
+      "name": "EN 3840 Acero",
+      "ok": true
+    },
+    {
+      "name": "EN 3840 Sistemas",
+      "ok": true
+    },
+    {
+      "name": "EN 3840 Insertar",
+      "ok": true
+    },
+    {
+      "name": "EN 3840 Anotar",
+      "ok": true
+    },
+    {
+      "name": "EN 3840 Analizar",
+      "ok": true
+    },
+    {
+      "name": "EN 3840 Masa y emplazamiento",
+      "ok": true
+    },
+    {
+      "name": "EN 3840 Colaborar",
+      "ok": true
+    },
+    {
+      "name": "EN 3840 Vista",
+      "ok": true
+    },
+    {
+      "name": "EN 3840 Gestionar",
+      "ok": true
+    },
+    {
+      "name": "EN 3840 Complementos",
+      "ok": true
+    },
+    {
+      "name": "EN 3840 Modificar",
+      "ok": true
+    },
+    {
+      "name": "3D · Arquitectura",
+      "ok": true
+    },
+    {
+      "name": "3D · Estructura",
+      "ok": true
+    },
+    {
+      "name": "3D · Hormigón",
+      "ok": true
+    },
+    {
+      "name": "3D · Acero",
+      "ok": true
+    },
+    {
+      "name": "3D · Sistemas",
+      "ok": true
+    },
+    {
+      "name": "3D · Insertar",
+      "ok": true
+    },
+    {
+      "name": "3D · Anotar",
+      "ok": true
+    },
+    {
+      "name": "3D · Analizar",
+      "ok": true
+    },
+    {
+      "name": "3D · Masa y emplazamiento",
+      "ok": true
+    },
+    {
+      "name": "3D · Colaborar",
+      "ok": true
+    },
+    {
+      "name": "3D · Vista",
+      "ok": true
+    },
+    {
+      "name": "3D · Gestionar",
+      "ok": true
+    },
+    {
+      "name": "3D · Complementos",
+      "ok": true
+    },
+    {
+      "name": "3D · Modificar",
+      "ok": true
+    },
+    {
+      "name": "Planta · Arquitectura",
+      "ok": true
+    },
+    {
+      "name": "Planta · Estructura",
+      "ok": true
+    },
+    {
+      "name": "Planta · Hormigón",
+      "ok": true
+    },
+    {
+      "name": "Planta · Acero",
+      "ok": true
+    },
+    {
+      "name": "Planta · Sistemas",
+      "ok": true
+    },
+    {
+      "name": "Planta · Insertar",
+      "ok": true
+    },
+    {
+      "name": "Planta · Anotar",
+      "ok": true
+    },
+    {
+      "name": "Planta · Analizar",
+      "ok": true
+    },
+    {
+      "name": "Planta · Masa y emplazamiento",
+      "ok": true
+    },
+    {
+      "name": "Planta · Colaborar",
+      "ok": true
+    },
+    {
+      "name": "Planta · Vista",
+      "ok": true
+    },
+    {
+      "name": "Planta · Gestionar",
+      "ok": true
+    },
+    {
+      "name": "Planta · Complementos",
+      "ok": true
+    },
+    {
+      "name": "Planta · Modificar",
+      "ok": true
+    },
+    {
+      "name": "Selección · Arquitectura",
+      "ok": true
+    },
+    {
+      "name": "Selección · Estructura",
+      "ok": true
+    },
+    {
+      "name": "Selección · Hormigón",
+      "ok": true
+    },
+    {
+      "name": "Selección · Acero",
+      "ok": true
+    },
+    {
+      "name": "Selección · Sistemas",
+      "ok": true
+    },
+    {
+      "name": "Selección · Insertar",
+      "ok": true
+    },
+    {
+      "name": "Selección · Anotar",
+      "ok": true
+    },
+    {
+      "name": "Selección · Analizar",
+      "ok": true
+    },
+    {
+      "name": "Selección · Masa y emplazamiento",
+      "ok": true
+    },
+    {
+      "name": "Selección · Colaborar",
+      "ok": true
+    },
+    {
+      "name": "Selección · Vista",
+      "ok": true
+    },
+    {
+      "name": "Selección · Gestionar",
+      "ok": true
+    },
+    {
+      "name": "Selección · Complementos",
+      "ok": true
+    },
+    {
+      "name": "Selección · Modificar",
+      "ok": true
+    },
+    {
+      "name": "Portapapeles · Arquitectura",
+      "ok": true
+    },
+    {
+      "name": "Portapapeles · Estructura",
+      "ok": true
+    },
+    {
+      "name": "Portapapeles · Hormigón",
+      "ok": true
+    },
+    {
+      "name": "Portapapeles · Acero",
+      "ok": true
+    },
+    {
+      "name": "Portapapeles · Sistemas",
+      "ok": true
+    },
+    {
+      "name": "Portapapeles · Insertar",
+      "ok": true
+    },
+    {
+      "name": "Portapapeles · Anotar",
+      "ok": true
+    },
+    {
+      "name": "Portapapeles · Analizar",
+      "ok": true
+    },
+    {
+      "name": "Portapapeles · Masa y emplazamiento",
+      "ok": true
+    },
+    {
+      "name": "Portapapeles · Colaborar",
+      "ok": true
+    },
+    {
+      "name": "Portapapeles · Vista",
+      "ok": true
+    },
+    {
+      "name": "Portapapeles · Gestionar",
+      "ok": true
+    },
+    {
+      "name": "Portapapeles · Complementos",
+      "ok": true
+    },
+    {
+      "name": "Portapapeles · Modificar",
+      "ok": true
+    },
+    {
+      "name": "Plano · Arquitectura",
+      "ok": true
+    },
+    {
+      "name": "Plano · Estructura",
+      "ok": true
+    },
+    {
+      "name": "Plano · Hormigón",
+      "ok": true
+    },
+    {
+      "name": "Plano · Acero",
+      "ok": true
+    },
+    {
+      "name": "Plano · Sistemas",
+      "ok": true
+    },
+    {
+      "name": "Plano · Insertar",
+      "ok": true
+    },
+    {
+      "name": "Plano · Anotar",
+      "ok": true
+    },
+    {
+      "name": "Plano · Analizar",
+      "ok": true
+    },
+    {
+      "name": "Plano · Masa y emplazamiento",
+      "ok": true
+    },
+    {
+      "name": "Plano · Colaborar",
+      "ok": true
+    },
+    {
+      "name": "Plano · Vista",
+      "ok": true
+    },
+    {
+      "name": "Plano · Gestionar",
+      "ok": true
+    },
+    {
+      "name": "Plano · Complementos",
+      "ok": true
+    },
+    {
+      "name": "Plano · Modificar",
+      "ok": true
+    },
+    {
+      "name": "Archivo y categorías secundarias",
+      "ok": true
+    },
+    {
+      "name": "Minimización y acceso rápido",
+      "ok": true
+    },
+    {
+      "name": "Colocar muro, restricciones, profundidad y niveles",
+      "ok": true
+    },
+    {
+      "name": "Huecos alojados, selección, deshacer y rehacer",
+      "ok": true
+    },
+    {
+      "name": "Muros rectangulares, suelos y unión automática",
+      "ok": true
+    },
+    {
+      "name": "Sistemas, vistas y temas",
+      "ok": true
+    },
+    {
+      "name": "Configuración y paneles",
+      "ok": true
+    }
+  ],
+  "layouts": [
+    {
+      "width": 930,
+      "lang": "es",
+      "tab": "Arquitectura",
+      "folded": [
+        "Modelo",
+        "Habitación y área",
+        "Plano de trabajo"
+      ],
+      "used": 921
+    },
+    {
+      "width": 930,
+      "lang": "es",
+      "tab": "Estructura",
+      "folded": [
+        "Modelo",
+        "Hueco",
+        "Plano de trabajo"
+      ],
+      "used": 825
+    },
+    {
+      "width": 930,
+      "lang": "es",
+      "tab": "Hormigón",
+      "folded": [
+        "Configuración",
+        "Detallado de prefabricado",
+        "Configuración de prefabricado",
+        "Plano de trabajo"
+      ],
+      "used": 733
+    },
+    {
+      "width": 930,
+      "lang": "es",
+      "tab": "Acero",
+      "folded": [
+        "Modelo",
+        "Plano de trabajo"
+      ],
+      "used": 824
+    },
+    {
+      "width": 930,
+      "lang": "es",
+      "tab": "Sistemas",
+      "folded": [
+        "Climatización",
+        "Modelador de P&ID",
+        "Fontanería y tuberías",
+        "Protección contra incendios",
+        "Electricidad",
+        "Modelo",
+        "Plano de trabajo",
+        "Redes"
+      ],
+      "used": 928
+    },
+    {
+      "width": 930,
+      "lang": "es",
+      "tab": "Insertar",
+      "folded": [],
+      "used": 900
+    },
+    {
+      "width": 930,
+      "lang": "es",
+      "tab": "Anotar",
+      "folded": [
+        "Símbolo"
+      ],
+      "used": 904
+    },
+    {
+      "width": 930,
+      "lang": "es",
+      "tab": "Analizar",
+      "folded": [
+        "Espacios y zonas",
+        "Informes y tablas",
+        "Comprobar sistemas",
+        "Relleno de color",
+        "Optimización energética",
+        "Análisis de ruta",
+        "Plano de trabajo"
+      ],
+      "used": 876
+    },
+    {
+      "width": 930,
+      "lang": "es",
+      "tab": "Masa y emplazamiento",
+      "folded": [
+        "Modificar emplazamiento",
+        "Plano de trabajo"
+      ],
+      "used": 835
+    },
+    {
+      "width": 930,
+      "lang": "es",
+      "tab": "Colaborar",
+      "folded": [
+        "Sincronizar",
+        "Gestionar modelos",
+        "Coordinar"
+      ],
+      "used": 807
+    },
+    {
+      "width": 930,
+      "lang": "es",
+      "tab": "Vista",
+      "folded": [
+        "Crear",
+        "Composición de plano",
+        "Ventanas"
+      ],
+      "used": 632
+    },
+    {
+      "width": 930,
+      "lang": "es",
+      "tab": "Gestionar",
+      "folded": [
+        "Configuración",
+        "Ubicación del proyecto",
+        "Opciones de diseño",
+        "Diseño generativo",
+        "Consultar",
+        "Macros",
+        "Programación visual"
+      ],
+      "used": 916
+    },
+    {
+      "width": 930,
+      "lang": "es",
+      "tab": "Complementos",
+      "folded": [
+        "Familias",
+        "GABI"
+      ],
+      "used": 895
+    },
+    {
+      "width": 930,
+      "lang": "es",
+      "tab": "Modificar",
+      "folded": [],
+      "used": 865
+    },
+    {
+      "width": 1024,
+      "lang": "es",
+      "tab": "Arquitectura",
+      "folded": [
+        "Modelo",
+        "Habitación y área",
+        "Plano de trabajo"
+      ],
+      "used": 921
+    },
+    {
+      "width": 1024,
+      "lang": "es",
+      "tab": "Estructura",
+      "folded": [
+        "Modelo",
+        "Plano de trabajo"
+      ],
+      "used": 953
+    },
+    {
+      "width": 1024,
+      "lang": "es",
+      "tab": "Hormigón",
+      "folded": [
+        "Configuración",
+        "Configuración de prefabricado",
+        "Plano de trabajo"
+      ],
+      "used": 988
+    },
+    {
+      "width": 1024,
+      "lang": "es",
+      "tab": "Acero",
+      "folded": [
+        "Plano de trabajo"
+      ],
+      "used": 987
+    },
+    {
+      "width": 1024,
+      "lang": "es",
+      "tab": "Sistemas",
+      "folded": [
+        "Climatización",
+        "Modelador de P&ID",
+        "Fontanería y tuberías",
+        "Protección contra incendios",
+        "Electricidad",
+        "Modelo",
+        "Plano de trabajo"
+      ],
+      "used": 1015
+    },
+    {
+      "width": 1024,
+      "lang": "es",
+      "tab": "Insertar",
+      "folded": [],
+      "used": 900
+    },
+    {
+      "width": 1024,
+      "lang": "es",
+      "tab": "Anotar",
+      "folded": [
+        "Símbolo"
+      ],
+      "used": 904
+    },
+    {
+      "width": 1024,
+      "lang": "es",
+      "tab": "Analizar",
+      "folded": [
+        "Espacios y zonas",
+        "Informes y tablas",
+        "Comprobar sistemas",
+        "Relleno de color",
+        "Optimización energética",
+        "Análisis de ruta",
+        "Plano de trabajo"
+      ],
+      "used": 876
+    },
+    {
+      "width": 1024,
+      "lang": "es",
+      "tab": "Masa y emplazamiento",
+      "folded": [
+        "Plano de trabajo"
+      ],
+      "used": 1005
+    },
+    {
+      "width": 1024,
+      "lang": "es",
+      "tab": "Colaborar",
+      "folded": [
+        "Gestionar modelos",
+        "Coordinar"
+      ],
+      "used": 932
+    },
+    {
+      "width": 1024,
+      "lang": "es",
+      "tab": "Vista",
+      "folded": [
+        "Crear",
+        "Composición de plano",
+        "Ventanas"
+      ],
+      "used": 632
+    },
+    {
+      "width": 1024,
+      "lang": "es",
+      "tab": "Gestionar",
+      "folded": [
+        "Configuración",
+        "Ubicación del proyecto",
+        "Opciones de diseño",
+        "Diseño generativo",
+        "Macros",
+        "Programación visual"
+      ],
+      "used": 983
+    },
+    {
+      "width": 1024,
+      "lang": "es",
+      "tab": "Complementos",
+      "folded": [
+        "GABI"
+      ],
+      "used": 965
+    },
+    {
+      "width": 1024,
+      "lang": "es",
+      "tab": "Modificar",
+      "folded": [],
+      "used": 865
+    },
+    {
+      "width": 1280,
+      "lang": "es",
+      "tab": "Arquitectura",
+      "folded": [
+        "Plano de trabajo"
+      ],
+      "used": 1226
+    },
+    {
+      "width": 1280,
+      "lang": "es",
+      "tab": "Estructura",
+      "folded": [],
+      "used": 1278
+    },
+    {
+      "width": 1280,
+      "lang": "es",
+      "tab": "Hormigón",
+      "folded": [],
+      "used": 1278
+    },
+    {
+      "width": 1280,
+      "lang": "es",
+      "tab": "Acero",
+      "folded": [],
+      "used": 1276
+    },
+    {
+      "width": 1280,
+      "lang": "es",
+      "tab": "Sistemas",
+      "folded": [
+        "Modelador de P&ID",
+        "Modelo",
+        "Plano de trabajo"
+      ],
+      "used": 1242
+    },
+    {
+      "width": 1280,
+      "lang": "es",
+      "tab": "Insertar",
+      "folded": [],
+      "used": 900
+    },
+    {
+      "width": 1280,
+      "lang": "es",
+      "tab": "Anotar",
+      "folded": [],
+      "used": 1064
+    },
+    {
+      "width": 1280,
+      "lang": "es",
+      "tab": "Analizar",
+      "folded": [
+        "Informes y tablas",
+        "Comprobar sistemas",
+        "Relleno de color",
+        "Optimización energética",
+        "Análisis de ruta",
+        "Plano de trabajo"
+      ],
+      "used": 1114
+    },
+    {
+      "width": 1280,
+      "lang": "es",
+      "tab": "Masa y emplazamiento",
+      "folded": [],
+      "used": 1198
+    },
+    {
+      "width": 1280,
+      "lang": "es",
+      "tab": "Colaborar",
+      "folded": [
+        "Coordinar"
+      ],
+      "used": 1143
+    },
+    {
+      "width": 1280,
+      "lang": "es",
+      "tab": "Vista",
+      "folded": [
+        "Composición de plano",
+        "Ventanas"
+      ],
+      "used": 1082
+    },
+    {
+      "width": 1280,
+      "lang": "es",
+      "tab": "Gestionar",
+      "folded": [
+        "Configuración",
+        "Ubicación del proyecto",
+        "Opciones de diseño",
+        "Diseño generativo",
+        "Macros",
+        "Programación visual"
+      ],
+      "used": 983
+    },
+    {
+      "width": 1280,
+      "lang": "es",
+      "tab": "Complementos",
+      "folded": [],
+      "used": 1277
+    },
+    {
+      "width": 1280,
+      "lang": "es",
+      "tab": "Modificar",
+      "folded": [],
+      "used": 865
+    },
+    {
+      "width": 1366,
+      "lang": "es",
+      "tab": "Arquitectura",
+      "folded": [],
+      "used": 1347
+    },
+    {
+      "width": 1366,
+      "lang": "es",
+      "tab": "Estructura",
+      "folded": [],
+      "used": 1366
+    },
+    {
+      "width": 1366,
+      "lang": "es",
+      "tab": "Hormigón",
+      "folded": [],
+      "used": 1362
+    },
+    {
+      "width": 1366,
+      "lang": "es",
+      "tab": "Acero",
+      "folded": [],
+      "used": 1348
+    },
+    {
+      "width": 1366,
+      "lang": "es",
+      "tab": "Sistemas",
+      "folded": [
+        "Modelo",
+        "Plano de trabajo"
+      ],
+      "used": 1284
+    },
+    {
+      "width": 1366,
+      "lang": "es",
+      "tab": "Insertar",
+      "folded": [],
+      "used": 1357
+    },
+    {
+      "width": 1366,
+      "lang": "es",
+      "tab": "Anotar",
+      "folded": [],
+      "used": 1290
+    },
+    {
+      "width": 1366,
+      "lang": "es",
+      "tab": "Analizar",
+      "folded": [
+        "Comprobar sistemas",
+        "Relleno de color",
+        "Optimización energética",
+        "Análisis de ruta",
+        "Plano de trabajo"
+      ],
+      "used": 1323
+    },
+    {
+      "width": 1366,
+      "lang": "es",
+      "tab": "Masa y emplazamiento",
+      "folded": [],
+      "used": 1198
+    },
+    {
+      "width": 1366,
+      "lang": "es",
+      "tab": "Colaborar",
+      "folded": [
+        "Coordinar"
+      ],
+      "used": 1143
+    },
+    {
+      "width": 1366,
+      "lang": "es",
+      "tab": "Vista",
+      "folded": [
+        "Ventanas"
+      ],
+      "used": 1325
+    },
+    {
+      "width": 1366,
+      "lang": "es",
+      "tab": "Gestionar",
+      "folded": [
+        "Opciones de diseño",
+        "Diseño generativo",
+        "Macros",
+        "Programación visual"
+      ],
+      "used": 1334
+    },
+    {
+      "width": 1366,
+      "lang": "es",
+      "tab": "Complementos",
+      "folded": [],
+      "used": 1316
+    },
+    {
+      "width": 1366,
+      "lang": "es",
+      "tab": "Modificar",
+      "folded": [],
+      "used": 865
+    },
+    {
+      "width": 1440,
+      "lang": "es",
+      "tab": "Arquitectura",
+      "folded": [],
+      "used": 1347
+    },
+    {
+      "width": 1440,
+      "lang": "es",
+      "tab": "Estructura",
+      "folded": [],
+      "used": 1428
+    },
+    {
+      "width": 1440,
+      "lang": "es",
+      "tab": "Hormigón",
+      "folded": [],
+      "used": 1438
+    },
+    {
+      "width": 1440,
+      "lang": "es",
+      "tab": "Acero",
+      "folded": [],
+      "used": 1348
+    },
+    {
+      "width": 1440,
+      "lang": "es",
+      "tab": "Sistemas",
+      "folded": [
+        "Plano de trabajo"
+      ],
+      "used": 1371
+    },
+    {
+      "width": 1440,
+      "lang": "es",
+      "tab": "Insertar",
+      "folded": [],
+      "used": 1397
+    },
+    {
+      "width": 1440,
+      "lang": "es",
+      "tab": "Anotar",
+      "folded": [],
+      "used": 1290
+    },
+    {
+      "width": 1440,
+      "lang": "es",
+      "tab": "Analizar",
+      "folded": [
+        "Comprobar sistemas",
+        "Relleno de color",
+        "Optimización energética",
+        "Análisis de ruta",
+        "Plano de trabajo"
+      ],
+      "used": 1323
+    },
+    {
+      "width": 1440,
+      "lang": "es",
+      "tab": "Masa y emplazamiento",
+      "folded": [],
+      "used": 1198
+    },
+    {
+      "width": 1440,
+      "lang": "es",
+      "tab": "Colaborar",
+      "folded": [
+        "Coordinar"
+      ],
+      "used": 1143
+    },
+    {
+      "width": 1440,
+      "lang": "es",
+      "tab": "Vista",
+      "folded": [
+        "Ventanas"
+      ],
+      "used": 1325
+    },
+    {
+      "width": 1440,
+      "lang": "es",
+      "tab": "Gestionar",
+      "folded": [
+        "Opciones de diseño",
+        "Diseño generativo",
+        "Macros"
+      ],
+      "used": 1378
+    },
+    {
+      "width": 1440,
+      "lang": "es",
+      "tab": "Complementos",
+      "folded": [],
+      "used": 1316
+    },
+    {
+      "width": 1440,
+      "lang": "es",
+      "tab": "Modificar",
+      "folded": [],
+      "used": 865
+    },
+    {
+      "width": 1550,
+      "lang": "es",
+      "tab": "Arquitectura",
+      "folded": [],
+      "used": 1537
+    },
+    {
+      "width": 1550,
+      "lang": "es",
+      "tab": "Estructura",
+      "folded": [],
+      "used": 1459
+    },
+    {
+      "width": 1550,
+      "lang": "es",
+      "tab": "Hormigón",
+      "folded": [],
+      "used": 1438
+    },
+    {
+      "width": 1550,
+      "lang": "es",
+      "tab": "Acero",
+      "folded": [],
+      "used": 1348
+    },
+    {
+      "width": 1550,
+      "lang": "es",
+      "tab": "Sistemas",
+      "folded": [],
+      "used": 1492
+    },
+    {
+      "width": 1550,
+      "lang": "es",
+      "tab": "Insertar",
+      "folded": [],
+      "used": 1397
+    },
+    {
+      "width": 1550,
+      "lang": "es",
+      "tab": "Anotar",
+      "folded": [],
+      "used": 1485
+    },
+    {
+      "width": 1550,
+      "lang": "es",
+      "tab": "Analizar",
+      "folded": [
+        "Relleno de color",
+        "Optimización energética",
+        "Análisis de ruta",
+        "Plano de trabajo"
+      ],
+      "used": 1528
+    },
+    {
+      "width": 1550,
+      "lang": "es",
+      "tab": "Masa y emplazamiento",
+      "folded": [],
+      "used": 1198
+    },
+    {
+      "width": 1550,
+      "lang": "es",
+      "tab": "Colaborar",
+      "folded": [],
+      "used": 1532
+    },
+    {
+      "width": 1550,
+      "lang": "es",
+      "tab": "Vista",
+      "folded": [
+        "Ventanas"
+      ],
+      "used": 1325
+    },
+    {
+      "width": 1550,
+      "lang": "es",
+      "tab": "Gestionar",
+      "folded": [
+        "Diseño generativo",
+        "Macros"
+      ],
+      "used": 1514
+    },
+    {
+      "width": 1550,
+      "lang": "es",
+      "tab": "Complementos",
+      "folded": [],
+      "used": 1316
+    },
+    {
+      "width": 1550,
+      "lang": "es",
+      "tab": "Modificar",
+      "folded": [],
+      "used": 865
+    },
+    {
+      "width": 1920,
+      "lang": "es",
+      "tab": "Arquitectura",
+      "folded": [],
+      "used": 1914
+    },
+    {
+      "width": 1920,
+      "lang": "es",
+      "tab": "Estructura",
+      "folded": [],
+      "used": 1459
+    },
+    {
+      "width": 1920,
+      "lang": "es",
+      "tab": "Hormigón",
+      "folded": [],
+      "used": 1438
+    },
+    {
+      "width": 1920,
+      "lang": "es",
+      "tab": "Acero",
+      "folded": [],
+      "used": 1348
+    },
+    {
+      "width": 1920,
+      "lang": "es",
+      "tab": "Sistemas",
+      "folded": [],
+      "used": 1762
+    },
+    {
+      "width": 1920,
+      "lang": "es",
+      "tab": "Insertar",
+      "folded": [],
+      "used": 1397
+    },
+    {
+      "width": 1920,
+      "lang": "es",
+      "tab": "Anotar",
+      "folded": [],
+      "used": 1880
+    },
+    {
+      "width": 1920,
+      "lang": "es",
+      "tab": "Analizar",
+      "folded": [
+        "Plano de trabajo"
+      ],
+      "used": 1839
+    },
+    {
+      "width": 1920,
+      "lang": "es",
+      "tab": "Masa y emplazamiento",
+      "folded": [],
+      "used": 1198
+    },
+    {
+      "width": 1920,
+      "lang": "es",
+      "tab": "Colaborar",
+      "folded": [],
+      "used": 1662
+    },
+    {
+      "width": 1920,
+      "lang": "es",
+      "tab": "Vista",
+      "folded": [],
+      "used": 1577
+    },
+    {
+      "width": 1920,
+      "lang": "es",
+      "tab": "Gestionar",
+      "folded": [],
+      "used": 1657
+    },
+    {
+      "width": 1920,
+      "lang": "es",
+      "tab": "Complementos",
+      "folded": [],
+      "used": 1316
+    },
+    {
+      "width": 1920,
+      "lang": "es",
+      "tab": "Modificar",
+      "folded": [],
+      "used": 865
+    },
+    {
+      "width": 2560,
+      "lang": "es",
+      "tab": "Arquitectura",
+      "folded": [],
+      "used": 1914
+    },
+    {
+      "width": 2560,
+      "lang": "es",
+      "tab": "Estructura",
+      "folded": [],
+      "used": 1459
+    },
+    {
+      "width": 2560,
+      "lang": "es",
+      "tab": "Hormigón",
+      "folded": [],
+      "used": 1438
+    },
+    {
+      "width": 2560,
+      "lang": "es",
+      "tab": "Acero",
+      "folded": [],
+      "used": 1348
+    },
+    {
+      "width": 2560,
+      "lang": "es",
+      "tab": "Sistemas",
+      "folded": [],
+      "used": 2538
+    },
+    {
+      "width": 2560,
+      "lang": "es",
+      "tab": "Insertar",
+      "folded": [],
+      "used": 1397
+    },
+    {
+      "width": 2560,
+      "lang": "es",
+      "tab": "Anotar",
+      "folded": [],
+      "used": 2039
+    },
+    {
+      "width": 2560,
+      "lang": "es",
+      "tab": "Analizar",
+      "folded": [],
+      "used": 1993
+    },
+    {
+      "width": 2560,
+      "lang": "es",
+      "tab": "Masa y emplazamiento",
+      "folded": [],
+      "used": 1198
+    },
+    {
+      "width": 2560,
+      "lang": "es",
+      "tab": "Colaborar",
+      "folded": [],
+      "used": 1662
+    },
+    {
+      "width": 2560,
+      "lang": "es",
+      "tab": "Vista",
+      "folded": [],
+      "used": 1577
+    },
+    {
+      "width": 2560,
+      "lang": "es",
+      "tab": "Gestionar",
+      "folded": [],
+      "used": 2465
+    },
+    {
+      "width": 2560,
+      "lang": "es",
+      "tab": "Complementos",
+      "folded": [],
+      "used": 1316
+    },
+    {
+      "width": 2560,
+      "lang": "es",
+      "tab": "Modificar",
+      "folded": [],
+      "used": 865
+    },
+    {
+      "width": 3840,
+      "lang": "es",
+      "tab": "Arquitectura",
+      "folded": [],
+      "used": 1914
+    },
+    {
+      "width": 3840,
+      "lang": "es",
+      "tab": "Estructura",
+      "folded": [],
+      "used": 1459
+    },
+    {
+      "width": 3840,
+      "lang": "es",
+      "tab": "Hormigón",
+      "folded": [],
+      "used": 1438
+    },
+    {
+      "width": 3840,
+      "lang": "es",
+      "tab": "Acero",
+      "folded": [],
+      "used": 1348
+    },
+    {
+      "width": 3840,
+      "lang": "es",
+      "tab": "Sistemas",
+      "folded": [],
+      "used": 2538
+    },
+    {
+      "width": 3840,
+      "lang": "es",
+      "tab": "Insertar",
+      "folded": [],
+      "used": 1397
+    },
+    {
+      "width": 3840,
+      "lang": "es",
+      "tab": "Anotar",
+      "folded": [],
+      "used": 2039
+    },
+    {
+      "width": 3840,
+      "lang": "es",
+      "tab": "Analizar",
+      "folded": [],
+      "used": 1993
+    },
+    {
+      "width": 3840,
+      "lang": "es",
+      "tab": "Masa y emplazamiento",
+      "folded": [],
+      "used": 1198
+    },
+    {
+      "width": 3840,
+      "lang": "es",
+      "tab": "Colaborar",
+      "folded": [],
+      "used": 1662
+    },
+    {
+      "width": 3840,
+      "lang": "es",
+      "tab": "Vista",
+      "folded": [],
+      "used": 1577
+    },
+    {
+      "width": 3840,
+      "lang": "es",
+      "tab": "Gestionar",
+      "folded": [],
+      "used": 2465
+    },
+    {
+      "width": 3840,
+      "lang": "es",
+      "tab": "Complementos",
+      "folded": [],
+      "used": 1316
+    },
+    {
+      "width": 3840,
+      "lang": "es",
+      "tab": "Modificar",
+      "folded": [],
+      "used": 865
+    },
+    {
+      "width": 930,
+      "lang": "en",
+      "tab": "Arquitectura",
+      "folded": [
+        "Modelo",
+        "Habitación y área",
+        "Referencia",
+        "Plano de trabajo"
+      ],
+      "used": 840
+    },
+    {
+      "width": 930,
+      "lang": "en",
+      "tab": "Estructura",
+      "folded": [
+        "Modelo",
+        "Referencia",
+        "Plano de trabajo"
+      ],
+      "used": 839
+    },
+    {
+      "width": 930,
+      "lang": "en",
+      "tab": "Hormigón",
+      "folded": [],
+      "used": 930
+    },
+    {
+      "width": 930,
+      "lang": "en",
+      "tab": "Acero",
+      "folded": [
+        "Plano de trabajo"
+      ],
+      "used": 855
+    },
+    {
+      "width": 930,
+      "lang": "en",
+      "tab": "Sistemas",
+      "folded": [
+        "Modelador de P&ID",
+        "Fontanería y tuberías",
+        "Protección contra incendios",
+        "Electricidad",
+        "Modelo",
+        "Referencia",
+        "Plano de trabajo"
+      ],
+      "used": 887
+    },
+    {
+      "width": 930,
+      "lang": "en",
+      "tab": "Insertar",
+      "folded": [],
+      "used": 749
+    },
+    {
+      "width": 930,
+      "lang": "en",
+      "tab": "Anotar",
+      "folded": [],
+      "used": 911
+    },
+    {
+      "width": 930,
+      "lang": "en",
+      "tab": "Analizar",
+      "folded": [
+        "Espacios y zonas",
+        "Informes y tablas",
+        "Comprobar sistemas",
+        "Relleno de color",
+        "Optimización energética",
+        "Análisis de ruta",
+        "Plano de trabajo"
+      ],
+      "used": 771
+    },
+    {
+      "width": 930,
+      "lang": "en",
+      "tab": "Masa y emplazamiento",
+      "folded": [],
+      "used": 891
+    },
+    {
+      "width": 930,
+      "lang": "en",
+      "tab": "Colaborar",
+      "folded": [
+        "Gestionar modelos",
+        "Coordinar"
+      ],
+      "used": 820
+    },
+    {
+      "width": 930,
+      "lang": "en",
+      "tab": "Vista",
+      "folded": [
+        "Crear",
+        "Composición de plano",
+        "Ventanas"
+      ],
+      "used": 570
+    },
+    {
+      "width": 930,
+      "lang": "en",
+      "tab": "Gestionar",
+      "folded": [
+        "Configuración",
+        "Ubicación del proyecto",
+        "Opciones de diseño",
+        "Diseño generativo",
+        "Macros",
+        "Programación visual"
+      ],
+      "used": 793
+    },
+    {
+      "width": 930,
+      "lang": "en",
+      "tab": "Complementos",
+      "folded": [
+        "GABI"
+      ],
+      "used": 839
+    },
+    {
+      "width": 930,
+      "lang": "en",
+      "tab": "Modificar",
+      "folded": [],
+      "used": 808
+    },
+    {
+      "width": 1024,
+      "lang": "en",
+      "tab": "Arquitectura",
+      "folded": [
+        "Modelo",
+        "Referencia",
+        "Plano de trabajo"
+      ],
+      "used": 1019
+    },
+    {
+      "width": 1024,
+      "lang": "en",
+      "tab": "Estructura",
+      "folded": [
+        "Plano de trabajo"
+      ],
+      "used": 1019
+    },
+    {
+      "width": 1024,
+      "lang": "en",
+      "tab": "Hormigón",
+      "folded": [],
+      "used": 985
+    },
+    {
+      "width": 1024,
+      "lang": "en",
+      "tab": "Acero",
+      "folded": [],
+      "used": 1009
+    },
+    {
+      "width": 1024,
+      "lang": "en",
+      "tab": "Sistemas",
+      "folded": [
+        "Modelador de P&ID",
+        "Protección contra incendios",
+        "Electricidad",
+        "Modelo",
+        "Referencia",
+        "Plano de trabajo"
+      ],
+      "used": 963
+    },
+    {
+      "width": 1024,
+      "lang": "en",
+      "tab": "Insertar",
+      "folded": [],
+      "used": 749
+    },
+    {
+      "width": 1024,
+      "lang": "en",
+      "tab": "Anotar",
+      "folded": [],
+      "used": 911
+    },
+    {
+      "width": 1024,
+      "lang": "en",
+      "tab": "Analizar",
+      "folded": [
+        "Informes y tablas",
+        "Comprobar sistemas",
+        "Relleno de color",
+        "Optimización energética",
+        "Análisis de ruta",
+        "Plano de trabajo"
+      ],
+      "used": 941
+    },
+    {
+      "width": 1024,
+      "lang": "en",
+      "tab": "Masa y emplazamiento",
+      "folded": [],
+      "used": 1014
+    },
+    {
+      "width": 1024,
+      "lang": "en",
+      "tab": "Colaborar",
+      "folded": [
+        "Coordinar"
+      ],
+      "used": 987
+    },
+    {
+      "width": 1024,
+      "lang": "en",
+      "tab": "Vista",
+      "folded": [
+        "Composición de plano",
+        "Ventanas"
+      ],
+      "used": 964
+    },
+    {
+      "width": 1024,
+      "lang": "en",
+      "tab": "Gestionar",
+      "folded": [
+        "Configuración",
+        "Ubicación del proyecto",
+        "Opciones de diseño",
+        "Diseño generativo",
+        "Macros",
+        "Programación visual"
+      ],
+      "used": 793
+    },
+    {
+      "width": 1024,
+      "lang": "en",
+      "tab": "Complementos",
+      "folded": [],
+      "used": 1018
+    },
+    {
+      "width": 1024,
+      "lang": "en",
+      "tab": "Modificar",
+      "folded": [],
+      "used": 808
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "tab": "Arquitectura",
+      "folded": [],
+      "used": 1181
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "tab": "Estructura",
+      "folded": [],
+      "used": 1260
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "tab": "Hormigón",
+      "folded": [],
+      "used": 1151
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "tab": "Acero",
+      "folded": [],
+      "used": 1129
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "tab": "Sistemas",
+      "folded": [],
+      "used": 1230
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "tab": "Insertar",
+      "folded": [],
+      "used": 1135
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "tab": "Anotar",
+      "folded": [],
+      "used": 1250
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "tab": "Analizar",
+      "folded": [
+        "Comprobar sistemas",
+        "Relleno de color",
+        "Optimización energética",
+        "Análisis de ruta",
+        "Plano de trabajo"
+      ],
+      "used": 1163
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "tab": "Masa y emplazamiento",
+      "folded": [],
+      "used": 1014
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "tab": "Colaborar",
+      "folded": [],
+      "used": 1251
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "tab": "Vista",
+      "folded": [
+        "Ventanas"
+      ],
+      "used": 1121
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "tab": "Gestionar",
+      "folded": [
+        "Macros"
+      ],
+      "used": 1277
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "tab": "Complementos",
+      "folded": [],
+      "used": 1045
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "tab": "Modificar",
+      "folded": [],
+      "used": 808
+    },
+    {
+      "width": 1366,
+      "lang": "en",
+      "tab": "Arquitectura",
+      "folded": [],
+      "used": 1303
+    },
+    {
+      "width": 1366,
+      "lang": "en",
+      "tab": "Estructura",
+      "folded": [],
+      "used": 1300
+    },
+    {
+      "width": 1366,
+      "lang": "en",
+      "tab": "Hormigón",
+      "folded": [],
+      "used": 1151
+    },
+    {
+      "width": 1366,
+      "lang": "en",
+      "tab": "Acero",
+      "folded": [],
+      "used": 1129
+    },
+    {
+      "width": 1366,
+      "lang": "en",
+      "tab": "Sistemas",
+      "folded": [],
+      "used": 1230
+    },
+    {
+      "width": 1366,
+      "lang": "en",
+      "tab": "Insertar",
+      "folded": [],
+      "used": 1135
+    },
+    {
+      "width": 1366,
+      "lang": "en",
+      "tab": "Anotar",
+      "folded": [],
+      "used": 1250
+    },
+    {
+      "width": 1366,
+      "lang": "en",
+      "tab": "Analizar",
+      "folded": [
+        "Relleno de color",
+        "Optimización energética",
+        "Análisis de ruta",
+        "Plano de trabajo"
+      ],
+      "used": 1365
+    },
+    {
+      "width": 1366,
+      "lang": "en",
+      "tab": "Masa y emplazamiento",
+      "folded": [],
+      "used": 1014
+    },
+    {
+      "width": 1366,
+      "lang": "en",
+      "tab": "Colaborar",
+      "folded": [],
+      "used": 1299
+    },
+    {
+      "width": 1366,
+      "lang": "en",
+      "tab": "Vista",
+      "folded": [],
+      "used": 1317
+    },
+    {
+      "width": 1366,
+      "lang": "en",
+      "tab": "Gestionar",
+      "folded": [],
+      "used": 1334
+    },
+    {
+      "width": 1366,
+      "lang": "en",
+      "tab": "Complementos",
+      "folded": [],
+      "used": 1045
+    },
+    {
+      "width": 1366,
+      "lang": "en",
+      "tab": "Modificar",
+      "folded": [],
+      "used": 808
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "tab": "Arquitectura",
+      "folded": [],
+      "used": 1406
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "tab": "Estructura",
+      "folded": [],
+      "used": 1300
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "tab": "Hormigón",
+      "folded": [],
+      "used": 1151
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "tab": "Acero",
+      "folded": [],
+      "used": 1129
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "tab": "Sistemas",
+      "folded": [],
+      "used": 1230
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "tab": "Insertar",
+      "folded": [],
+      "used": 1135
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "tab": "Anotar",
+      "folded": [],
+      "used": 1437
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "tab": "Analizar",
+      "folded": [
+        "Relleno de color",
+        "Optimización energética",
+        "Análisis de ruta",
+        "Plano de trabajo"
+      ],
+      "used": 1365
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "tab": "Masa y emplazamiento",
+      "folded": [],
+      "used": 1014
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "tab": "Colaborar",
+      "folded": [],
+      "used": 1427
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "tab": "Vista",
+      "folded": [],
+      "used": 1317
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "tab": "Gestionar",
+      "folded": [],
+      "used": 1334
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "tab": "Complementos",
+      "folded": [],
+      "used": 1045
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "tab": "Modificar",
+      "folded": [],
+      "used": 808
+    },
+    {
+      "width": 1550,
+      "lang": "en",
+      "tab": "Arquitectura",
+      "folded": [],
+      "used": 1525
+    },
+    {
+      "width": 1550,
+      "lang": "en",
+      "tab": "Estructura",
+      "folded": [],
+      "used": 1300
+    },
+    {
+      "width": 1550,
+      "lang": "en",
+      "tab": "Hormigón",
+      "folded": [],
+      "used": 1151
+    },
+    {
+      "width": 1550,
+      "lang": "en",
+      "tab": "Acero",
+      "folded": [],
+      "used": 1129
+    },
+    {
+      "width": 1550,
+      "lang": "en",
+      "tab": "Sistemas",
+      "folded": [],
+      "used": 1530
+    },
+    {
+      "width": 1550,
+      "lang": "en",
+      "tab": "Insertar",
+      "folded": [],
+      "used": 1135
+    },
+    {
+      "width": 1550,
+      "lang": "en",
+      "tab": "Anotar",
+      "folded": [],
+      "used": 1510
+    },
+    {
+      "width": 1550,
+      "lang": "en",
+      "tab": "Analizar",
+      "folded": [
+        "Relleno de color",
+        "Plano de trabajo"
+      ],
+      "used": 1517
+    },
+    {
+      "width": 1550,
+      "lang": "en",
+      "tab": "Masa y emplazamiento",
+      "folded": [],
+      "used": 1014
+    },
+    {
+      "width": 1550,
+      "lang": "en",
+      "tab": "Colaborar",
+      "folded": [],
+      "used": 1427
+    },
+    {
+      "width": 1550,
+      "lang": "en",
+      "tab": "Vista",
+      "folded": [],
+      "used": 1317
+    },
+    {
+      "width": 1550,
+      "lang": "en",
+      "tab": "Gestionar",
+      "folded": [],
+      "used": 1334
+    },
+    {
+      "width": 1550,
+      "lang": "en",
+      "tab": "Complementos",
+      "folded": [],
+      "used": 1045
+    },
+    {
+      "width": 1550,
+      "lang": "en",
+      "tab": "Modificar",
+      "folded": [],
+      "used": 808
+    },
+    {
+      "width": 1920,
+      "lang": "en",
+      "tab": "Arquitectura",
+      "folded": [],
+      "used": 1690
+    },
+    {
+      "width": 1920,
+      "lang": "en",
+      "tab": "Estructura",
+      "folded": [],
+      "used": 1300
+    },
+    {
+      "width": 1920,
+      "lang": "en",
+      "tab": "Hormigón",
+      "folded": [],
+      "used": 1151
+    },
+    {
+      "width": 1920,
+      "lang": "en",
+      "tab": "Acero",
+      "folded": [],
+      "used": 1129
+    },
+    {
+      "width": 1920,
+      "lang": "en",
+      "tab": "Sistemas",
+      "folded": [],
+      "used": 1742
+    },
+    {
+      "width": 1920,
+      "lang": "en",
+      "tab": "Insertar",
+      "folded": [],
+      "used": 1135
+    },
+    {
+      "width": 1920,
+      "lang": "en",
+      "tab": "Anotar",
+      "folded": [],
+      "used": 1671
+    },
+    {
+      "width": 1920,
+      "lang": "en",
+      "tab": "Analizar",
+      "folded": [],
+      "used": 1737
+    },
+    {
+      "width": 1920,
+      "lang": "en",
+      "tab": "Masa y emplazamiento",
+      "folded": [],
+      "used": 1014
+    },
+    {
+      "width": 1920,
+      "lang": "en",
+      "tab": "Colaborar",
+      "folded": [],
+      "used": 1427
+    },
+    {
+      "width": 1920,
+      "lang": "en",
+      "tab": "Vista",
+      "folded": [],
+      "used": 1317
+    },
+    {
+      "width": 1920,
+      "lang": "en",
+      "tab": "Gestionar",
+      "folded": [],
+      "used": 1792
+    },
+    {
+      "width": 1920,
+      "lang": "en",
+      "tab": "Complementos",
+      "folded": [],
+      "used": 1045
+    },
+    {
+      "width": 1920,
+      "lang": "en",
+      "tab": "Modificar",
+      "folded": [],
+      "used": 808
+    },
+    {
+      "width": 2560,
+      "lang": "en",
+      "tab": "Arquitectura",
+      "folded": [],
+      "used": 1690
+    },
+    {
+      "width": 2560,
+      "lang": "en",
+      "tab": "Estructura",
+      "folded": [],
+      "used": 1300
+    },
+    {
+      "width": 2560,
+      "lang": "en",
+      "tab": "Hormigón",
+      "folded": [],
+      "used": 1151
+    },
+    {
+      "width": 2560,
+      "lang": "en",
+      "tab": "Acero",
+      "folded": [],
+      "used": 1129
+    },
+    {
+      "width": 2560,
+      "lang": "en",
+      "tab": "Sistemas",
+      "folded": [],
+      "used": 2205
+    },
+    {
+      "width": 2560,
+      "lang": "en",
+      "tab": "Insertar",
+      "folded": [],
+      "used": 1135
+    },
+    {
+      "width": 2560,
+      "lang": "en",
+      "tab": "Anotar",
+      "folded": [],
+      "used": 1671
+    },
+    {
+      "width": 2560,
+      "lang": "en",
+      "tab": "Analizar",
+      "folded": [],
+      "used": 1737
+    },
+    {
+      "width": 2560,
+      "lang": "en",
+      "tab": "Masa y emplazamiento",
+      "folded": [],
+      "used": 1014
+    },
+    {
+      "width": 2560,
+      "lang": "en",
+      "tab": "Colaborar",
+      "folded": [],
+      "used": 1427
+    },
+    {
+      "width": 2560,
+      "lang": "en",
+      "tab": "Vista",
+      "folded": [],
+      "used": 1317
+    },
+    {
+      "width": 2560,
+      "lang": "en",
+      "tab": "Gestionar",
+      "folded": [],
+      "used": 1930
+    },
+    {
+      "width": 2560,
+      "lang": "en",
+      "tab": "Complementos",
+      "folded": [],
+      "used": 1045
+    },
+    {
+      "width": 2560,
+      "lang": "en",
+      "tab": "Modificar",
+      "folded": [],
+      "used": 808
+    },
+    {
+      "width": 3840,
+      "lang": "en",
+      "tab": "Arquitectura",
+      "folded": [],
+      "used": 1690
+    },
+    {
+      "width": 3840,
+      "lang": "en",
+      "tab": "Estructura",
+      "folded": [],
+      "used": 1300
+    },
+    {
+      "width": 3840,
+      "lang": "en",
+      "tab": "Hormigón",
+      "folded": [],
+      "used": 1151
+    },
+    {
+      "width": 3840,
+      "lang": "en",
+      "tab": "Acero",
+      "folded": [],
+      "used": 1129
+    },
+    {
+      "width": 3840,
+      "lang": "en",
+      "tab": "Sistemas",
+      "folded": [],
+      "used": 2205
+    },
+    {
+      "width": 3840,
+      "lang": "en",
+      "tab": "Insertar",
+      "folded": [],
+      "used": 1135
+    },
+    {
+      "width": 3840,
+      "lang": "en",
+      "tab": "Anotar",
+      "folded": [],
+      "used": 1671
+    },
+    {
+      "width": 3840,
+      "lang": "en",
+      "tab": "Analizar",
+      "folded": [],
+      "used": 1737
+    },
+    {
+      "width": 3840,
+      "lang": "en",
+      "tab": "Masa y emplazamiento",
+      "folded": [],
+      "used": 1014
+    },
+    {
+      "width": 3840,
+      "lang": "en",
+      "tab": "Colaborar",
+      "folded": [],
+      "used": 1427
+    },
+    {
+      "width": 3840,
+      "lang": "en",
+      "tab": "Vista",
+      "folded": [],
+      "used": 1317
+    },
+    {
+      "width": 3840,
+      "lang": "en",
+      "tab": "Gestionar",
+      "folded": [],
+      "used": 1930
+    },
+    {
+      "width": 3840,
+      "lang": "en",
+      "tab": "Complementos",
+      "folded": [],
+      "used": 1045
+    },
+    {
+      "width": 3840,
+      "lang": "en",
+      "tab": "Modificar",
+      "folded": [],
+      "used": 808
+    }
+  ],
+  "availability": {
+    "select": {
+      "label": "Modificar",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "wall": {
+      "label": "Muro",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "door": {
+      "label": "Puerta",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "window": {
+      "label": "Ventana",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "sofa": {
+      "label": "Componente",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "column": {
+      "label": "Pilar",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "roof": {
+      "label": "Cubierta",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "ceiling": {
+      "label": "Techo",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "floor": {
+      "label": "Suelo",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "glass": {
+      "label": "Sistema de muro cortina",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "curtain": {
+      "label": "Rejilla de muro cortina",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "mullion": {
+      "label": "Montante",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "rail": {
+      "label": "Barandilla",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "ramp": {
+      "label": "Rampa",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "stairs": {
+      "label": "Escalera",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "text": {
+      "label": "Texto modelado",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "line": {
+      "label": "Línea de modelo",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "group": {
+      "label": "Grupo de modelo",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "room": {
+      "label": "Habitación",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "separator": {
+      "label": "Separador de habitación",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "tag": {
+      "label": "Etiquetar habitación",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "area": {
+      "label": "Área",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "areaBound": {
+      "label": "Contorno de área",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "areaTag": {
+      "label": "Etiquetar área",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "byface": {
+      "label": "Por cara",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "shaft": {
+      "label": "Agujero",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "opening": {
+      "label": "Muro",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "vertical": {
+      "label": "Vertical",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "dormer": {
+      "label": "Buhardilla",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "level": {
+      "label": "Nivel",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "grid": {
+      "label": "Rejilla",
+      "states": [
+        "Planta",
+        "Selección",
+        "Portapapeles"
+      ]
+    },
+    "plane": {
+      "label": "Definir",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "show": {
+      "label": "Mostrar",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "ref": {
+      "label": "Plano de referencia",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "viewer": {
+      "label": "Visor",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "beam": {
+      "label": "Viga",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "structwall": {
+      "label": "Muro",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "truss": {
+      "label": "Celosía",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "brace": {
+      "label": "Tornapunta",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "beamSys": {
+      "label": "Sistema de vigas",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "joint": {
+      "label": "Conexión",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "jointAuto": {
+      "label": "Automatización de conexiones",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "footing": {
+      "label": "Aislada",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "basewall": {
+      "label": "Muro",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "slab": {
+      "label": "Losa",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "rebar": {
+      "label": "Armadura",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "rebarPath": {
+      "label": "Camino",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "rebarMorph": {
+      "label": "Adaptada",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "rebarArea": {
+      "label": "Área",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "mesh": {
+      "label": "Área de mallazo",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "meshSheet": {
+      "label": "Lámina de mallazo",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "cover": {
+      "label": "Recubrimiento",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "coverConfig": {
+      "label": "Configuración de recubrimiento",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "rebarConfig": {
+      "label": "Configuración de armadura",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "preSplit": {
+      "label": "Dividir",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "preMount": {
+      "label": "Piezas de montaje",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "preRebar": {
+      "label": "Armadura",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "preSheet": {
+      "label": "Lámina de mallazo personalizada",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "preShop": {
+      "label": "Planos de taller",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "preCAM": {
+      "label": "Exportación CAM",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "preConfig": {
+      "label": "Configuración",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "preCFS": {
+      "label": "Configuración CFS",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "plate": {
+      "label": "Pletina",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "bolts": {
+      "label": "Tornillos",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "anchor": {
+      "label": "Anclajes",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "holes": {
+      "label": "Agujeros",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "shear": {
+      "label": "Conectores",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "weld": {
+      "label": "Soldadura",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "contour": {
+      "label": "Corte de contorno",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "cutsteel": {
+      "label": "Corte",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "corner": {
+      "label": "Corte de esquina",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "notch": {
+      "label": "Muesca",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "shorten": {
+      "label": "Acortar",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "cope": {
+      "label": "Muesca",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "move": {
+      "label": "Mover",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "copy": {
+      "label": "Copiar",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "rotate": {
+      "label": "Girar",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "mirror": {
+      "label": "Simetría",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "array": {
+      "label": "Matriz",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "delete": {
+      "label": "Suprimir",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "steel": {
+      "label": "Perfil de acero",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "steelcol": {
+      "label": "Pilar de acero",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "duct": {
+      "label": "Conducto",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "placeholder": {
+      "label": "Marcador de conducto",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "fitduct": {
+      "label": "Unión de conducto",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "ductaccessory": {
+      "label": "Accesorio de conducto",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "convertFlex": {
+      "label": "Convertir a flexible",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "flex": {
+      "label": "Conducto flexible",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "air": {
+      "label": "Terminal de aire",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "fabrication": {
+      "label": "Pieza de fabricación",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "multiRoute": {
+      "label": "Enrutamiento multipunto",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "pid": {
+      "label": "Modelador de P&ID",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "machine": {
+      "label": "Equipo mecánico",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "pipe": {
+      "label": "Tubería",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "pipePlace": {
+      "label": "Marcador de tubería",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "parallel": {
+      "label": "Tuberías paralelas",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "fitting": {
+      "label": "Unión de tubería",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "pipeaccessory": {
+      "label": "Accesorio de tubería",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "flexPipe": {
+      "label": "Tubería flexible",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "plumbing": {
+      "label": "Aparato sanitario",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "sanitary": {
+      "label": "Instalación sanitaria",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "sprinkler": {
+      "label": "Rociador",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "cable": {
+      "label": "Cable",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "tray": {
+      "label": "Bandeja de cables",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "conduit": {
+      "label": "Tubo",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "parallelC": {
+      "label": "Tubos paralelos",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "trayFitting": {
+      "label": "Unión de bandeja",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "conduitFitting": {
+      "label": "Unión de tubo",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "panel": {
+      "label": "Equipo eléctrico",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "device": {
+      "label": "Dispositivo",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "light": {
+      "label": "Luminaria",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "mepView": {
+      "label": "Coordinación MEP",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "networks": {
+      "label": "Sistemas MEP",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "sizing": {
+      "label": "Cálculo MEP",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "links": {
+      "label": "Gestionar vínculos",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "link": {
+      "label": "Vincular GABI",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "ifc": {
+      "label": "Vincular IFC",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "linkcad": {
+      "label": "Vincular CAD",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "topo": {
+      "label": "Vincular topografía",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "dwf": {
+      "label": "Marcas de revisión DWF",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "decal": {
+      "label": "Estampado",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "cloud": {
+      "label": "Nube de puntos",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "coord": {
+      "label": "Modelo de coordinación",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "linkpdf": {
+      "label": "Vincular PDF",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "linkimg": {
+      "label": "Vincular imagen",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "extProps": {
+      "label": "Propiedades extendidas",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "import": {
+      "label": "Importar CAD",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "gbxml": {
+      "label": "Importar gbXML",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "importpdf": {
+      "label": "Importar PDF",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "importImage": {
+      "label": "Importar imagen",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "importGBI": {
+      "label": "Importar GABI",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "load": {
+      "label": "Cargar familia",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "family": {
+      "label": "Editor de familias",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "lib": {
+      "label": "Biblioteca",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "addGroup": {
+      "label": "Cargar grupo",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "fromfile": {
+      "label": "Insertar desde archivo",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "dim": {
+      "label": "Alineada",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "linear": {
+      "label": "Lineal",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "angular": {
+      "label": "Angular",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "radial": {
+      "label": "Radial",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "diameter": {
+      "label": "Diámetro",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "arc": {
+      "label": "Longitud de arco",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "spot": {
+      "label": "Cota de elevación",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "coordinate": {
+      "label": "Coordenadas",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "slope": {
+      "label": "Pendiente",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "detailLine": {
+      "label": "Línea de detalle",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "region": {
+      "label": "Región",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "revision": {
+      "label": "Nube de revisión",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "detailGroup": {
+      "label": "Grupo de detalle",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "insulation": {
+      "label": "Aislamiento",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "note": {
+      "label": "Texto",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "spell": {
+      "label": "Ortografía",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "find": {
+      "label": "Buscar/Reemplazar",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "categoryTag": {
+      "label": "Etiquetar por categoría",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "allTags": {
+      "label": "Etiquetar todo",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "multiTag": {
+      "label": "Multicategoría",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "materialTag": {
+      "label": "Etiqueta de material",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "refTag": {
+      "label": "Referencia de vista",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "tread": {
+      "label": "Número de huella",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "keynote": {
+      "label": "Nota clave",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "legend": {
+      "label": "Leyenda",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "symbol": {
+      "label": "Símbolo",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "span": {
+      "label": "Dirección de la luz",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "beamAnno": {
+      "label": "Viga",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "stairPath": {
+      "label": "Camino de escalera",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "member": {
+      "label": "Miembro",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "anaPanel": {
+      "label": "Panel",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "anaLink": {
+      "label": "Vínculo",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "boundary": {
+      "label": "Condiciones de contorno",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "loads": {
+      "label": "Cargas",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "automation": {
+      "label": "Automatización analítica",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "space": {
+      "label": "Espacio",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "spaceSep": {
+      "label": "Separador de espacios",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "spaceTag": {
+      "label": "Etiqueta de espacio",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "zoneName": {
+      "label": "Asignación de nombres",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "zone": {
+      "label": "Zona",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "panels": {
+      "label": "Tablas de paneles",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "schedule": {
+      "label": "Tablas de planificación",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "ductReport": {
+      "label": "Informe de conductos",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "pipeReport": {
+      "label": "Informe de tuberías",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "ductCheck": {
+      "label": "Comprobar conductos",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "pipeCheck": {
+      "label": "Comprobar tuberías",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "cableCheck": {
+      "label": "Comprobar cables",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "ports": {
+      "label": "Mostrar conexiones",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "colorDuct": {
+      "label": "Leyenda de conductos",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "colorPipe": {
+      "label": "Leyenda de tuberías",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "energy": {
+      "label": "Configuración energética",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "energyView": {
+      "label": "Mostrar modelo energético",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "simulation": {
+      "label": "Simulación",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "results": {
+      "label": "Comparar resultados",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "pathTravel": {
+      "label": "Camino del recorrido",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "massShow": {
+      "label": "Mostrar masa según vista",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "mass": {
+      "label": "Masa in situ",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "massPlace": {
+      "label": "Colocar masa",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "faceGlass": {
+      "label": "Sistema de muro cortina",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "faceRoof": {
+      "label": "Cubierta",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "faceWall": {
+      "label": "Muro",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "faceFloor": {
+      "label": "Suelo",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "site": {
+      "label": "Sólido topográfico",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "tree": {
+      "label": "Componente de emplazamiento",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "parking": {
+      "label": "Componente de aparcamiento",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "subdivide": {
+      "label": "Subdividir",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "propertyLine": {
+      "label": "Línea de propiedad",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "graded": {
+      "label": "Región nivelada",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "siteLabel": {
+      "label": "Etiquetar curvas de nivel",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "requests": {
+      "label": "Solicitudes de edición",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "collab": {
+      "label": "Colaborar",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "users": {
+      "label": "Subproyectos",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "sync": {
+      "label": "Sincronizar",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "reload": {
+      "label": "Volver a cargar lo más reciente",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "relinquish": {
+      "label": "Ceder todo lo mío",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "workMonitor": {
+      "label": "Monitor de compartición",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "history": {
+      "label": "Mostrar historial",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "backup": {
+      "label": "Restaurar copia",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "publish": {
+      "label": "Configuración de publicación",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "monitor": {
+      "label": "Copiar/Supervisar",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "compare": {
+      "label": "Revisar coordinación",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "coordConfig": {
+      "label": "Configuración de coordinación",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "reconcile": {
+      "label": "Reconciliar anfitrión",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "audit": {
+      "label": "Comprobación de interferencias",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "coordChange": {
+      "label": "Cambios de modelo de coordinación",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "issues": {
+      "label": "Incidencias",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "viewTemplate": {
+      "label": "Plantillas de vista",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles"
+      ]
+    },
+    "visibility": {
+      "label": "Visibilidad/Gráficos",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "viewFilter": {
+      "label": "Filtros",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles"
+      ]
+    },
+    "thin": {
+      "label": "Líneas finas",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "graphics": {
+      "label": "Visualización de gráficos",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "shadow": {
+      "label": "Sombras",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "darkCanvas": {
+      "label": "Tema del lienzo",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "render": {
+      "label": "Renderizar",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "renderGallery": {
+      "label": "Galería de renderización",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "three": {
+      "label": "Vista 3D",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "section": {
+      "label": "Sección",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "callout": {
+      "label": "Llamada",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "drafting": {
+      "label": "Vista de diseño",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "elevation": {
+      "label": "Alzado",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "plan": {
+      "label": "Vistas de plano",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "duplicate": {
+      "label": "Duplicar vista",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "legends": {
+      "label": "Leyendas",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "scope": {
+      "label": "Caja de referencia",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "sheet": {
+      "label": "Plano",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "titleBlock": {
+      "label": "Cuadro de rotulación",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "revisionSheet": {
+      "label": "Revisiones",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "guide": {
+      "label": "Rejilla guía",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "matchline": {
+      "label": "Línea coincidente",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "viewport": {
+      "label": "Colocar vista",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "switch": {
+      "label": "Cambiar ventanas",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "closeViews": {
+      "label": "Cerrar inactivas",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "replicate": {
+      "label": "Replicar",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "single": {
+      "label": "Vistas en fichas",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "tile": {
+      "label": "Mosaico de vistas",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "ui": {
+      "label": "Interfaz de usuario",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "materials": {
+      "label": "Materiales",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "objectstyle": {
+      "label": "Estilos de objeto",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "snapSet": {
+      "label": "Forzados de cursor",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "info": {
+      "label": "Información de proyecto",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "parametersService": {
+      "label": "Servicio de parámetros",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "params": {
+      "label": "Parámetros de proyecto",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "sharedParams": {
+      "label": "Parámetros compartidos",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "globalParams": {
+      "label": "Parámetros globales",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "transfer": {
+      "label": "Transferir normas de proyecto",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "purge": {
+      "label": "Limpiar elementos no utilizados",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "units": {
+      "label": "Unidades de proyecto",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "structuralSettings": {
+      "label": "Configuración estructural",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "mepSettings": {
+      "label": "Configuración MEP",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "panelTemplates": {
+      "label": "Plantillas de tabla de planificación de paneles",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "settings": {
+      "label": "Configuración adicional",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "place": {
+      "label": "Ubicación",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "coordinates": {
+      "label": "Coordenadas",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "position": {
+      "label": "Posición",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "designOptions": {
+      "label": "Opciones de diseño",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "designAdd": {
+      "label": "Añadir a conjunto",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "designPick": {
+      "label": "Designar para editar",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "studyNew": {
+      "label": "Crear estudio",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "studyOpen": {
+      "label": "Explorar resultados",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "decalTypes": {
+      "label": "Tipos de estampado",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "startView": {
+      "label": "Vista inicial",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "phase": {
+      "label": "Fases",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "saveSelection": {
+      "label": "Guardar",
+      "states": [
+        "Selección",
+        "Portapapeles"
+      ]
+    },
+    "loadSelection": {
+      "label": "Cargar",
+      "states": [
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "editSelection": {
+      "label": "Editar",
+      "states": [
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "selectionIds": {
+      "label": "ID de selección",
+      "states": [
+        "Selección",
+        "Portapapeles"
+      ]
+    },
+    "selectId": {
+      "label": "Seleccionar por ID",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "review": {
+      "label": "Revisar avisos",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "macroManager": {
+      "label": "Administrador de macros",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "macroSecurity": {
+      "label": "Seguridad de macros",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "dynamo": {
+      "label": "Dynamo",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "player": {
+      "label": "Reproductor de Dynamo",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "external": {
+      "label": "Herramientas externas",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "auditIDS": {
+      "label": "Validar IDS",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "classBIM": {
+      "label": "Clasificación",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "estimateBC3": {
+      "label": "Presupuesto",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "axisIFC": {
+      "label": "Eje IFC 4.3",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "issuesBCF": {
+      "label": "Exportar BCF",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "solidOC": {
+      "label": "Perfil OCCT",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "api": {
+      "label": "API 2027",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "trussSettings": {
+      "label": "Configurar cercha",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "dxf": {
+      "label": "Exportar DXF",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "obj": {
+      "label": "Exportar OBJ",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "stl": {
+      "label": "Exportar STL",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "csv": {
+      "label": "Exportar CSV",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "saveFamily": {
+      "label": "Guardar familia",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "plant": {
+      "label": "Jardinera",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "pool": {
+      "label": "Piscina",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "saveas": {
+      "label": "Guardar como",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "export": {
+      "label": "Exportar",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "print": {
+      "label": "Imprimir",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "type": {
+      "label": "Editar tipo",
+      "states": [
+        "Selección",
+        "Portapapeles"
+      ]
+    },
+    "props": {
+      "label": "Propiedades",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "paste": {
+      "label": "Pegar",
+      "states": [
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "cut": {
+      "label": "Cortar",
+      "states": [
+        "Selección",
+        "Portapapeles"
+      ]
+    },
+    "clipboard": {
+      "label": "Copiar",
+      "states": [
+        "Selección",
+        "Portapapeles"
+      ]
+    },
+    "match": {
+      "label": "Igualar tipo",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "cutGeo": {
+      "label": "Cortar",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "join": {
+      "label": "Unir",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "unjoin": {
+      "label": "Separar geometría",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "switchJoin": {
+      "label": "Cambiar orden de unión",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "linework": {
+      "label": "Tipo de línea",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "wallJoin": {
+      "label": "Uniones de muros",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "beamJoin": {
+      "label": "Uniones de viga y pilar",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "demolish": {
+      "label": "Derribar",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "activate": {
+      "label": "Activar",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "align": {
+      "label": "Alinear",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "offset": {
+      "label": "Desfase",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "mirrorLine": {
+      "label": "Simetría por eje",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "trim": {
+      "label": "Recortar/Extender",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "split": {
+      "label": "Dividir",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "trimSingle": {
+      "label": "Recortar un elemento",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "splitGap": {
+      "label": "Dividir con separación",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "scaleEdit": {
+      "label": "Escala",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "trimMulti": {
+      "label": "Recortar varios elementos",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "unpin": {
+      "label": "Desbloquear",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "pin": {
+      "label": "Bloquear",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "hide": {
+      "label": "Ocultar",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "paint": {
+      "label": "Pintar",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "profile": {
+      "label": "Perfil de corte",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "box": {
+      "label": "Caja de selección",
+      "states": [
+        "Selección",
+        "Portapapeles"
+      ]
+    },
+    "lines": {
+      "label": "Mostrar líneas ocultas",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "reset": {
+      "label": "Restablecer",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "ruler": {
+      "label": "Medir",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "assembly": {
+      "label": "Crear montaje",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "createGroup": {
+      "label": "Crear grupo",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "parts": {
+      "label": "Crear piezas",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "similar": {
+      "label": "Crear similar",
+      "states": [
+        "3D",
+        "Planta",
+        "Selección",
+        "Portapapeles",
+        "Plano"
+      ]
+    },
+    "attachTop": {
+      "label": "Enlazar a cubierta",
+      "states": [
+        "Selección",
+        "Portapapeles"
+      ]
+    }
+  },
+  "menus": {
+    "wall": [
+      "Muro arquitectónico\nWA",
+      "Muro estructural",
+      "Muro por cara",
+      "Muro alojado en muro (2027)",
+      "Barrido de muro",
+      "Telar de muro"
+    ],
+    "sofa": [
+      "Colocar un componente\nCM",
+      "Modelar in situ"
+    ],
+    "column": [
+      "Pilar estructural",
+      "Pilar arquitectónico\nCL"
+    ],
+    "roof": [
+      "Cubierta por perímetro",
+      "Cubierta por extrusión",
+      "Cubierta por cara",
+      "Cielo raso",
+      "Imposta",
+      "Canalón"
+    ],
+    "floor": [
+      "Suelo arquitectónico\nSB",
+      "Suelo estructural",
+      "Suelo por cara",
+      "Borde de losa"
+    ],
+    "rail": [
+      "Boceto de camino",
+      "Colocar en escalera/rampa"
+    ],
+    "stairs": [
+      "Tramo recto",
+      "Escalera de 1,20 m",
+      "Conectar niveles…"
+    ],
+    "group": [
+      "Crear grupo"
+    ],
+    "tag": [
+      "Etiquetar habitación\nRT",
+      "Etiquetar todo",
+      "Etiquetar por ejemplo (2027.2)",
+      "Numeración por reglas (2027)"
+    ],
+    "area": [
+      "Área",
+      "Contorno de área"
+    ],
+    "areaTag": [
+      "Etiquetar área",
+      "Etiquetar todo"
+    ],
+    "plane": [
+      "Definir",
+      "Plano de referencia\nRP",
+      "Mostrar"
+    ],
+    "structwall": [
+      "Muro estructural",
+      "Muro arquitectónico\nWA",
+      "Muro por cara"
+    ],
+    "device": [
+      "Dispositivo",
+      "Equipo eléctrico\nEE"
+    ],
+    "light": [
+      "Luminaria\nLF",
+      "Panel LED 1200"
+    ],
+    "fromfile": [
+      "Importar GABI",
+      "Cargar familia",
+      "Importar CAD",
+      "Insertar desde archivo"
+    ],
+    "detailGroup": [
+      "Grupo de detalle",
+      "Desagrupar\nUG"
+    ],
+    "tree": [
+      "Componente de emplazamiento",
+      "Jardinera",
+      "Piscina"
+    ],
+    "three": [
+      "Vista 3D por defecto\n3D",
+      "Cámara (Perspectiva)",
+      "Recorrido 3D"
+    ],
+    "elevation": [
+      "Este",
+      "Norte",
+      "Oeste",
+      "Sur"
+    ],
+    "plan": [
+      "Nivel 1",
+      "Nivel 2",
+      "Cubierta"
+    ],
+    "duplicate": [
+      "Duplicar vista"
+    ],
+    "schedule": [
+      "Tablas de planificación",
+      "Cómputo de materiales",
+      "Tablas de paneles\nPS"
+    ],
+    "ui": [
+      "✓ Propiedades\nCtrl+1",
+      "✓ Navegador de proyectos",
+      "Incidencias",
+      "Sistemas MEP",
+      "Rendimiento WebGL / Instancing 5000+",
+      "PDF multipágina (Juego de planos)",
+      "Asistente de GABI (2027)\nAI",
+      "Teclas de acceso rápido\nKS",
+      "Colores"
+    ],
+    "settings": [
+      "Patrones de relleno (2027.1)",
+      "Activos de material\nMS",
+      "Estilos de visualización de análisis",
+      "Versiones/Revisiones de plano",
+      "Estilos de línea",
+      "Grosores de línea",
+      "Patrones de línea",
+      "Tramado/Subyacente",
+      "Configuración de sol",
+      "Etiquetas de llamada",
+      "Etiquetas de alzado",
+      "Etiquetas de sección",
+      "Puntas de flecha",
+      "Cotas temporales",
+      "Nivel de detalle",
+      "Código de montaje"
+    ],
+    "coordinates": [
+      "Adquirir coordenadas",
+      "Publicar coordenadas",
+      "Especificar coordenadas en punto",
+      "Informe de coordenadas compartidas",
+      "Restablecer coordenadas compartidas"
+    ],
+    "position": [
+      "Volver a ubicar proyecto",
+      "Rotar norte real",
+      "Rotar norte de proyecto",
+      "Reflejar proyecto"
+    ],
+    "external": [
+      "Asistente de GABI (Revit 2027)\nAI",
+      "Numeración basada en reglas (2027)",
+      "Etiquetar por ejemplo (2027.2)",
+      "API 2027",
+      "Editor de familias",
+      "Configurar cercha"
+    ],
+    "paste": [
+      "Pegar"
+    ],
+    "hide": [
+      "Ocultar\nHH",
+      "Ocultar categoría\nVH",
+      "Aislar\nHI",
+      "Aislar categoría\nIC",
+      "Aislar anotaciones (2027.3)",
+      "Restablecer\nHR",
+      "Mostrar elementos ocultos\nRH"
+    ],
+    "paint": [
+      "Pintar\nPT",
+      "Dividir cara (SF)\nSF",
+      "Materiales\nMS"
+    ],
+    "ruler": [
+      "Medir",
+      "Alineada\nDI"
+    ]
+  },
+  "ms": 5112
+}

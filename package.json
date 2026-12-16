@@ -1,0 +1,36 @@
+{
+  "name": "gabi-web",
+  "version": "0.7.0",
+  "description": "Editor BIM web independiente para arquitectura, estructura y sistemas",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node server.cjs",
+    "start:lan": "node server.cjs --lan",
+    "build": "node build.cjs",
+    "test": "node build.cjs && node menu-test.mjs && node test.mjs && node integration.mjs && node more.mjs && node detailed.mjs && node ifc-test.mjs",
+    "test:all": "npm run test && node assembly-test.mjs && node family-test.mjs && node power-test.mjs && node rebar-test.mjs && node schedule-test.mjs && node view-test.mjs && node sheet-test.mjs && node build.cjs && node revit2027-full-test.mjs && node pro-bim-test.mjs && node exhaustive-2027-test.mjs && node brep-phase4-test.mjs && node phases5to9-master-test.mjs && node phase10-enterprise-test.mjs && node phase11-ai-agent-test.mjs && node audit-web.mjs",
+    "test:local": "node recovered-web.mjs && node web-test.mjs && node samples-test.mjs && node change-test.mjs && node compat-test.mjs",
+    "test:menus": "node menu-test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "lucide": "^0.468.0",
+    "playwright": "^1.66.0",
+    "three": "^0.180.0",
+    "three-bvh-csg": "^0.0.19",
+    "three-mesh-bvh": "^0.10.1",
+    "web-ifc": "^0.0.81"
+  },
+  "dependencies": {
+    "delaunator": "^5.0.1",
+    "fflate": "0.8.2",
+    "pdf-lib": "^1.17.1",
+    "polygon-clipping": "0.15.7",
+    "replicad": "1.2.2",
+    "replicad-opencascadejs": "1.2.1"
+  }
+}

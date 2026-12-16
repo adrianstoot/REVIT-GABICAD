@@ -1,0 +1,891 @@
+{
+  "ts": "2026-12-15T22:14:46.982Z",
+  "suite": "session",
+  "provider": "ollama",
+  "model": "gabi-architect:4b",
+  "total": 20,
+  "passed": 20,
+  "failed": 0,
+  "durationSec": 36,
+  "saveDataset": true,
+  "results": [
+    {
+      "proposals": [
+        null
+      ],
+      "selected": {
+        "id": 1020,
+        "width": 2.45,
+        "material": "Vidrio"
+      },
+      "index": 1,
+      "category": "Referencia",
+      "prompt": "Llévame a la ventana 1",
+      "expect": "Ventana 1 concreta",
+      "passed": true,
+      "ms": 3292,
+      "tools": [
+        {
+          "name": "focus_element",
+          "args": {
+            "target": "ventana 1",
+            "level": 0,
+            "viewMode": "3d",
+            "zoom": 1.5,
+            "resetView": false
+          },
+          "ok": true
+        }
+      ],
+      "reply": "He llevado la cámara a la ventana 1 (ID: 1020). Está en el Nivel 1 y tiene dimensiones de 2,45 x 1,45 m. ¿Quieres que te muestre sus propiedades detalladas o hacer un zoom más cercano?",
+      "state": {
+        "tab": "Arquitectura",
+        "view": "three",
+        "style": "Realista",
+        "theme": "Claro",
+        "beforeCount": 259,
+        "afterCount": 259,
+        "selectedKind": "window",
+        "sectionActive": false,
+        "isolatedCount": 0
+      }
+    },
+    {
+      "proposals": [
+        {
+          "width": 2.95,
+          "height": 1.45,
+          "deltaWidth": 0.5,
+          "deltaHeight": 0,
+          "material": "Vidrio"
+        }
+      ],
+      "selected": {
+        "id": 1020,
+        "width": 2.95,
+        "material": "Vidrio"
+      },
+      "index": 2,
+      "category": "Incremento",
+      "prompt": "Hazla 50 cm más ancha",
+      "expect": "2,45 + 0,50 = 2,95 m",
+      "passed": true,
+      "ms": 1662,
+      "tools": [
+        {
+          "name": "edit_active_selection",
+          "args": {
+            "deltaWidth": 0.5
+          },
+          "ok": true
+        }
+      ],
+      "reply": "#1020 · ancho 2.95 m",
+      "state": {
+        "tab": "Arquitectura",
+        "view": "three",
+        "style": "Realista",
+        "theme": "Claro",
+        "beforeCount": 259,
+        "afterCount": 259,
+        "selectedKind": "window",
+        "sectionActive": false,
+        "isolatedCount": 0
+      }
+    },
+    {
+      "proposals": [
+        {
+          "width": 2.8,
+          "height": 1.45,
+          "deltaWidth": -0.15,
+          "deltaHeight": 0,
+          "material": "Vidrio"
+        }
+      ],
+      "selected": {
+        "id": 1020,
+        "width": 2.8,
+        "material": "Vidrio"
+      },
+      "index": 3,
+      "category": "Medida final",
+      "prompt": "Hazla más ancha a 2,8 m",
+      "expect": "Ancho 2,80 m",
+      "passed": true,
+      "ms": 1716,
+      "tools": [
+        {
+          "name": "edit_active_selection",
+          "args": {
+            "width": 2.8
+          },
+          "ok": true
+        }
+      ],
+      "reply": "#1020 · ancho 2.8 m",
+      "state": {
+        "tab": "Arquitectura",
+        "view": "three",
+        "style": "Realista",
+        "theme": "Claro",
+        "beforeCount": 259,
+        "afterCount": 259,
+        "selectedKind": "window",
+        "sectionActive": false,
+        "isolatedCount": 0
+      }
+    },
+    {
+      "proposals": [
+        {
+          "width": 2.8,
+          "height": 1.45,
+          "deltaWidth": 0,
+          "deltaHeight": 0,
+          "material": "Aluminio"
+        }
+      ],
+      "selected": {
+        "id": 1020,
+        "width": 2.8,
+        "material": "Aluminio"
+      },
+      "index": 4,
+      "category": "Material",
+      "prompt": "Cámbiale el material a Aluminio",
+      "expect": "Aluminio en la ventana 1",
+      "passed": true,
+      "ms": 1728,
+      "tools": [
+        {
+          "name": "edit_active_selection",
+          "args": {
+            "material": "Aluminio"
+          },
+          "ok": true
+        }
+      ],
+      "reply": "#1020 · Aluminio",
+      "state": {
+        "tab": "Arquitectura",
+        "view": "three",
+        "style": "Realista",
+        "theme": "Claro",
+        "beforeCount": 259,
+        "afterCount": 259,
+        "selectedKind": "window",
+        "sectionActive": false,
+        "isolatedCount": 0
+      }
+    },
+    {
+      "proposals": [
+        {
+          "op": "create_issue",
+          "title": "Comprobar premarco en Ventana 1",
+          "target": "ventana 1",
+          "priority": "Media",
+          "assignee": "Arquitectura"
+        }
+      ],
+      "selected": {
+        "id": 1020,
+        "width": 2.8,
+        "material": "Aluminio"
+      },
+      "index": 5,
+      "category": "Coordinación",
+      "prompt": "Crea una incidencia BCF aquí: comprobar premarco",
+      "expect": "Vincular al GUID de la selección",
+      "passed": true,
+      "ms": 1673,
+      "tools": [
+        {
+          "name": "manage_issues_and_revisions",
+          "args": {
+            "op": "create_issue",
+            "atSelection": true,
+            "title": "comprobar premarco",
+            "priority": "Media"
+          },
+          "ok": true
+        }
+      ],
+      "reply": "BCF-001 · comprobar premarco · #1020",
+      "state": {
+        "tab": "Arquitectura",
+        "view": "three",
+        "style": "Realista",
+        "theme": "Claro",
+        "beforeCount": 259,
+        "afterCount": 259,
+        "selectedKind": "window",
+        "sectionActive": false,
+        "isolatedCount": 0
+      }
+    },
+    {
+      "proposals": [
+        {
+          "name": "ZonaQA",
+          "value": "Norte",
+          "scope": "instance",
+          "kind": "Texto",
+          "guid": "1020"
+        }
+      ],
+      "selected": {
+        "id": 1020,
+        "width": 2.8,
+        "material": "Aluminio"
+      },
+      "index": 6,
+      "category": "Ejemplar",
+      "prompt": "Crea parámetro compartido de ejemplar ZonaQA = Norte",
+      "expect": "Un valor y un GUID de ejemplar",
+      "passed": true,
+      "ms": 1602,
+      "tools": [
+        {
+          "name": "manage_shared_parameters",
+          "args": {
+            "scope": "instance",
+            "kind": "Texto",
+            "name": "ZonaQA",
+            "value": "Norte"
+          },
+          "ok": true
+        }
+      ],
+      "reply": "ZonaQA = Norte · Ejemplar · 1 elementos · 625080cf-e5eb-41c0-98da-51a44ae60d44",
+      "state": {
+        "tab": "Arquitectura",
+        "view": "three",
+        "style": "Realista",
+        "theme": "Claro",
+        "beforeCount": 259,
+        "afterCount": 259,
+        "selectedKind": "window",
+        "sectionActive": false,
+        "isolatedCount": 0
+      }
+    },
+    {
+      "proposals": [
+        {
+          "name": "SerieQA",
+          "value": "S1",
+          "scope": "type",
+          "kind": "Texto",
+          "guid": "1020"
+        }
+      ],
+      "selected": {
+        "id": 1020,
+        "width": 2.8,
+        "material": "Aluminio"
+      },
+      "index": 7,
+      "category": "Tipo",
+      "prompt": "Crea parámetro compartido de tipo SerieQA = S1",
+      "expect": "Propagación a todos los ejemplares del tipo",
+      "passed": true,
+      "ms": 1555,
+      "tools": [
+        {
+          "name": "manage_shared_parameters",
+          "args": {
+            "scope": "type",
+            "kind": "Texto",
+            "name": "SerieQA",
+            "value": "S1"
+          },
+          "ok": true
+        }
+      ],
+      "reply": "SerieQA = S1 · Tipo · 11 elementos · 827f6557-1fe3-4723-b979-963106a42a6e",
+      "state": {
+        "tab": "Arquitectura",
+        "view": "three",
+        "style": "Realista",
+        "theme": "Claro",
+        "beforeCount": 259,
+        "afterCount": 259,
+        "selectedKind": "window",
+        "sectionActive": false,
+        "isolatedCount": 0
+      }
+    },
+    {
+      "proposals": [
+        {
+          "id": 1020
+        }
+      ],
+      "selected": {
+        "id": 1020,
+        "width": 2.8,
+        "material": "Aluminio"
+      },
+      "index": 8,
+      "category": "Metadatos",
+      "prompt": "Inspecciona los metadatos de la selección actual",
+      "expect": "Leer ambos parámetros sin editar",
+      "passed": true,
+      "ms": 464,
+      "tools": [
+        {
+          "name": "inspect_element_metadata",
+          "args": {},
+          "ok": true
+        }
+      ],
+      "reply": "#1020 · 0623530bb2d8d0000000vs · Ventana fija · 2.8 × 1.45 m · Aluminio · ZonaQA = Norte (Ejemplar), SerieQA = S1 (Tipo)",
+      "state": {
+        "tab": "Arquitectura",
+        "view": "three",
+        "style": "Realista",
+        "theme": "Claro",
+        "beforeCount": 259,
+        "afterCount": 259,
+        "selectedKind": "window",
+        "sectionActive": false,
+        "isolatedCount": 0
+      }
+    },
+    {
+      "proposals": [
+        {}
+      ],
+      "selected": {
+        "id": 1020,
+        "width": 2.8,
+        "material": "Aluminio"
+      },
+      "index": 9,
+      "category": "Entrega",
+      "prompt": "Exporta la ficha de elementos y parámetros a Excel",
+      "expect": "XLSX real de cinco hojas",
+      "passed": true,
+      "ms": 335,
+      "tools": [
+        {
+          "name": "export_delivery_xlsx",
+          "args": {},
+          "ok": true
+        }
+      ],
+      "reply": "Excel generado · 259 elementos · 5 hojas",
+      "state": {
+        "tab": "Arquitectura",
+        "view": "three",
+        "style": "Realista",
+        "theme": "Claro",
+        "beforeCount": 259,
+        "afterCount": 259,
+        "selectedKind": "window",
+        "sectionActive": false,
+        "isolatedCount": 0
+      }
+    },
+    {
+      "proposals": [
+        {}
+      ],
+      "selected": {
+        "id": 1020,
+        "width": 2.8,
+        "material": "Aluminio"
+      },
+      "index": 10,
+      "category": "Costes",
+      "prompt": "Lista las referencias guardadas del banco BC3",
+      "expect": "Lectura de referencias del documento",
+      "passed": true,
+      "ms": 307,
+      "tools": [
+        {
+          "name": "inspect_cost_sources",
+          "args": {},
+          "ok": true
+        }
+      ],
+      "reply": "0 referencias guardadas del banco BC3\n",
+      "state": {
+        "tab": "Arquitectura",
+        "view": "three",
+        "style": "Realista",
+        "theme": "Claro",
+        "beforeCount": 259,
+        "afterCount": 259,
+        "selectedKind": "window",
+        "sectionActive": false,
+        "isolatedCount": 0
+      }
+    },
+    {
+      "proposals": [
+        {
+          "target": "muro 1",
+          "resetView": true
+        },
+        {
+          "contour": [
+            [
+              0,
+              2.7
+            ],
+            [
+              0.3,
+              3
+            ]
+          ],
+          "reset": false
+        }
+      ],
+      "selected": {
+        "id": 1019,
+        "width": 0.2,
+        "material": "Enlucido blanco",
+        "volume": 6.163998040000001
+      },
+      "index": 11,
+      "category": "Sólido",
+      "prompt": "Enfoca el muro 1 y aplica un perfil OCCT con coronación de 30 cm",
+      "expect": "Perfil con cuatro huecos y volumen exacto",
+      "passed": true,
+      "ms": 3025,
+      "tools": [
+        {
+          "name": "focus_element",
+          "args": {
+            "target": "muro 1"
+          },
+          "ok": true
+        },
+        {
+          "name": "set_wall_profile_occt",
+          "args": {
+            "rise": 0.3
+          },
+          "ok": true
+        }
+      ],
+      "reply": "Muro básico #1019\nPerfil OCCT · 6.16400 m³ netos",
+      "state": {
+        "tab": "Arquitectura",
+        "view": "three",
+        "style": "Realista",
+        "theme": "Claro",
+        "beforeCount": 259,
+        "afterCount": 259,
+        "selectedKind": "wall",
+        "sectionActive": false,
+        "isolatedCount": 0
+      }
+    },
+    {
+      "proposals": [
+        {
+          "interior": 1,
+          "exterior": 0.5,
+          "reset": false
+        }
+      ],
+      "selected": {
+        "id": 1019,
+        "width": 0.2,
+        "material": "Enlucido blanco",
+        "volume": 5.094425742490276
+      },
+      "index": 12,
+      "category": "Inclinación",
+      "prompt": "Convierte este muro en cónico con ángulo interior de 1 grado y exterior de 0,5 grados",
+      "expect": "Dos caras inclinadas y volumen menor",
+      "passed": true,
+      "ms": 2171,
+      "tools": [
+        {
+          "name": "set_wall_profile_occt",
+          "args": {
+            "interior": 1,
+            "exterior": 0.5
+          },
+          "ok": true
+        }
+      ],
+      "reply": "Perfil OCCT · 5.09443 m³ netos",
+      "state": {
+        "tab": "Arquitectura",
+        "view": "three",
+        "style": "Realista",
+        "theme": "Claro",
+        "beforeCount": 259,
+        "afterCount": 259,
+        "selectedKind": "wall",
+        "sectionActive": false,
+        "isolatedCount": 0
+      }
+    },
+    {
+      "proposals": [
+        {
+          "reset": true
+        }
+      ],
+      "selected": {
+        "id": 1019,
+        "width": 0.2,
+        "material": "Enlucido blanco"
+      },
+      "index": 13,
+      "category": "Restauración",
+      "prompt": "Restablece el perfil OCCT de este muro",
+      "expect": "Volver al muro rectangular",
+      "passed": true,
+      "ms": 1001,
+      "tools": [
+        {
+          "name": "set_wall_profile_occt",
+          "args": {
+            "reset": true
+          },
+          "ok": true
+        }
+      ],
+      "reply": "Perfil restablecido",
+      "state": {
+        "tab": "Arquitectura",
+        "view": "three",
+        "style": "Realista",
+        "theme": "Claro",
+        "beforeCount": 259,
+        "afterCount": 259,
+        "selectedKind": "wall",
+        "sectionActive": false,
+        "isolatedCount": 0
+      }
+    },
+    {
+      "proposals": [
+        {
+          "name": "Garaje Anexo",
+          "widthM": 6,
+          "depthM": 4,
+          "heightM": 3.1,
+          "level": 0,
+          "material": "Hormigón",
+          "withDoor": true,
+          "withWindow": false,
+          "withFurniture": false
+        },
+        {
+          "region": "Madrid",
+          "quality": "media",
+          "applyToProject": true,
+          "exportBc3": false
+        },
+        {
+          "section": "all"
+        },
+        {
+          "focusIds": [
+            1260,
+            1261,
+            1262,
+            1263,
+            1264,
+            1265,
+            1266,
+            1267,
+            1268,
+            1269
+          ]
+        },
+        {
+          "number": "A105",
+          "title": "Garaje Anexo",
+          "paper": "A1",
+          "views": [
+            "three",
+            "south",
+            "north",
+            "section",
+            "schedule",
+            "quant"
+          ],
+          "exportPdf": false
+        }
+      ],
+      "selected": null,
+      "index": 14,
+      "category": "Plan de cinco pasos",
+      "prompt": "Construye un garaje anexo de 6x4, calcula su nuevo presupuesto CYPE en Madrid, comprueba el CTE, busca colisiones y genera el plano A105",
+      "expect": "24 m², presupuesto, cribado CTE, BVH y plano",
+      "passed": true,
+      "ms": 7408,
+      "tools": [
+        {
+          "name": "build_parametric_room_or_zone",
+          "args": {
+            "name": "Garaje anexo",
+            "widthM": 6,
+            "depthM": 4,
+            "level": 0
+          },
+          "ok": true
+        },
+        {
+          "name": "calculate_cype_budget",
+          "args": {
+            "region": "madrid",
+            "applyToProject": false
+          },
+          "ok": true
+        },
+        {
+          "name": "check_cte_compliance",
+          "args": {
+            "section": "all"
+          },
+          "ok": true
+        },
+        {
+          "name": "run_clash_detection_bvh",
+          "args": {},
+          "ok": true
+        },
+        {
+          "name": "create_sheet_and_place_views",
+          "args": {
+            "number": "A105",
+            "paper": "A2",
+            "views": [
+              "p0",
+              "three",
+              "south",
+              "quant"
+            ]
+          },
+          "ok": true
+        }
+      ],
+      "reply": "Garaje anexo · 6×4×3.1 m · 10 elementos\nPresupuesto orientativo del proyecto · PEM 283043.42 € · Total 407554.22 € (precios internos)\nCribado CTE orientativo · 7/7 apartados conformes\n0 interferencias detectadas\nPlano A105 · 4 vistas",
+      "state": {
+        "tab": "Arquitectura",
+        "view": "v1270",
+        "style": "Colores coherentes",
+        "theme": "Claro",
+        "beforeCount": 259,
+        "afterCount": 269,
+        "selectedKind": null,
+        "sectionActive": false,
+        "isolatedCount": 0
+      }
+    },
+    {
+      "proposals": [
+        null
+      ],
+      "selected": null,
+      "index": 15,
+      "category": "Guía previa",
+      "prompt": "¿Cómo construyo un muro curvo en el nivel 1?",
+      "expect": "Sin dibujar, ofrece guía de arco",
+      "passed": true,
+      "ms": 941,
+      "tools": [
+        {
+          "name": "search_gabi_manual",
+          "args": {
+            "query": "¿Cómo construyo un muro curvo en el nivel 1?",
+            "limit": 2
+          },
+          "ok": true
+        }
+      ],
+      "reply": "**Arquitectura → Construir → Muro** · Nivel 1\nActiva Arco en Dibujar y marca ambos extremos del muro.\n\n¿Quieres que te lleve y te lo explique?",
+      "state": {
+        "tab": "Arquitectura",
+        "view": "three",
+        "style": "Realista",
+        "theme": "Claro",
+        "beforeCount": 259,
+        "afterCount": 259,
+        "selectedKind": null,
+        "sectionActive": false,
+        "isolatedCount": 0
+      }
+    },
+    {
+      "proposals": [
+        null
+      ],
+      "selected": null,
+      "index": 16,
+      "category": "Anfitrión",
+      "prompt": "¿Cómo inserto una puerta en un muro existente?",
+      "expect": "Priorizar puerta sobre muro",
+      "passed": true,
+      "ms": 870,
+      "tools": [
+        {
+          "name": "search_gabi_manual",
+          "args": {
+            "query": "¿Cómo inserto una puerta en un muro existente?",
+            "limit": 2
+          },
+          "ok": true
+        }
+      ],
+      "reply": "**Arquitectura → Construir → Puerta**\nHaz clic en el eje de un muro del nivel activo, lejos de las esquinas. Comprueba el hueco en planta.\n\n¿Quieres que te lleve y te lo explique?",
+      "state": {
+        "tab": "Arquitectura",
+        "view": "three",
+        "style": "Realista",
+        "theme": "Claro",
+        "beforeCount": 259,
+        "afterCount": 259,
+        "selectedKind": null,
+        "sectionActive": false,
+        "isolatedCount": 0
+      }
+    },
+    {
+      "proposals": [
+        null
+      ],
+      "selected": null,
+      "index": 17,
+      "category": "Guía de entrega",
+      "prompt": "¿Cómo saco las mediciones de mi proyecto en Excel?",
+      "expect": "Ruta al botón real de Excel",
+      "passed": true,
+      "ms": 845,
+      "tools": [
+        {
+          "name": "search_gabi_manual",
+          "args": {
+            "query": "¿Cómo saco las mediciones de mi proyecto en Excel?",
+            "limit": 2
+          },
+          "ok": true
+        }
+      ],
+      "reply": "**Complementos → Entrega BIM → Presupuesto**\nComprueba las cantidades por tipo y añade precios unitarios o carga un banco BC3. Un precio cero queda sin valorar. Usa «Excel».\n\n¿Quieres que te lleve y te lo explique?",
+      "state": {
+        "tab": "Arquitectura",
+        "view": "three",
+        "style": "Realista",
+        "theme": "Claro",
+        "beforeCount": 259,
+        "afterCount": 259,
+        "selectedKind": null,
+        "sectionActive": false,
+        "isolatedCount": 0
+      }
+    },
+    {
+      "proposals": [
+        {
+          "kind": "edificio"
+        }
+      ],
+      "selected": null,
+      "index": 18,
+      "category": "Arquitectura integrada",
+      "prompt": "Crea un proyecto nuevo de edificio de 16×12 m y tres plantas completo con MEP y presupuesto",
+      "expect": "Instalaciones, parámetros, planos y mediciones",
+      "passed": true,
+      "ms": 1026,
+      "tools": [
+        {
+          "name": "coordinate_bim_project",
+          "args": {
+            "kind": "edificio"
+          },
+          "ok": true
+        }
+      ],
+      "reply": "**Anteproyecto · edificio** · 16×12 m (3 plantas)\n110 GUID únicos · 110/110 elementos con parámetros vinculados.\n18 redes · 6 circuitos · 0 extremos abiertos.\n110 elementos medidos · 19 partidas · **225.208,09 €** sin impuestos.\n19 partidas con precio interno orientativo · 0 sin valorar.\nPlanos · B101, B102, B103\nSe añ",
+      "state": {
+        "tab": "Arquitectura",
+        "view": "three",
+        "style": "Realista",
+        "theme": "Claro",
+        "beforeCount": 259,
+        "afterCount": 116,
+        "selectedKind": null,
+        "sectionActive": false,
+        "isolatedCount": 0
+      }
+    },
+    {
+      "proposals": [
+        {}
+      ],
+      "selected": null,
+      "index": 19,
+      "category": "Auditoría posterior",
+      "prompt": "Revisa las mediciones vinculadas",
+      "expect": "Comprobar el mismo modelo sin mutarlo",
+      "passed": true,
+      "ms": 335,
+      "tools": [
+        {
+          "name": "inspect_project_links",
+          "args": {},
+          "ok": true
+        }
+      ],
+      "reply": "**Auditoría del modelo activo**\n110 GUID únicos · 110/110 elementos con parámetros vinculados.\n18 redes · 6 circuitos · 0 extremos abiertos.\n110 elementos medidos · 19 partidas · **225.208,09 €** sin impuestos.\n19 partidas con precio interno orientativo · 0 sin valorar.\nPlanos · B101, B102, B103",
+      "state": {
+        "tab": "Arquitectura",
+        "view": "three",
+        "style": "Realista",
+        "theme": "Claro",
+        "beforeCount": 116,
+        "afterCount": 116,
+        "selectedKind": null,
+        "sectionActive": false,
+        "isolatedCount": 0
+      }
+    },
+    {
+      "proposals": [
+        {
+          "kind": "edar"
+        }
+      ],
+      "selected": null,
+      "index": 20,
+      "category": "Obra civil integrada",
+      "prompt": "Crea un proyecto nuevo completo de EDAR con 3 decantadores, 2 reactores, MEP y presupuesto",
+      "expect": "6 semicírculos, colectores y control con planos",
+      "passed": true,
+      "ms": 1238,
+      "tools": [
+        {
+          "name": "coordinate_bim_project",
+          "args": {
+            "kind": "edar"
+          },
+          "ok": true
+        }
+      ],
+      "reply": "**Anteproyecto · edar**\n52 GUID únicos · 52/52 elementos con parámetros vinculados.\n6 redes · 0 circuitos · 7 extremos abiertos (#1036, #1037, #1038, #1047).\n52 elementos medidos · 25 partidas · **904.741,26 €** sin impuestos.\n25 partidas con precio interno orientativo · 0 sin valorar.\nPlanos · B101\nSe añadieron 6 elem",
+      "state": {
+        "tab": "Arquitectura",
+        "view": "three",
+        "style": "Realista",
+        "theme": "Claro",
+        "beforeCount": 116,
+        "afterCount": 53,
+        "selectedKind": null,
+        "sectionActive": false,
+        "isolatedCount": 0
+      }
+    }
+  ]
+}

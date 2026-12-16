@@ -1,0 +1,111 @@
+{
+  "train": 3200,
+  "validation": 160,
+  "firstSeed": 0,
+  "validationSeed": 800000,
+  "device": "cuda",
+  "initialIoU": {
+    "background": 0.0,
+    "wall": 0.0,
+    "stair": 0.05005,
+    "lift": 0.01748,
+    "door": 0.0,
+    "fixture": 0.0,
+    "network": 0.0
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "IoU": {
+        "background": 0.89828,
+        "wall": 0.55023,
+        "stair": 0.62952,
+        "lift": 0.24553,
+        "door": 0.19014,
+        "fixture": 0.2077,
+        "network": 0.94305
+      },
+      "seconds": 39.6
+    },
+    {
+      "epoch": 2,
+      "IoU": {
+        "background": 0.95968,
+        "wall": 0.81737,
+        "stair": 0.80681,
+        "lift": 0.84867,
+        "door": 0.61299,
+        "fixture": 0.65841,
+        "network": 0.96322
+      },
+      "seconds": 32.6
+    },
+    {
+      "epoch": 3,
+      "IoU": {
+        "background": 0.95825,
+        "wall": 0.8608,
+        "stair": 0.87976,
+        "lift": 0.87247,
+        "door": 0.38522,
+        "fixture": 0.66568,
+        "network": 0.97019
+      },
+      "seconds": 32.8
+    },
+    {
+      "epoch": 4,
+      "IoU": {
+        "background": 0.97702,
+        "wall": 0.8954,
+        "stair": 0.91147,
+        "lift": 0.91348,
+        "door": 0.70659,
+        "fixture": 0.66816,
+        "network": 0.97327
+      },
+      "seconds": 34.1
+    },
+    {
+      "epoch": 5,
+      "IoU": {
+        "background": 0.97317,
+        "wall": 0.89284,
+        "stair": 0.92637,
+        "lift": 0.92506,
+        "door": 0.57157,
+        "fixture": 0.67748,
+        "network": 0.97444
+      },
+      "seconds": 34.4
+    },
+    {
+      "epoch": 6,
+      "IoU": {
+        "background": 0.97994,
+        "wall": 0.9083,
+        "stair": 0.92862,
+        "lift": 0.9345,
+        "door": 0.74871,
+        "fixture": 0.71172,
+        "network": 0.97605
+      },
+      "seconds": 34.5
+    },
+    {
+      "epoch": 7,
+      "IoU": {
+        "background": 0.97918,
+        "wall": 0.91014,
+        "stair": 0.93549,
+        "lift": 0.93713,
+        "door": 0.70801,
+        "fixture": 0.70188,
+        "network": 0.97686
+      },
+      "seconds": 34.4
+    }
+  ],
+  "best": 6,
+  "sha256": "f7fa97e4c7f36e3b66b6b5abdb5fdf4b24ef2349dec4d6356799ec7c962a7e2d"
+}

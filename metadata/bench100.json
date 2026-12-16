@@ -1,0 +1,408 @@
+{
+  "engine": "Agente determinista y ejecutor de herramientas, sin inferencia LLM",
+  "tools": 92,
+  "total": 100,
+  "passed": 100,
+  "results": [
+    {
+      "name": "Consulta · ¿Cómo se hace una EDAR nueva?",
+      "passed": true
+    },
+    {
+      "name": "Consulta · Lista las escaleras",
+      "passed": true
+    },
+    {
+      "name": "Consulta · ¿Hay una presa de arco?",
+      "passed": true
+    },
+    {
+      "name": "Consulta · ¿Qué es una nave industrial?",
+      "passed": true
+    },
+    {
+      "name": "Consulta · Dime si hay columnas",
+      "passed": true
+    },
+    {
+      "name": "Consulta · Explica un muro cortina",
+      "passed": true
+    },
+    {
+      "name": "Consulta · ¿Qué altura tiene el tejado?",
+      "passed": true
+    },
+    {
+      "name": "Consulta · ¿Cómo se añade una escalera de caracol?",
+      "passed": true
+    },
+    {
+      "name": "Consulta · ¿Cuántas puertas hay?",
+      "passed": true
+    },
+    {
+      "name": "Consulta · Cuántas ventanas tengo",
+      "passed": true
+    },
+    {
+      "name": "Consulta · Sin cambiar nada describe la cubierta a dos aguas",
+      "passed": true
+    },
+    {
+      "name": "Consulta · No crees una estación depuradora",
+      "passed": true
+    },
+    {
+      "name": "Consulta · Cómo dibujo un muro de 500 cm",
+      "passed": true
+    },
+    {
+      "name": "Consulta · Qué es un muro de 10 m",
+      "passed": true
+    },
+    {
+      "name": "Consulta · Busca manual de presas",
+      "passed": true
+    },
+    {
+      "name": "Consulta · ¿Qué es un diagrid?",
+      "passed": true
+    },
+    {
+      "name": "Consulta · No modifiques la fachada sur",
+      "passed": true
+    },
+    {
+      "name": "Consulta · Muestra los muros cortina",
+      "passed": true
+    },
+    {
+      "name": "Consulta · Enumera los pilares",
+      "passed": true
+    },
+    {
+      "name": "Consulta · Cómo exporto IFC 4.3",
+      "passed": true
+    },
+    {
+      "name": "Crear · wall",
+      "passed": true
+    },
+    {
+      "name": "Crear · glass",
+      "passed": true
+    },
+    {
+      "name": "Crear · column",
+      "passed": true
+    },
+    {
+      "name": "Crear · beam",
+      "passed": true
+    },
+    {
+      "name": "Crear · floor",
+      "passed": true
+    },
+    {
+      "name": "Crear · roof",
+      "passed": true
+    },
+    {
+      "name": "Crear · stairs",
+      "passed": true
+    },
+    {
+      "name": "Crear · rail",
+      "passed": true
+    },
+    {
+      "name": "Crear · sofa",
+      "passed": true
+    },
+    {
+      "name": "Crear · table",
+      "passed": true
+    },
+    {
+      "name": "Crear · duct",
+      "passed": true
+    },
+    {
+      "name": "Crear · pipe",
+      "passed": true
+    },
+    {
+      "name": "Crear · tray",
+      "passed": true
+    },
+    {
+      "name": "Crear · cable",
+      "passed": true
+    },
+    {
+      "name": "Crear · conduit",
+      "passed": true
+    },
+    {
+      "name": "Crear · light",
+      "passed": true
+    },
+    {
+      "name": "Crear · machine",
+      "passed": true
+    },
+    {
+      "name": "Crear · air",
+      "passed": true
+    },
+    {
+      "name": "Crear · sprinkler",
+      "passed": true
+    },
+    {
+      "name": "Crear · panel",
+      "passed": true
+    },
+    {
+      "name": "Consultar · wall",
+      "passed": true
+    },
+    {
+      "name": "Consultar · glass",
+      "passed": true
+    },
+    {
+      "name": "Consultar · window",
+      "passed": true
+    },
+    {
+      "name": "Consultar · door",
+      "passed": true
+    },
+    {
+      "name": "Consultar · column",
+      "passed": true
+    },
+    {
+      "name": "Consultar · floor",
+      "passed": true
+    },
+    {
+      "name": "Consultar · roof",
+      "passed": true
+    },
+    {
+      "name": "Consultar · stairs",
+      "passed": true
+    },
+    {
+      "name": "Consultar · rail",
+      "passed": true
+    },
+    {
+      "name": "Consultar · sofa",
+      "passed": true
+    },
+    {
+      "name": "Consultar · table",
+      "passed": true
+    },
+    {
+      "name": "Consultar · duct",
+      "passed": true
+    },
+    {
+      "name": "Consultar · pipe",
+      "passed": true
+    },
+    {
+      "name": "Consultar · tray",
+      "passed": true
+    },
+    {
+      "name": "Consultar · cable",
+      "passed": true
+    },
+    {
+      "name": "Consultar · light",
+      "passed": true
+    },
+    {
+      "name": "Consultar · machine",
+      "passed": true
+    },
+    {
+      "name": "Consultar · air",
+      "passed": true
+    },
+    {
+      "name": "Consultar · sprinkler",
+      "passed": true
+    },
+    {
+      "name": "Consultar · fitting",
+      "passed": true
+    },
+    {
+      "name": "Herramienta · list_levels",
+      "passed": true
+    },
+    {
+      "name": "Herramienta · list_sheets",
+      "passed": true
+    },
+    {
+      "name": "Herramienta · list_project_parameters",
+      "passed": true
+    },
+    {
+      "name": "Herramienta · list_families",
+      "passed": true
+    },
+    {
+      "name": "Herramienta · list_classifications",
+      "passed": true
+    },
+    {
+      "name": "Herramienta · list_ifc_links",
+      "passed": true
+    },
+    {
+      "name": "Herramienta · list_issues",
+      "passed": true
+    },
+    {
+      "name": "Herramienta · list_materials",
+      "passed": true
+    },
+    {
+      "name": "Herramienta · report_cost",
+      "passed": true
+    },
+    {
+      "name": "Herramienta · report_mep_networks",
+      "passed": true
+    },
+    {
+      "name": "Herramienta · find_open_ports",
+      "passed": true
+    },
+    {
+      "name": "Herramienta · audit_duplicate_marks",
+      "passed": true
+    },
+    {
+      "name": "Herramienta · audit_duplicate_guids",
+      "passed": true
+    },
+    {
+      "name": "Herramienta · audit_host_links",
+      "passed": true
+    },
+    {
+      "name": "Herramienta · get_project_coordinates",
+      "passed": true
+    },
+    {
+      "name": "Herramienta · get_delivery_metadata",
+      "passed": true
+    },
+    {
+      "name": "Herramienta · get_hosted_elements",
+      "passed": true
+    },
+    {
+      "name": "Herramienta · get_electrical_panel",
+      "passed": true
+    },
+    {
+      "name": "Herramienta · report_rebar",
+      "passed": true
+    },
+    {
+      "name": "Herramienta · report_pipe_slope",
+      "passed": true
+    },
+    {
+      "name": "Herramienta · report_ids",
+      "passed": true
+    },
+    {
+      "name": "Herramienta · export_bc3",
+      "passed": true
+    },
+    {
+      "name": "Rechazo · delete_elements {\"ids\":[-1]}",
+      "passed": true
+    },
+    {
+      "name": "Rechazo · delete_elements {\"ids\":[1001]}",
+      "passed": true
+    },
+    {
+      "name": "Rechazo · modify_elements {\"updates\":[{\"id\":1001,\"h\":2}]}",
+      "passed": true
+    },
+    {
+      "name": "Rechazo · create_elements {\"elements\":[{\"k\":\"ghost\",\"a\":[1,1]}]}",
+      "passed": true
+    },
+    {
+      "name": "Rechazo · create_elements {\"elements\":[{\"k\":\"wall\",\"a\":[1,1],\"b\":[1,1]}]}",
+      "passed": true
+    },
+    {
+      "name": "Rechazo · create_elements {\"elements\":[{\"k\":\"door\",\"a\":[0,0]}]}",
+      "passed": true
+    },
+    {
+      "name": "Rechazo · modify_elements {\"updates\":[{\"id\":1002,\"h\":-1}]}",
+      "passed": true
+    },
+    {
+      "name": "Rechazo · modify_elements {\"updates\":[{\"id\":1002,\"mark\":\"bad\"},{\"id\":1001,\"off\":1}]}",
+      "passed": true
+    },
+    {
+      "name": "Rechazo · get_delivery_metadata {\"id\":-1}",
+      "passed": true
+    },
+    {
+      "name": "Rechazo · delete_elements {\"ids\":[1002,1003,1004,1005,1006,1007,1008,1009,1010,1011,1012]}",
+      "passed": true
+    },
+    {
+      "name": "Longitud · 1230 mm",
+      "passed": true
+    },
+    {
+      "name": "Longitud · 356 cm",
+      "passed": true
+    },
+    {
+      "name": "Longitud · 5,25 metros",
+      "passed": true
+    },
+    {
+      "name": "Longitud · 3.5 m",
+      "passed": true
+    },
+    {
+      "name": "Bateas consecutivas",
+      "passed": true
+    },
+    {
+      "name": "Radio hidráulico al 50 %",
+      "passed": true
+    },
+    {
+      "name": "Medición con hueco",
+      "passed": true
+    },
+    {
+      "name": "Conflicto de valores IDS",
+      "passed": true
+    }
+  ]
+}

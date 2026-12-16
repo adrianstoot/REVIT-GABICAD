@@ -1,0 +1,28 @@
+{
+  "total": 3240,
+  "train": 2737,
+  "validation": 503,
+  "counts": {
+    "hueco-arco": 180,
+    "hueco-recto": 180,
+    "delta-altura": 180,
+    "altura-final": 180,
+    "edicion-multiple": 180,
+    "param-tipo": 180,
+    "param-ejemplar": 180,
+    "capas": 180,
+    "traslacion": 180,
+    "consulta": 180,
+    "metadatos": 180,
+    "lamina": 180,
+    "saneamiento": 180,
+    "impulsion": 180,
+    "alimentacion": 180,
+    "portico": 180,
+    "recinto": 180,
+    "ventana": 180
+  },
+  "sha256": "7d0105a878f06b65d3132f2e48289ec29ef8c1d52762e68725cd597a30c3ae6b",
+  "dpoSha256": "6850e63b1d4a5b4812431e1941f14928e4b65851269e3567b9a4adbd492ee649",
+  "semanticNegatives": 2737
+}

@@ -1,0 +1,40 @@
+{
+  "training": 14400,
+  "test": 1600,
+  "trainingSeed": 83922,
+  "testSeed": 361128,
+  "accuracy": 0.9418749809265137,
+  "classes": [
+    "other",
+    "inspection",
+    "grate",
+    "outlet"
+  ],
+  "confusion": [
+    [
+      380,
+      2,
+      15,
+      3
+    ],
+    [
+      2,
+      389,
+      1,
+      8
+    ],
+    [
+      24,
+      1,
+      368,
+      7
+    ],
+    [
+      8,
+      20,
+      2,
+      370
+    ]
+  ],
+  "sha256": "94d9d240240018ff7adc27bea492348313dc2226a4258a6292f62360ab597cc9"
+}

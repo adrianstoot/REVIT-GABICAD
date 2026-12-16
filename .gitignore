@@ -1,0 +1,30 @@
+# Dependencies & build artifacts (published bundle lives in docs/ for GitHub Pages)
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.venv/
+.train-env/
+.vision-env/
+.fem-env/
+unsloth_compiled_cache/
+
+# Heavy local AI weights, binaries & temp outputs
+local-models/
+local-index/
+central-models/
+output/
+verificacion/
+recuperados/
+GABI.html
+GABI-Web-*.zip
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.sqlite
+*.db
+*.tmp
+.DS_Store
+Thumbs.db
