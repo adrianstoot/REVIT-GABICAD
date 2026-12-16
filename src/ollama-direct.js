@@ -27,7 +27,10 @@ REGLAS ESTRICTAS:
 - MEP autoruteo / saneamiento / predimensionamiento -> \`audit_mep_and_autoroute\` / \`size_mep_network\` / \`add_mep_branch_3d\`.
 - Juego ejecutivo de planos -> \`issue_drawing_set\` / \`create_sheet_and_place_views\`.
 - Edición masiva -> \`batch_edit_elements\`. Estancias -> \`build_parametric_room_or_zone\`.
-- Crear/modificar/eliminar elementos -> \`create_elements\` / \`modify_elements\` / \`place_element_relative\`. Para quitar/borrar/eliminar algo del proyecto ("quita la terraza", "borra la piscina", "elimina los árboles"), busca primero con \`query_elements\` (\`search:"terraza"\`, etc.) y después llama a \`delete_elements\` con sus \`ids\`.
+- Vaciar proyecto / borrar toda la casa ("borra la casa", "quita la casa", "sin casa", "proyecto vacío", "empieza desde cero") -> \`clear_project_canvas\`.
+- Crear grandes obras / edificios nuevos ("nave industrial", "depuradora", "presa", "estación", "edificio nuevo") -> llama directamente a \`create_industrial_warehouse_3d\`, \`create_water_treatment_plant_3d\`, \`create_dam_or_hydraulic_structure_3d\`, \`create_station_or_terminal_3d\` o \`create_building_floorplan_3d\` con \`newProject:true\`.
+- Crear estancia/garaje/oficina/porche anexo -> \`build_parametric_room_or_zone\`.
+- Crear/modificar/eliminar elementos -> \`create_elements\` / \`modify_elements\` / \`place_element_relative\`. Para quitar/borrar/eliminar un elemento concreto ("quita la terraza", "borra la piscina", "elimina los árboles"), busca primero con \`query_elements\` usando \`search\` (ej. \`search:"terraza"\` para la losa de terraza, NO \`category:"pool"\`) y después llama a \`delete_elements\` con sus \`ids\`.
 6. NUNCA inventes acciones sin llamar a la herramienta en este turno. Si piden "no modifiques" o solo consulta, usa solo lectura.`
 
 function isOffTopic(low){
@@ -91,8 +94,44 @@ export function selectCompactTools(allTools,msgs,plannedTool){
  if(!hasImgs&&/\b(conectores mep|enruta|autoruteo|trazado mep|predimensiona la red|comprueba el trazado)\b/.test(singleLow)){
   return allTools.filter(t=>['audit_mep_and_autoroute','size_mep_network','add_mep_branch_3d','report_mep_networks'].includes(t.name))
  }
+ if(!hasImgs&&(/\b(borra|quita|elimina|limpia|vacia)\b.*\b(toda\s+la\s+casa|la\s+casa|todo\s+el\s+proyecto|el\s+proyecto|todo\s+el\s+modelo|todo)\b/.test(singleLow)||/\b(proyecto\s+vacio|empieza\s+de(sde)?\s+cero|lienzo\s+vacio)\b/.test(singleLow))){
+  return allTools.filter(t=>['clear_project_canvas','create_elements'].includes(t.name))
+ }
+ if(!hasImgs&&/\b(renumera|bloquea todos|desbloquea todos|bloquea los|desbloquea los|asigna.*fase|clasifica.*omniclass|gubimclass|copia.*al nivel|duplica.*al nivel|desplaza todos)\b/.test(singleLow)||(!hasImgs&&/\b(cambia|sube|pon|abre)\b/.test(singleLow)&&/\b(todos los|todas las)\b/.test(singleLow))){
+  return allTools.filter(t=>['batch_edit_elements','query_elements'].includes(t.name))
+ }
+ if(!hasImgs&&/\b(anade un nivel|crea un nivel|nuevo nivel|nivel 3|atico|cuadro de superficies|superficies utiles|renombra la habitacion|crea una habitacion llamada)\b/.test(singleLow)){
+  return allTools.filter(t=>['manage_levels_and_rooms','list_levels'].includes(t.name))
+ }
+ if(!hasImgs&&/\b(incidencia bcf|crea una incidencia|registra una incidencia|resuelve la incidencia|lista las incidencias|deshaz lo ultimo|deshaz el ultimo|deshacer lo ultimo)\b/.test(singleLow)){
+  return allTools.filter(t=>['manage_issues_and_revisions','list_issues'].includes(t.name))
+ }
+ if(!hasImgs&&/\b(garaje|oficina tecnica|estancia anexa|ampliacion|porche|trastero)\b/.test(singleLow)&&/\b(anade|crea|construye|disena|haz)\b/.test(singleLow)){
+  return allTools.filter(t=>['build_parametric_room_or_zone','create_elements'].includes(t.name))
+ }
+ if(!hasImgs&&/\b(nave\s+industrial|almacen\s+logistico|gran\s+almacen)\b/.test(singleLow)){
+  return allTools.filter(t=>['create_industrial_warehouse_3d','clear_project_canvas'].includes(t.name))
+ }
+ if(!hasImgs&&/\b(depuradora|\bedar\b|decantador|tratamiento.*agua)\b/.test(singleLow)){
+  return allTools.filter(t=>['create_water_treatment_plant_3d','clear_project_canvas'].includes(t.name))
+ }
+ if(!hasImgs&&/\b(presa|aliviadero|embalse)\b/.test(singleLow)){
+  return allTools.filter(t=>['create_dam_or_hydraulic_structure_3d','clear_project_canvas'].includes(t.name))
+ }
+ if(!hasImgs&&/\b(estacion\s+(ferroviaria|de\s+tren|intermodal|de\s+metro)|terminal\s+de\s+pasajeros)\b/.test(singleLow)){
+  return allTools.filter(t=>['create_station_or_terminal_3d','clear_project_canvas'].includes(t.name))
+ }
+ if(!hasImgs&&/\b(crea|disena|genera)\b.*\b(edificio|bloque|vivienda|anteproyecto)\b.*\b(nuev[ao]|plantas|completo)\b/.test(singleLow)){
+  return allTools.filter(t=>['create_building_floorplan_3d','coordinate_bim_project'].includes(t.name))
+ }
+ if(!hasImgs&&/\b(plano\s+[a-z]?\d+|crea\s+el\s+plano|genera\s+el\s+plano)\b/.test(singleLow)){
+  return allTools.filter(t=>['create_sheet_and_place_views','list_sheets'].includes(t.name))
+ }
  if(!hasImgs&&/\b(quita|quitar|elimina|eliminar|borra|borrar|suprime|suprimir|remueve)\b/.test(singleLow)&&!/aislamiento|caja de seccion|recorrido|tour/.test(singleLow)){
-  return allTools.filter(t=>['query_elements','delete_elements'].includes(t.name))
+  return allTools.filter(t=>['query_elements','delete_elements','clear_project_canvas'].includes(t.name))
+ }
+ if(!hasImgs&&/\b(crea|anade|dibuja)\b.*\b(muro|pilar|viga|puerta|ventana|escalera|cubierta|tejado|suelo|forjado)\b/.test(singleLow)&&!/donde esta|boton|como se/.test(singleLow)){
+  return allTools.filter(t=>['create_elements','query_elements'].includes(t.name))
  }
  const hasCoords=/\[\s*-?\d|\bx\s*=|\bz\s*=|\d+\s*(m|metros|cm|mm|grados|°)/.test(singleLow)
  if(!hasImgs&&!hasCoords&&(/^(quiero\s+(medir|acotar|poner|anadir|crear|dibujar|hacer)\b|donde esta el boton|ensename donde esta|abre la pestana)/.test(cleanGreet))){
@@ -106,28 +145,23 @@ export function selectCompactTools(allTools,msgs,plannedTool){
  }
 
  const want=new Set([
-  'start_interactive_tour','control_ui','focus_element','get_project_summary','query_elements',
-  'create_elements','modify_elements','place_element_relative','delete_elements',
-  'switch_view_and_select','search_gabi_manual','batch_edit_elements','manage_levels_and_rooms','manage_issues_and_revisions'
+  'get_project_summary','query_elements','create_elements','modify_elements','delete_elements','switch_view_and_select','search_gabi_manual'
  ])
  for(const m of msgs){
   if(m.role==='assistant'&&Array.isArray(m.toolCalls))for(const tc of m.toolCalls)if(tc.name)want.add(tc.name)
   if(m.role==='tool'&&m.name)want.add(m.name)
  }
  if(/mep|conduct|tuber|rociad|luminar|saneam|pendient/.test(low)){
-  for(const n of ['add_mep_branch_3d','audit_mep_and_autoroute','size_mep_network','run_mep_and_sustainability','report_mep_networks','report_pipe_slope'])want.add(n)
+  for(const n of ['add_mep_branch_3d','run_mep_and_sustainability','report_mep_networks'])want.add(n)
  }
- if(/depurad|edar|presa|nave|estacion|edificio|garaje|oficina|porche|anteproyecto/.test(low)){
-  for(const n of ['create_water_treatment_plant_3d','create_dam_or_hydraulic_structure_3d','create_industrial_warehouse_3d','create_station_or_terminal_3d','create_building_floorplan_3d','build_parametric_room_or_zone','coordinate_bim_project'])want.add(n)
+ if(/colisi|fea|estruct|ec3|ferralla|carbon|wwr/.test(low)){
+  for(const n of ['run_clash_detection_bvh','run_fem_analysis','run_mep_and_sustainability','check_ec3_and_rebar'])want.add(n)
  }
- if(/colisi|fea|estruct|esfuerz|ec3|ferralla|carbon|wwr/.test(low)){
-  for(const n of ['run_clash_detection_bvh','run_fem_analysis','assign_frame_action','run_mep_and_sustainability','check_ec3_and_rebar','check_cte_compliance'])want.add(n)
- }
- if(/plano|pdf|export|ifc|dxf|dwg|glb|bc3|presupuest|xlsx|excel/.test(low)){
-  for(const n of ['create_sheet_and_place_views','issue_drawing_set','export_model','export_bc3','calculate_cype_budget','export_delivery_xlsx'])want.add(n)
+ if(/export|ifc|dxf|dwg|glb|bc3|pdf|xlsx|excel/.test(low)){
+  for(const n of ['export_model','export_bc3','export_delivery_xlsx'])want.add(n)
  }
  if(hasImgs||/captura|render|foto|screenshot/.test(low))want.add('capture_viewport_image')
- return allTools.filter(t=>want.has(t.name))
+ return allTools.filter(t=>want.has(t.name)).slice(0,9)
 }
 
 let cachedBackend=null
@@ -244,7 +278,7 @@ export async function chatOllamaDirect({baseUrl,model,messages,tools,session,pla
   messages:ollamaMsgs,
   stream:false,
   think:!!think,
-  options:{temperature,num_ctx:8192},
+  options:{temperature,num_ctx:16384},
   ...(activeTools.length?{tools:activeTools.map(t=>({type:'function',function:{name:t.name,description:t.description,parameters:t.parameters}}))}:{})
  }
  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})

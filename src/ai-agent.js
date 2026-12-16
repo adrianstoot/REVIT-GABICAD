@@ -265,6 +265,16 @@ export const BIM_TOOLS=[
   }
  },
  {
+  name:'clear_project_canvas',
+  description:'Borra toda la casa / todos los elementos del proyecto actual y deja el lienzo BIM 3D completamente vacío (conservando los 3 niveles) para empezar a diseñar desde cero. Deshacible con Ctrl+Z.',
+  parameters:{
+   type:'object',
+   properties:{
+    projectName:{type:'string',description:'Nombre opcional para el proyecto vacío (ej. "Proyecto Nuevo")'}
+   }
+  }
+ },
+ {
   name:'delete_elements',
   description:'Elimina elementos BIM por sus IDs (protegido con confirmación si supera 10 elementos).',
   parameters:{
@@ -727,6 +737,22 @@ export async function executeBIMTool(name,args={},ctx){
    choose(moved.map(m=>m.sourceId),false)
    refresh?.()
    return {ok:true,relation:rel,movedCount:moved.length,moved}
+  }
+
+  if(name==='clear_project_canvas'){
+   const prevCount=D.items.length
+   const ok=transact(()=>{
+    D.items=[]
+    if(args.projectName)D.name=String(args.projectName).trim()
+    else if(/casa del lago/i.test(D.name||''))D.name='Proyecto Nuevo'
+    if(S.ids)S.ids=[]
+   },'[IA] Vaciar proyecto / borrar casa')
+   if(!ok)return {ok:false,error:'No se pudo vaciar el proyecto.'}
+   switchView?.('three')
+   world?.rebuild?.(D,S)
+   world?.fit?.()
+   refresh?.()
+   return {ok:true,deletedCount:prevCount,remainingElements:D.items.length,projectName:D.name}
   }
 
   if(name==='delete_elements'){
@@ -1271,6 +1297,17 @@ async function runAutonomousLocalAgent(prompt,config,ctx,onStep){
  }else if(/tema claro|light theme/.test(low)){
   await callTool('switch_view_and_select',{theme:'Claro'},'Activando Tema Claro')
   reports.push('[IA] Tema Claro Estándar restaurado.')
+ }
+
+ // Step 5a: Clear entire house / empty project ("borra la casa", "quita la casa", "vacía el proyecto")
+ if(!ctx.questionOnly&&/\b(borra|quita|elimina|limpia|vac[ií]a)\b.*\b(toda\s+la\s+casa|la\s+casa|todo\s+el\s+proyecto|el\s+proyecto|todo\s+el\s+modelo|todo)\b|\b(proyecto\s+vac[ií]o|empieza\s+de(sde)?\s+cero|sin\s+casa)\b/.test(low)){
+  const clr=await callTool('clear_project_canvas',{projectName:'Proyecto Nuevo'},'Borrando toda la casa y vaciando el lienzo 3D')
+  if(clr.ok){
+   reports.push(`[IA] Proyecto vaciado: se han eliminado los **${clr.deletedCount} elementos** de la casa. Lienzo 3D limpio y listo para construir desde cero (deshacible con Ctrl+Z).`)
+   if(!elemsToCreate.length&&!/nave|depurad|edar|presa|estaci[oó]n|garaje|muro|escaler|pilar|cubiert/.test(low)){
+    return {ok:true,reply:reports.join('\n'),trace,providerUsed:'Agente local · '+BIM_TOOLS.length+' herramientas'}
+   }
+  }
  }
 
  // Step 5b: Natural delete/remove elements ("quita la terraza", "borra la piscina", "elimina los árboles")

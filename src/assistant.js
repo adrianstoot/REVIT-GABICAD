@@ -104,17 +104,19 @@ export function renderAssistantDock(pane,d,S,ctx){
  pane.innerHTML=`
   <div class="aiHdr">
    <span style="flex:1">Agente BIM</span>
-   <button type="button" id="aiDemoBtn" title="Ejecutar demostración guiada en directo paso a paso" style="background:#2f9e44;color:#fff;border-color:#2f9e44;font-weight:700">▶ Demo</button>
-   <button type="button" id="aiBench100Btn" title="Ejecutar 100 pruebas base en directo" style="background:#0284c7;color:#fff;border-color:#0284c7;font-weight:700">🧪 100</button>
-   <button type="button" id="aiBenchSessionBtn" title="Pruebas de selección, geometría y órdenes encadenadas">Sesión</button>
-   <button type="button" id="aiBenchProBtn" title="Ejecutar 100 pruebas PRO extremas (Zoom 3D, CYPE España, CTE, 4D, Edición masiva, BCF)" style="background:#d9480f;color:#fff;border-color:#d9480f;font-weight:700">🚀 PRO</button>
    <span id="aiBadge" style="font-size:10px;padding:1px 6px;border-radius:10px;background:${cfg.provider==='ollama'?'#7048e8':'#1c7ed6'};color:#fff;font-weight:600">${esc(cfg.provider==='ollama'?'GPU '+cfg.model:(providerLabels[cfg.provider]||cfg.provider))}</span>
    <button type="button" id="aiVisionBtn" title="Adjuntar captura 3D/2D (Visión)" style="${cfg.vision?'background:#1c7ed6;color:#fff;border-color:#1c7ed6':''}">📷</button>
    <button type="button" id="aiUndoBtn" title="Deshacer última acción [IA] (Ctrl+Z)">↶</button>
-   <button type="button" id="aiCfgBtn" title="Configurar proveedor LLM (Gemini / OpenAI / Claude / Ollama)">⚙</button>
+   <button type="button" id="aiCfgBtn" title="Ajustes del Agente, Ollama local y pruebas">⚙</button>
    <button type="button" id="aiCloseBtn" title="Cerrar panel Agente">×</button>
   </div>
   <div id="aiCfg" class="aiCfg" ${cfgOpen?'':'hidden'}>
+   <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap">
+    <button type="button" id="aiDemoBtn" class="standard" title="Ejecutar demostración guiada paso a paso" style="background:#2f9e44;color:#fff;border-color:#2f9e44;font-weight:600">▶ Demo guiada</button>
+    <button type="button" id="aiBench100Btn" class="standard" title="Ejecutar 100 pruebas automáticas base">🧪 Test 100</button>
+    <button type="button" id="aiBenchSessionBtn" class="standard" title="Pruebas de selección, geometría y órdenes encadenadas">Test Sesión</button>
+    <button type="button" id="aiBenchProBtn" class="standard" title="Ejecutar 100 pruebas automáticas PRO (Zoom, CYPE, CTE, 4D, BCF)" style="background:#d9480f;color:#fff;border-color:#d9480f;font-weight:600">🚀 Test PRO</button>
+   </div>
    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button id="aiReindex" class="standard" type="button" title="Indexa los manuales, el código, los diccionarios y ai/company-kb en el equipo">Reindexar fuentes locales</button><small id="aiIndexStatus" role="status" style="line-height:1.35"></small></div>
    <button id="aiOffice100" type="button" class="standard" title="Abre una sesión de prueba independiente con Ollama local">Visión · 100 proyectos acotados</button>
    <label>Proveedor

@@ -378,8 +378,11 @@ Excel de proyecto requiere export_delivery_xlsx y la trazabilidad de precios req
    return allTools.filter(t=>['audit_mep_and_autoroute','size_mep_network','add_mep_branch_3d','report_mep_networks'].includes(t.name))
   }
 
+  if(!hasImgs&&(/\b(borra|quita|elimina|limpia|vacia)\b.*\b(toda\s+la\s+casa|la\s+casa|todo\s+el\s+proyecto|el\s+proyecto|todo\s+el\s+modelo|todo)\b/.test(singleLow)||/\b(proyecto\s+vacio|empieza\s+de(sde)?\s+cero|lienzo\s+vacio)\b/.test(singleLow))){
+   return allTools.filter(t=>['clear_project_canvas','create_elements'].includes(t.name))
+  }
   if(!hasImgs&&/\b(quita|quitar|elimina|eliminar|borra|borrar|suprime|suprimir|remueve)\b/.test(singleLow)&&!/aislamiento|caja de seccion|recorrido|tour/.test(singleLow)){
-   return allTools.filter(t=>['query_elements','delete_elements'].includes(t.name))
+   return allTools.filter(t=>['query_elements','delete_elements','clear_project_canvas'].includes(t.name))
   }
 
   // Focused fast-path 1: UI button locator & tab opener without coordinates -> ONLY control_ui + start_interactive_tour
