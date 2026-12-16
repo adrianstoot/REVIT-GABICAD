@@ -228,12 +228,13 @@ export const BIM_TOOLS=[
       type:'object',
       properties:{
        id:{type:'integer'},
-       dx:{type:'number',description:'Desplazamiento relativo en X (metros)'},
-       dz:{type:'number',description:'Desplazamiento relativo en Z (metros)'},
+       dx:{type:'number',description:'Desplazamiento relativo horizontal en X (metros)'},
+       dz:{type:'number',description:'Desplazamiento relativo horizontal en Z (metros)'},
+       doff:{type:'number',description:'Desplazamiento relativo VERTICAL de cota/altura sobre el nivel en metros (ej. +0.30 para subir 30 cm, -0.20 para bajar 20 cm)'},
        x:{type:'number',description:'Nueva coordenada absoluta X del centro/origen (metros)'},
        z:{type:'number',description:'Nueva coordenada absoluta Z del centro/origen (metros)'},
        l:{type:'integer',description:'Nuevo índice de nivel'},
-       w:{type:'number'},h:{type:'number'},off:{type:'number',description:'Nueva altura base sobre el nivel (metros)'},
+       w:{type:'number'},h:{type:'number'},off:{type:'number',description:'Nueva cota/altura base ABSOLUTA sobre el nivel (metros)'},
        mat:{type:'string'},type:{type:'string'},mark:{type:'string'},
        stairShape:{type:'string'},stairTurn:{type:'string'},stairStringer:{type:'string'},
        slantedDeg:{type:'number'},gridAngleU:{type:'number'},gridAngleV:{type:'number'},panelPattern:{type:'string'},
@@ -511,7 +512,7 @@ export async function executeBIMTool(name,args={},ctx){
    const selOnly=/^(selected|seleccionad)/i.test(rawCat)
    const allowedKs=rawCat&&!selOnly?resolveCategoryAlias(rawCat):null
    const rawSearch=String(args.search||args.type||args.name||(!selOnly&&rawCat&&!allowedKs?rawCat:'')).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
-   const searchTokens=rawSearch?rawSearch.split(/\s+/).filter(w=>w.length>1):[]
+   const searchTokens=rawSearch?rawSearch.replace(/[\[\](),;:]+/g,' ').split(/\s+/).filter(w=>w.length>1&&!/^-?\d+(\.\d+)?$/.test(w)):[]
    let list=D.items.filter(e=>{
     if(selOnly&&!S.ids.includes(e.id))return false
     if(allowedKs&&!allowedKs.includes(e.k))return false
@@ -523,6 +524,12 @@ export async function executeBIMTool(name,args={},ctx){
     }
     return true
    })
+   if(!list.length&&searchTokens.length){
+    const fallbackKs=searchTokens.flatMap(tok=>resolveCategoryAlias(tok)||[])
+    if(fallbackKs.length){
+     list=D.items.filter(e=>(!selOnly||S.ids.includes(e.id))&&fallbackKs.includes(e.k)&&(args.level==null||e.l===Number(args.level)))
+    }
+   }
    const total=list.length
    list=list.slice(0,lim).map(e=>({
     id:e.id,k:e.k,cat:kinds[e.k]?.[0]||e.k,visualHint:visualHintFor(e),
@@ -548,31 +555,77 @@ export async function executeBIMTool(name,args={},ctx){
   }
 
   if(name==='create_elements'){
-   const specs=Array.isArray(args.elements)?args.elements:[]
+   const parsePt=v=>{
+    if(Array.isArray(v)&&v.length>=2)return [Number(v[0]),Number(v[1])]
+    if(typeof v==='string'){try{const j=JSON.parse(v);if(Array.isArray(j)&&j.length>=2)return [Number(j[0]),Number(j[1])]}catch{}}
+    return null
+   }
+   let rawSpecs=args.elements
+   if(typeof rawSpecs==='string'){try{rawSpecs=JSON.parse(rawSpecs)}catch{}}
+   const specs=Array.isArray(rawSpecs)?rawSpecs:((args.k||args.category)?[args]:[])
    if(!specs.length)return {ok:false,error:'Debes proporcionar al menos un elemento en elements[].'}
    const created=[]
    const wasEmpty=D.items.length===0
+   const upLow=String(ctx.userPrompt||'').toLowerCase()
+   const promptElevMatch=upLow.match(/(?:arriba\s+a|a\s+una\s+altura\s+de|a\s+cota|cota|arriba.*a|a)\s*(\d+(?:[.,]\d+)?)\s*(?:m|metros?)\s*(?:de\s+altura|de\s+cota|arriba)?/)
+   const promptElev=promptElevMatch?Number(promptElevMatch[1].replace(',','.')):null
    const ok=transact(()=>{
     for(const raw of specs){
      const sp={
       ...raw,
       k:raw.k??raw.category,
       l:raw.l??raw.level,
-      a:raw.a??raw.start??raw.pos??raw.point,
-      b:raw.b??raw.end,
+      a:parsePt(raw.a??raw.start??raw.pos??raw.point),
+      b:parsePt(raw.b??raw.end),
       w:raw.w??raw.width??raw.thickness,
       h:raw.h??raw.height,
+      off:raw.off??raw.elevation??raw.cota??raw.y,
       mat:raw.mat??raw.material
      }
+     if(typeof sp.k==='string'&&!Object.hasOwn(kinds,sp.k)){
+      const resolved=resolveCategoryAlias(sp.k)
+      if(resolved?.length)sp.k=resolved[0]
+     }
      if(!Object.hasOwn(kinds,sp.k))throw Error(`Categoría desconocida: ${sp.k}`)
-     if(!Array.isArray(sp.a)||sp.a.length<2)throw Error(`Falta punto inicial a:[x,z] para ${sp.k}`)
-     const lvl=Math.max(0,Math.min(D.levels.length-1,Number(sp.l??S.level)||0))
-     const base=make(sp.k,lvl,{a:sp.a.map(Number)})
-     if(Array.isArray(sp.b)&&sp.b.length>=2)base.b=sp.b.map(Number)
+     let rawLvl=Number(sp.l??S.level)||0
+     if(rawLvl===1&&/\bnivel\s*1\b/.test(upLow)&&!/\bnivel\s*2\b/.test(upLow))rawLvl=0
+     const lvl=Math.max(0,Math.min(D.levels.length-1,rawLvl))
+     // Auto-host doors/windows/openings onto nearest/available wall in interactive agent chats if host omitted
+     if(ctx.userPrompt&&['door','window','opening'].includes(sp.k)&&sp.host==null){
+      const walls=D.items.filter(e=>e.k==='wall'&&e.b&&(e.l===lvl||!D.items.some(x=>x.k==='wall'&&x.l===lvl)))
+      if(!walls.length)throw Error(`Crea primero un muro anfitrión para colocar ${kinds[sp.k][0]}.`)
+      let chosen=walls[0]
+      if(sp.a){
+       let bestD=Infinity
+       for(const wl of walls){
+        const mx=(wl.a[0]+wl.b[0])/2,mz=(wl.a[1]+wl.b[1])/2
+        const dd=Math.hypot(mx-sp.a[0],mz-sp.a[1])
+        if(dd<bestD){bestD=dd;chosen=wl}
+       }
+      }
+      sp.host=chosen.id
+     }
+     if(sp.host!=null&&!sp.a){
+      const hw=get(D,Number(sp.host))
+      if(hw&&hw.b)sp.a=[(hw.a[0]+hw.b[0])/2,(hw.a[1]+hw.b[1])/2]
+     }
+     if(!sp.a)throw Error(`Falta punto inicial a:[x,z] para ${sp.k}`)
+     const base=make(sp.k,lvl,{a:sp.a})
+     if(sp.b)base.b=sp.b
      else if(sp.length!=null&&['line','rect'].includes(kinds[sp.k][2]))base.b=[base.a[0]+Number(sp.length),base.a[1]+(kinds[sp.k][2]==='rect'?Number(sp.depth||sp.w||4):0)]
+     else if(kinds[sp.k][2]==='line'&&!base.b)base.b=[+(base.a[0]+(sp.k==='stairs'?3.4:4)).toFixed(3),base.a[1]]
+     else if(kinds[sp.k][2]==='rect'&&!base.b)base.b=[+(base.a[0]+6).toFixed(3),+(base.a[1]+4).toFixed(3)]
      if(sp.w!=null)base.w=Math.max(.02,Number(sp.w))
-     if(sp.h!=null)base.h=Math.max(.05,Number(sp.h))
+     // Guardrail: for ducts/pipes/beams/trays, map mistaken `h` (>1.2m) or explicit prompt elevation to `off`!
+     const isOverhead=['pipe','duct','cable','tray','conduit','beam'].includes(sp.k)
+     if(isOverhead&&sp.off==null&&sp.h!=null&&Number(sp.h)>1.2){
+      base.off=Number(sp.h)
+     }else if(sp.h!=null){
+      base.h=Math.max(.05,Number(sp.h))
+     }
      if(sp.off!=null)base.off=Number(sp.off)
+     else if(isOverhead&&promptElev!=null&&promptElev>=0.3&&promptElev<=12)base.off=promptElev
+     else if(sp.k==='roof'&&lvl===0)base.off=3.0
      const resolvedMat=resolveMaterialName(D,sp.mat)
      if(resolvedMat)base.mat=resolvedMat
      if(sp.type)base.type=String(sp.type)
@@ -582,9 +635,16 @@ export async function executeBIMTool(name,args={},ctx){
       const hostWall=get(D,Number(sp.host))
       base.host=Number(sp.host)
       if(hostWall){
-       const wallL=len(hostWall),rawT=Number(sp.t??.5)
-       const distAlong=(rawT>=0&&rawT<=1&&wallL>1.5)?wallL*rawT:rawT
-       const minT=base.w/2+.05,maxT=Math.max(minT,wallL-base.w/2-.05)
+       const wallL=len(hostWall)
+       const existing=D.items.filter(o=>o.host===hostWall.id)
+       let rawT=sp.t!=null?Number(sp.t):null
+       const minT=base.w/2+.08,maxT=Math.max(minT,wallL-base.w/2-.08)
+       let distAlong=rawT!=null?((rawT>=0&&rawT<=1&&wallL>1.5)?wallL*rawT:rawT):null
+       const freeAt=c=>c>=minT&&c<=maxT&&existing.every(o=>Math.abs((o.t??0)-c)>(o.w+base.w)/2+.10)
+       if(distAlong==null||!freeAt(distAlong)){
+        const candidates=[wallL*.3,wallL*.7,wallL*.5,wallL*.2,wallL*.8,minT+.05,maxT-.05]
+        distAlong=candidates.find(freeAt)??(distAlong??wallL/2)
+       }
        base.t=+Math.max(minT,Math.min(maxT,distAlong)).toFixed(3)
        base.a=along(hostWall,base.t);base.rot=angle(hostWall);base.l=hostWall.l
       }else{
@@ -626,16 +686,21 @@ export async function executeBIMTool(name,args={},ctx){
   }
 
   if(name==='modify_elements'){
-   const updates=Array.isArray(args.updates)?args.updates:(args.id!=null?[args]:[])
+   let rawUpd=args.updates
+   if(typeof rawUpd==='string'){try{rawUpd=JSON.parse(rawUpd)}catch{}}
+   const updates=Array.isArray(rawUpd)?rawUpd:((args.id!=null||args.elementId!=null)?[{...args,id:args.id??args.elementId}]:[])
    if(!updates.length)return {ok:false,error:'updates[] vacío.'}
    const touched=[]
    const ok=transact(()=>{
     for(const rawU of updates){
-     const u={...rawU,l:rawU.l??rawU.level,w:rawU.w??rawU.width,h:rawU.h??rawU.height,mat:rawU.mat??rawU.material}
+     const u={...rawU,id:rawU.id??rawU.elementId,l:rawU.l??rawU.level,w:rawU.w??rawU.width,h:rawU.h??rawU.height,mat:rawU.mat??rawU.material,off:rawU.off??rawU.elevation??rawU.cota??rawU.y}
+     for(const nf of ['w','h','off'])if(u[nf]!==undefined)u[nf]=Number(u[nf])
      const e=get(D,Number(u.id))
      if(!e)throw Error(`Elemento #${u.id} no encontrado.`)
      if(e.pin||e.k==='ifcRef')throw Error(`Elemento #${u.id} fijado o vinculado.`)
      const dx=Number(u.dx)||0,dz=Number(u.dz)||0
+     const doff=Number(u.doff??u.dy??u.deltaOff??0)||0
+     if(doff)e.off=+((Number(e.off)||0)+doff).toFixed(3)
      if(u.x!==undefined||u.z!==undefined){
       const [cx,cz]=elemCenter(e)
       const sx=(u.x!==undefined?Number(u.x):cx)-cx
@@ -761,7 +826,8 @@ export async function executeBIMTool(name,args={},ctx){
   }
 
   if(name==='delete_elements'){
-   const ids=(args.ids||[]).map(Number).filter(id=>get(D,id))
+   const rawIds=Array.isArray(args.ids)?args.ids:(args.ids!=null?[args.ids]:args.id!=null?[args.id]:args.elementId!=null?[args.elementId]:[])
+   const ids=rawIds.map(Number).filter(id=>get(D,id))
    if(!ids.length)return {ok:false,error:'Ningún ID válido para eliminar.'}
    const impacted=D.items.filter(e=>ids.includes(e.id)||ids.includes(e.host))
    if(impacted.some(e=>e.pin||e.k==='ifcRef'))return {ok:false,error:'La selección contiene elementos fijados o vinculados.'}
@@ -1482,12 +1548,12 @@ export async function runAgentLoop({prompt,config={},ctx,onStep,userImages=[],hi
 
  const trace=[]
  const messages=[]
- // Include compact recent conversation history (last 4 messages) for multi-turn follow-ups!
- for(const h of (Array.isArray(history)?history.slice(-4):[])){
-  if(h?.role==='user'&&h.text)messages.push({role:'user',text:String(h.text).slice(0,240)})
+ // Include clean compact recent conversation history (last 2 exchanges) WITHOUT fake "[Herramientas ejecutadas:]" prefixes!
+ for(const h of (Array.isArray(history)?history.slice(-2):[])){
+  if(h?.role==='user'&&h.text)messages.push({role:'user',text:String(h.text).slice(0,220)})
   else if(h?.role==='assistant'&&h.text){
-   const used=Array.isArray(h.tools)&&h.tools.length?`[Herramientas ejecutadas: ${h.tools.join(', ')}] `:''
-   messages.push({role:'assistant',text:(used+String(h.text)).slice(0,240)})
+   const cleanHist=String(h.text).replace(/\[Herramientas ejecutadas:[^\]]*\]\s*/g,'').slice(0,200)
+   if(cleanHist)messages.push({role:'assistant',text:cleanHist})
   }
  }
  const attachedImgs=Array.isArray(userImages)?userImages.filter(u=>typeof u==='string'&&u.startsWith('data:image/')):[]
@@ -1532,10 +1598,12 @@ export async function runAgentLoop({prompt,config={},ctx,onStep,userImages=[],hi
     messages.length=0;messages.push(curUser)
     continue
    }
-   if(turn===0&&!phantomRetried&&provider==='ollama'&&/\b(he resaltado|he marcado|he activado|he cambiado|he iniciado el recorrido|he tomado el control|he creado|he colocado|he movido|he eliminado|te he llevado|he enfocado|he calculado|he aislado|he bloqueado|he deshecho|he construido)\b/i.test(llm.text||'')){
+   const looksLikeActionPrompt=!/^(hola|buenas|gracias|ok|vale|perfecto|adios)\b/i.test(prompt.trim())&&!ctx.questionOnly&&/\b(crea|a[ñn]ade|agrega|pon|coloca|saca|dibuja|construye|dise[ñn]a|mueve|desplaza|sube|baja|cambia|modifica|borra|quita|elimina|empotra|conecta|activa|desactiva|genera|abre|marca|se[ñn]ala|enfoca|ll[eé]vame|renumera|a[ií]sla|restablece)\b/i.test(prompt)
+   const looksPhantom=/\[Herramientas ejecutadas:|he\s+(resaltado|marcado|activado|cambiado|iniciado|tomado|creado|colocado|movido|eliminado|borrado|llevado|enfocado|calculado|aislado|bloqueado|deshecho|construido|subido|bajado|a[ñn]adido|conectado)|\b(cread[oa]|colocad[oa]|a[ñn]adid[oa]|agregad[oa]|movid[oa]|desplazad[oa]|borrad[oa]|eliminad[oa]|cambiad[oa]|modificad[oa]|subid[oa]|activad[oa]|aplicad[oa]|conectad[oa])\b/i.test(llm.text||'')
+   if(turn===0&&!phantomRetried&&provider==='ollama'&&(looksPhantom||looksLikeActionPrompt)){
     phantomRetried=true
-    messages.push({role:'assistant',text:llm.text})
-    messages.push({role:'user',text:'No has ejecutado ninguna herramienta en este turno. Llama ahora a la herramienta real (por ejemplo control_ui, start_interactive_tour, create_elements o place_element_relative) para realizar la acción.'})
+    messages.push({role:'assistant',text:llm.text||'OK'})
+    messages.push({role:'user',text:'IMPORTANTE: NO has ejecutado ninguna herramienta todavía. NO escribas "[Herramientas ejecutadas:...]" ni digas que ya lo hiciste. Llama AHORA mediante tool_calls a la herramienta real (create_elements, query_elements, modify_elements, delete_elements, assign_frame_action, control_ui, etc.) para ejecutarlo de verdad.'})
     continue
    }
    if(phantomRetried&&!trace.length)return {ok:false,reply:'No se recibió una herramienta válida. No se ha aplicado el cambio.',trace,providerUsed:provider}

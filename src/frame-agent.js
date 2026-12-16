@@ -38,11 +38,21 @@ export function frameRequest(text){
   return {name:'run_fem_analysis',args:{combo,diagram,selectedOnly:/seleccion/.test(s),selfWeight:/inclu.*peso propio/.test(s)},text}
  }
 }
-export async function executeFrame(name,args,ctx){
- const d=ctx.getDoc?.()||ctx.D,S=ctx.S
- const ids=d.items.filter(e=>frameKinds.includes(e.k)&&S.ids?.includes(e.id)).map(e=>e.id)
- if(name==='assign_frame_action'){
-  if(args.elementId==null&&ids.length!==1)throw Error('Selecciona una barra o indica su ID.')
+ export async function executeFrame(name,args,ctx){
+  const d=ctx.getDoc?.()||ctx.D,S=ctx.S
+  let ids=d.items.filter(e=>frameKinds.includes(e.k)&&S.ids?.includes(e.id)).map(e=>e.id)
+  if(name==='assign_frame_action'){
+   if(args.elementId==null){
+    const wantBeam=/\bviga\b/i.test(ctx.userPrompt||'')
+    const wantCol=/\bpilar\b/i.test(ctx.userPrompt||'')
+    const preferred=wantBeam?d.items.filter(e=>e.k==='beam'):wantCol?d.items.filter(e=>e.k==='column'):[]
+    if(preferred.length===1)args={...args,elementId:preferred[0].id}
+    else if(ids.length!==1){
+     const allFrames=d.items.filter(e=>frameKinds.includes(e.k))
+     if(allFrames.length===1)args={...args,elementId:allFrames[0].id}
+     else throw Error('Selecciona una barra o indica su ID.')
+    }
+   }
   if(args.kind!=='line'&&!['A','B'].includes(args.end))throw Error('Falta el extremo A o B.')
   if(args.kind!=='support'&&!args.case)throw Error('Falta el caso de carga.')
   if(args.kind==='support'&&!args.support)throw Error('Falta el tipo de apoyo.')

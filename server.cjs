@@ -378,17 +378,24 @@ Excel de proyecto requiere export_delivery_xlsx y la trazabilidad de precios req
    return allTools.filter(t=>['audit_mep_and_autoroute','size_mep_network','add_mep_branch_3d','report_mep_networks'].includes(t.name))
   }
 
-  if(!hasImgs&&(/\b(borra|quita|elimina|limpia|vacia)\b.*\b(toda\s+la\s+casa|la\s+casa|todo\s+el\s+proyecto|el\s+proyecto|todo\s+el\s+modelo|todo)\b/.test(singleLow)||/\b(proyecto\s+vacio|empieza\s+de(sde)?\s+cero|lienzo\s+vacio)\b/.test(singleLow))){
+  if(!hasImgs&&!/\b(deja|excepto|menos|solo)\b/.test(singleLow)&&(/\b(borra|quita|elimina|limpia|vacia)\s+(toda\s+la\s+casa|la\s+casa|todo\s+el\s+proyecto|el\s+proyecto|todo\s+el\s+modelo|todo)\b/.test(singleLow)||/\b(proyecto\s+vacio|empieza\s+de(sde)?\s+cero|lienzo\s+vacio)\b/.test(singleLow))){
    return allTools.filter(t=>['clear_project_canvas','create_elements'].includes(t.name))
   }
   if(!hasImgs&&/\b(quita|quitar|elimina|eliminar|borra|borrar|suprime|suprimir|remueve)\b/.test(singleLow)&&!/aislamiento|caja de seccion|recorrido|tour/.test(singleLow)){
-   return allTools.filter(t=>['query_elements','delete_elements','clear_project_canvas'].includes(t.name))
+   return allTools.filter(t=>['query_elements','delete_elements'].includes(t.name))
   }
   if(!hasImgs&&/\b(crea|disena|genera|haz|construye|dibuja|modela|saca)\b.*\b(casa|chalet|edificio|bloque|vivienda|piso|anteproyecto)\b/.test(singleLow)&&!/borra|quita|elimina/.test(singleLow)){
    return allTools.filter(t=>['create_building_floorplan_3d','coordinate_bim_project','build_parametric_room_or_zone'].includes(t.name))
   }
   if(!hasImgs&&/\b(muestra|aisla|ver|ensena|visualiza)\b.*\b(solo\s+)?(las\s+)?(instalaciones|mep|tuberias|conductos)\b/.test(singleLow)){
    return allTools.filter(t=>['show_reconstructed_network','control_section_and_visibility','switch_view_and_select'].includes(t.name))
+  }
+
+  if(!hasImgs&&/\b(saca|pon|crea|anade|agrega|dibuja|haz|coloca|conecta)\b.*\b(muro|pilar|viga|puerta|ventana|escalera|cubierta|tejado|suelo|forjado|tuberia|conducto|mesa|sofa|barandilla|piscina|arbol|jardinera)\b/.test(singleLow)&&!/donde esta|boton|como se/.test(singleLow)){
+   return allTools.filter(t=>['create_elements','query_elements'].includes(t.name))
+  }
+  if(!hasImgs&&/\b(sube|baja|mueve|desplaza|cambia|modifica|ajusta|edita|gira|rota)\b/.test(singleLow)&&!/donde esta|boton|como se|todos los|todas las|tema/.test(singleLow)){
+   return allTools.filter(t=>['query_elements','modify_elements'].includes(t.name))
   }
 
   // Focused fast-path 1: UI button locator & tab opener without coordinates -> ONLY control_ui + start_interactive_tour

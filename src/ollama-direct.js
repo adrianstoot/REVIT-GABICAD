@@ -97,7 +97,7 @@ export function selectCompactTools(allTools,msgs,plannedTool){
  if(!hasImgs&&/\b(conectores mep|enruta|autoruteo|trazado mep|predimensiona la red|comprueba el trazado)\b/.test(singleLow)){
   return allTools.filter(t=>['audit_mep_and_autoroute','size_mep_network','add_mep_branch_3d','report_mep_networks'].includes(t.name))
  }
- if(!hasImgs&&(/\b(borra|quita|elimina|limpia|vacia)\b.*\b(toda\s+la\s+casa|la\s+casa|todo\s+el\s+proyecto|el\s+proyecto|todo\s+el\s+modelo|todo)\b/.test(singleLow)||/\b(proyecto\s+vacio|empieza\s+de(sde)?\s+cero|lienzo\s+vacio)\b/.test(singleLow))){
+ if(!hasImgs&&!/\b(deja|excepto|menos|solo)\b/.test(singleLow)&&(/\b(borra|quita|elimina|limpia|vacia)\s+(toda\s+la\s+casa|la\s+casa|todo\s+el\s+proyecto|el\s+proyecto|todo\s+el\s+modelo|todo)\b/.test(singleLow)||/\b(proyecto\s+vacio|empieza\s+de(sde)?\s+cero|lienzo\s+vacio)\b/.test(singleLow))){
   return allTools.filter(t=>['clear_project_canvas','create_elements'].includes(t.name))
  }
  if(!hasImgs&&/\b(renumera|bloquea todos|desbloquea todos|bloquea los|desbloquea los|asigna.*fase|clasifica.*omniclass|gubimclass|copia.*al nivel|duplica.*al nivel|desplaza todos)\b/.test(singleLow)||(!hasImgs&&/\b(cambia|sube|pon|abre)\b/.test(singleLow)&&/\b(todos los|todas las)\b/.test(singleLow))){
@@ -134,10 +134,13 @@ export function selectCompactTools(allTools,msgs,plannedTool){
   return allTools.filter(t=>['create_sheet_and_place_views','list_sheets'].includes(t.name))
  }
  if(!hasImgs&&/\b(quita|quitar|elimina|eliminar|borra|borrar|suprime|suprimir|remueve)\b/.test(singleLow)&&!/aislamiento|caja de seccion|recorrido|tour/.test(singleLow)){
-  return allTools.filter(t=>['query_elements','delete_elements','clear_project_canvas'].includes(t.name))
+  return allTools.filter(t=>['query_elements','delete_elements'].includes(t.name))
  }
- if(!hasImgs&&(/\b(saca|pon|crea|anade|dibuja|haz|coloca)\b.*\b(muro|pilar|viga|puerta|ventana|escalera|cubierta|tejado|suelo|forjado)\b/.test(singleLow)&&!/donde esta|boton|como se/.test(singleLow))){
+ if(!hasImgs&&/\b(saca|pon|crea|anade|agrega|dibuja|haz|coloca|conecta)\b.*\b(muro|pilar|viga|puerta|ventana|escalera|cubierta|tejado|suelo|forjado|tuberia|conducto|mesa|sofa|barandilla|piscina|arbol|jardinera)\b/.test(singleLow)&&!/donde esta|boton|como se/.test(singleLow)){
   return allTools.filter(t=>['create_elements','query_elements'].includes(t.name))
+ }
+ if(!hasImgs&&/\b(sube|baja|mueve|desplaza|cambia|modifica|ajusta|edita|gira|rota)\b/.test(singleLow)&&!/donde esta|boton|como se|todos los|todas las|tema/.test(singleLow)){
+  return allTools.filter(t=>['query_elements','modify_elements'].includes(t.name))
  }
  const hasCoords=/\[\s*-?\d|\bx\s*=|\bz\s*=|\d+\s*(m|metros|cm|mm|grados|°)/.test(singleLow)
  if(!hasImgs&&!hasCoords&&(/^(quiero\s+(medir|acotar|poner|anadir|crear|dibujar|hacer)\b|medir|acotar|donde esta el boton|ensename donde esta|abre la pestana)/.test(cleanGreet))){
