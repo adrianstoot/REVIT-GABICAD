@@ -21,28 +21,31 @@ import {detectOllamaBackend,chatOllamaDirect} from './ollama-direct.js'
 // 0. FUZZY CATEGORY / VISUAL APPEARANCE ALIASES (SPANISH + ENGLISH + MEP)
 // ============================================================================
 const CATEGORY_ALIASES=[
- [/tapa|amarill|luminari|panel\s*led|foco|l[aá]mpara|\bluz\b|\bluces\b|\blight\b/i,['light']],
- [/rejilla|difusor|aire\s*acond|terminal.*aire|boca.*aire|\bair\b/i,['air']],
- [/conducto|ducto|\bduct\b/i,['duct']],
- [/tuber[ií]a|tubo|ca[ñn]er|\bpipe\b/i,['pipe']],
- [/rociador|\bsprinkler\b/i,['sprinkler']],
- [/climatiz|\buta\b|m[aá]quina|\bmachine\b/i,['machine']],
- [/cuadro|el[eé]ctric|\bpanel\b/i,['panel']],
- [/bandeja|\btray\b/i,['tray']],
- [/\bcable\b/i,['cable']],
- [/muro\s*cortina|cristaler|acristal|\bglass\b/i,['glass']],
- [/muro|pared|tabique|\bwall\b/i,['wall']],
- [/puerta|port[oó]n|\bdoor\b/i,['door']],
- [/ventana|lucernario|\bwindow\b/i,['window']],
- [/pilar|columna|\bcolumn\b/i,['column']],
- [/viga|dintel|cercha|\bbeam\b/i,['beam','truss']],
+ [/tapa|amarill|luminari|panel\s*led|foco|l[aá]mpara|\bluz\b|\bluces\b|\blights?\b/i,['light']],
+ [/rejilla|difusor|aire\s*acond|terminal.*aire|boca.*aire|\bairs?\b/i,['air']],
+ [/conducto|ducto|\bducts?\b/i,['duct']],
+ [/tuber[ií]a|tubo|ca[ñn]er|\bpipes?\b/i,['pipe']],
+ [/rociador|\bsprinklers?\b/i,['sprinkler']],
+ [/climatiz|\buta\b|m[aá]quina|\bmachines?\b/i,['machine']],
+ [/cuadro|el[eé]ctric|\bpanels?\b/i,['panel']],
+ [/bandeja|\btrays?\b/i,['tray']],
+ [/\bcables?\b/i,['cable']],
+ [/muro\s*cortina|cristaler|acristal|\bglass(?:es)?\b|curtain/i,['glass']],
+ [/ventana|ventanal|lucernario|\bwindows?\b/i,['window','glass']],
+ [/muro|pared|tabique|\bwalls?\b/i,['wall']],
+ [/puerta|port[oó]n|\bdoors?\b/i,['door']],
+ [/pilar|columna|\bcolumns?\b/i,['column']],
+ [/viga|dintel|cercha|\bbeams?\b|\btruss/i,['beam','truss']],
  [/escalera|\bstairs?\b/i,['stairs']],
- [/cubierta|tejado|\broof\b/i,['roof']],
- [/suelo|forjado|losa|solera|\bfloor\b/i,['floor']],
- [/mesa|\btable\b/i,['table']],
- [/sof[aá]|\bsofa\b/i,['sofa']],
- [/barandilla|pretil|\brail\b/i,['rail']],
- [/piscina|agua|embalse|tanque|\bpool\b/i,['pool']],
+ [/cubierta|tejado|\broofs?\b/i,['roof']],
+ [/suelo|forjado|losa|solera|\bfloors?\b/i,['floor']],
+ [/mesa|\btables?\b/i,['table']],
+ [/sof[aá]|\bsofas?\b/i,['sofa']],
+ [/barandilla|pretil|\brails?\b/i,['rail']],
+ [/piscina|agua|embalse|tanque|\bpools?\b/i,['pool']],
+ [/[aá]rbol|\btrees?\b/i,['tree']],
+ [/planta|vegetaci|jardinera|\bplants?\b/i,['plant']],
+ [/habitaci|\brooms?\b/i,['room']],
  [/mep|instalac/i,['duct','pipe','cable','tray','light','air','machine','sprinkler','panel','fitduct','ductaccessory','fitting','pipeaccessory']]
 ]
 
@@ -448,8 +451,8 @@ export async function executeBIMTool(name,args={},ctx){
  const D=ctx.getDoc?.()||ctx.D
  const {S,transact,choose,refresh,switchView,toast,run,world,saveBlob}=ctx
  try{
-  if(args.newProject&&ctx.permitReset===false)return {ok:false,error:'Crear otro proyecto requiere una solicitud explícita.'}
-  if(ctx.questionOnly&&!/^(get_|query_|search_|list_|audit_|inspect_|measure_|check_|find_|read_|capture_|count_|report_|validate_|calculate_|generate_construction_schedule|run_clash_detection_bvh|start_interactive_tour|control_ui|switch_view_and_select|focus_element|control_section_and_visibility)/.test(name)){
+  if(args.newProject&&ctx.permitReset===false&&D.items.length>0)return {ok:false,error:'Crear otro proyecto requiere una solicitud explícita.'}
+  if(ctx.questionOnly&&!/^(get_|query_|search_|list_|audit_|inspect_|measure_|check_|find_|read_|capture_|count_|report_|validate_|calculate_|generate_construction_schedule|run_clash_detection_bvh|start_interactive_tour|control_ui|switch_view_and_select|focus_element|control_section_and_visibility|show_reconstructed_network)/.test(name)){
    if(!(name==='manage_levels_and_rooms'&&args.op==='audit_rooms')&&!(name==='manage_issues_and_revisions'&&args.op==='list_issues'))
     return {ok:false,error:'Consulta de solo lectura.'}
   }
@@ -548,6 +551,7 @@ export async function executeBIMTool(name,args={},ctx){
    const specs=Array.isArray(args.elements)?args.elements:[]
    if(!specs.length)return {ok:false,error:'Debes proporcionar al menos un elemento en elements[].'}
    const created=[]
+   const wasEmpty=D.items.length===0
    const ok=transact(()=>{
     for(const raw of specs){
      const sp={
@@ -617,6 +621,7 @@ export async function executeBIMTool(name,args={},ctx){
    },'[IA] '+(args.label||`Crear ${specs.length} elemento(s)`))
    if(!ok)return {ok:false,error:'La validación BIM rechazó uno o más elementos. Revisa coordenadas, anfitriones y medidas.'}
    choose(created.map(c=>c.id),false)
+   if(wasEmpty){world?.rebuild?.(D,S);world?.fit?.();refresh?.()}
    return {ok:true,createdIds:created.map(c=>c.id),created}
   }
 
@@ -760,7 +765,8 @@ export async function executeBIMTool(name,args={},ctx){
    if(!ids.length)return {ok:false,error:'Ningún ID válido para eliminar.'}
    const impacted=D.items.filter(e=>ids.includes(e.id)||ids.includes(e.host))
    if(impacted.some(e=>e.pin||e.k==='ifcRef'))return {ok:false,error:'La selección contiene elementos fijados o vinculados.'}
-   if(impacted.length>10&&ctx.config?.confirmMassDelete!==false&&!ctx.confirmDelete?.(impacted.length)){
+   const explicitBulk=/\b(tod[oa]s?|todas las|todos los|completa|entera)\b/i.test(ctx.userPrompt||'')
+   if(impacted.length>10&&!explicitBulk&&ctx.config?.confirmMassDelete!==false&&!ctx.confirmDelete?.(impacted.length)){
     return {ok:false,needsConfirmation:true,error:`Borrado masivo bloqueado por seguridad (${ids.length} elementos). Solicita confirmación explícita del usuario.`}
    }
    const ok=transact(()=>{

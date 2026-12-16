@@ -124,8 +124,11 @@ export function selectCompactTools(allTools,msgs,plannedTool){
  if(!hasImgs&&/\b(estacion\s+(ferroviaria|de\s+tren|intermodal|de\s+metro)|terminal\s+de\s+pasajeros)\b/.test(singleLow)){
   return allTools.filter(t=>['create_station_or_terminal_3d','clear_project_canvas'].includes(t.name))
  }
- if(!hasImgs&&/\b(crea|disena|genera)\b.*\b(edificio|bloque|vivienda|anteproyecto)\b.*\b(nuev[ao]|plantas|completo)\b/.test(singleLow)){
-  return allTools.filter(t=>['create_building_floorplan_3d','coordinate_bim_project'].includes(t.name))
+ if(!hasImgs&&/\b(crea|disena|genera|haz|construye|dibuja|modela|saca)\b.*\b(casa|chalet|edificio|bloque|vivienda|piso|anteproyecto)\b/.test(singleLow)&&!/borra|quita|elimina/.test(singleLow)){
+  return allTools.filter(t=>['create_building_floorplan_3d','coordinate_bim_project','build_parametric_room_or_zone'].includes(t.name))
+ }
+ if(!hasImgs&&/\b(muestra|aisla|ver|ensena|visualiza)\b.*\b(solo\s+)?(las\s+)?(instalaciones|mep|tuberias|conductos)\b/.test(singleLow)){
+  return allTools.filter(t=>['show_reconstructed_network','control_section_and_visibility','switch_view_and_select'].includes(t.name))
  }
  if(!hasImgs&&/\b(plano\s+[a-z]?\d+|crea\s+el\s+plano|genera\s+el\s+plano)\b/.test(singleLow)){
   return allTools.filter(t=>['create_sheet_and_place_views','list_sheets'].includes(t.name))

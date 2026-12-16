@@ -384,6 +384,12 @@ Excel de proyecto requiere export_delivery_xlsx y la trazabilidad de precios req
   if(!hasImgs&&/\b(quita|quitar|elimina|eliminar|borra|borrar|suprime|suprimir|remueve)\b/.test(singleLow)&&!/aislamiento|caja de seccion|recorrido|tour/.test(singleLow)){
    return allTools.filter(t=>['query_elements','delete_elements','clear_project_canvas'].includes(t.name))
   }
+  if(!hasImgs&&/\b(crea|disena|genera|haz|construye|dibuja|modela|saca)\b.*\b(casa|chalet|edificio|bloque|vivienda|piso|anteproyecto)\b/.test(singleLow)&&!/borra|quita|elimina/.test(singleLow)){
+   return allTools.filter(t=>['create_building_floorplan_3d','coordinate_bim_project','build_parametric_room_or_zone'].includes(t.name))
+  }
+  if(!hasImgs&&/\b(muestra|aisla|ver|ensena|visualiza)\b.*\b(solo\s+)?(las\s+)?(instalaciones|mep|tuberias|conductos)\b/.test(singleLow)){
+   return allTools.filter(t=>['show_reconstructed_network','control_section_and_visibility','switch_view_and_select'].includes(t.name))
+  }
 
   // Focused fast-path 1: UI button locator & tab opener without coordinates -> ONLY control_ui + start_interactive_tour
   const hasCoords=/\[\s*-?\d|\bx\s*=|\bz\s*=|\d+\s*(m|metros|cm|mm|grados|°)/.test(singleLow)

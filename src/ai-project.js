@@ -175,11 +175,16 @@ export async function executeProject(name,args,ctx,execute){
  }
  if(name==='show_reconstructed_network'){
   const diagram={...current,items:current.items.map(diagramElement)}
-  const elements=diagram.items.filter(e=>e.surveyColour&&['pipe','fitting'].includes(e.k))
-  if(!elements.length)throw Error('El documento no contiene redes digitalizadas.')
+  let elements=diagram.items.filter(e=>e.surveyColour&&['pipe','fitting'].includes(e.k))
+  const reconstructed=elements.length>0
+  if(!reconstructed){
+   const mepKs=new Set(['duct','pipe','cable','tray','light','air','machine','sprinkler','panel','fitduct','ductaccessory','fitting','pipeaccessory'])
+   elements=current.items.filter(e=>mepKs.has(e.k))
+  }
+  if(!elements.length)throw Error('El modelo actual no contiene instalaciones MEP.')
   const joints=elements.filter(e=>e.routePorts),ids=new Set(elements.map(e=>e.id)),con=connections(diagram)
   ctx.switchView('mep');ctx.S.isolate=[...ids];ctx.S.hidden=[];ctx.S.cats=[];ctx.S.style='Realista';ctx.refresh?.();ctx.run?.('fit')
-  return {ok:true,isolated:elements.length,joints:joints.length,pipes:elements.length-joints.length,ports:joints.reduce((s,j)=>s+j.routePorts.filter(p=>con.edges.get(j.id)?.has(p.id)).length,0),open:con.unconnected.filter(p=>ids.has(p.id)).length}
+  return {ok:true,reconstructed,isolated:elements.length,joints:joints.length,pipes:elements.length-joints.length,ports:joints.reduce((s,j)=>s+j.routePorts.filter(p=>con.edges.get(j.id)?.has(p.id)).length,0),open:con.unconnected.filter(p=>ids.has(p.id)).length}
  }
  if(name==='inspect_project_links')return projectReport(current)
  const intent=projectIntent(ctx.userPrompt)
@@ -249,7 +254,7 @@ export async function executeProject(name,args,ctx,execute){
 }
 export function projectSummary(r){
  if(r.placed)return r.placed+' elementos a cota de eje '+r.axis+' m · DN '+Math.round(r.diameter*1000)+' · '+r.open+' extremos abiertos. Faltan las pendientes y la validación del sistema.'
- if(r.isolated)return '**Vista esquemática MEP · alturas sin confirmar** · '+r.pipes+' tubos, '+r.joints+' uniones y '+r.ports+' puertos enlazados. Quedan '+r.open+' extremos abiertos. Los diámetros y las alturas están pendientes de verificación. Usa Restablecer para volver al modelo.'
+ if(r.isolated)return r.reconstructed===false?`**Instalaciones MEP aisladas en vista 3D:** ${r.isolated} elementos visibles (tuberías, conductos, difusores, luminarias y equipos). Escribe «Restablece toda la visibilidad» para volver al edificio completo.`:'**Vista esquemática MEP · alturas sin confirmar** · '+r.pipes+' tubos, '+r.joints+' uniones y '+r.ports+' puertos enlazados. Quedan '+r.open+' extremos abiertos. Los diámetros y las alturas están pendientes de verificación. Usa Restablecer para volver al modelo.'
  return [
   r.phases?'**Anteproyecto · '+r.kind+'**'+(r.dimensions?' · '+r.dimensions:''):'**Auditoría del modelo activo**',
   r.unique+' GUID únicos · '+r.linked+'/'+r.elements+' elementos con parámetros vinculados.',
