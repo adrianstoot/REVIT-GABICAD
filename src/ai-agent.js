@@ -507,14 +507,15 @@ export async function executeBIMTool(name,args={},ctx){
   }
 
   if(name==='query_elements'){
-   const wantAllPrompt=/\b(tod[oa]s?|todas las|todos los)\b/i.test(ctx.userPrompt||'')
-   const lim=Math.max(1,Math.min(60,Number(args.limit)||(wantAllPrompt?60:15)))
+   const up=String(ctx.userPrompt||'')
+   const bulkIntent=/\b(tod[oa]s?|borra|quita|elimina|oculta)\b.*\b(las|los|ventan|puert|mur|pil|arb|cristal|luminar|conduct|tuber)/i.test(up)
+   const lim=bulkIntent?60:Math.max(1,Math.min(60,Number(args.limit)||15))
    const rawCat=String(args.category||'').trim()
    const selOnly=/^(selected|seleccionad)/i.test(rawCat)
    let allowedKs=rawCat&&!selOnly?resolveCategoryAlias(rawCat):null
    const rawSearch=String(args.search||args.type||args.name||(!selOnly&&rawCat&&!allowedKs?rawCat:'')).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
    let searchTokens=rawSearch?rawSearch.replace(/[\[\](),;:]+/g,' ').split(/\s+/).filter(w=>w.length>1&&!/^-?\d+(\.\d+)?$/.test(w)):[]
-   const windowBulkIntent=Boolean(ctx.userPrompt&&/\b(borra|quita|elimina|oculta|cambia|mueve)\b.*\bventan/i.test(ctx.userPrompt))
+   const windowBulkIntent=Boolean(up&&/\b(borra|quita|elimina|oculta|cambia|mueve)\b.*\bventan/i.test(up))
    const queryIsWindow=Boolean((allowedKs&&allowedKs.includes('window'))||searchTokens.some(t=>/^ventan|^window/.test(t)))
    if(windowBulkIntent&&queryIsWindow){
     allowedKs=['window','glass']

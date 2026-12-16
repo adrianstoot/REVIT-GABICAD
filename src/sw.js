@@ -5,5 +5,5 @@ self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=
 self.addEventListener('fetch',event=>{
  const request=event.request,u=new URL(request.url)
  if(request.method!=='GET'||u.origin!==location.origin||!names.some(n=>new URL(n,self.registration.scope).pathname===u.pathname))return
- event.respondWith(fetch(request).catch(()=>caches.open(key).then(cache=>cache.match(request,{ignoreSearch:true}))))
+ event.respondWith(fetch(request,{cache:'no-cache'}).catch(()=>caches.open(key).then(cache=>cache.match(request,{ignoreSearch:true}))))
 })

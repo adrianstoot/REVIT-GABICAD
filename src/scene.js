@@ -454,15 +454,18 @@ function part(d,e,S){
  }
  }else box((a+u)/2,h/2,(b+v)/2,u-a,h,v-b,c,pieces.length===1)
  }
-  if(pieces.length!==1)for(let y of [0,h])for(let s of [-1,1]){
+  if(pieces.length!==1){
+   const ys=k==='roof'&&h>.16?[0]:[0,h]
+   for(let y of ys)for(let s of [-1,1]){
     line([-x,y,s*z],[x,y,s*z]);line([s*x,y,-z],[s*x,y,z])
+   }
   }
   if(k==='roof'&&h>.16){
    for(let [a,b,u,v] of pieces){
     a=Math.max(a,-x+.12);u=Math.min(u,x-.12);b=Math.max(b,-z+.12);v=Math.min(v,z-.12)
     box((a+u)/2,h+.016,(b+v)/2,u-a,.032,v-b,'#aaa9a4',false)
    }
-   const miterFrame=(ox,oz,ix,iz,y0,y1,hex)=>{
+   const miterFrame=(ox,oz,ix,iz,y0,y1,hex,drawBottomOuter=true)=>{
     const ct=new T.Color(hex)
     const qf=(p0,p1,p2,p3)=>{
      const e1=V(p1[0]-p0[0],p1[1]-p0[1],p1[2]-p0[2]),e2=V(p2[0]-p0[0],p2[1]-p0[1],p2[2]-p0[2])
@@ -479,14 +482,15 @@ function part(d,e,S){
      qf(ib1,it1,it0,ib0) // inner wall
      qf(ot0,it0,it1,ot1) // top mitered face
      qf(ib0,ob0,ob1,ib1) // bottom mitered face
-     line(ob0,ob1);line(ot0,ot1);line(ob0,ot0)
+     if(drawBottomOuter)line(ob0,ob1)
+     line(ot0,ot1);line(ob0,ot0)
      line(ib0,ib1);line(it0,it1);line(ib0,it0)
     }
    }
-   // Continuous 45-degree mitered parapet wall + overhanging metal coping (zero corner overlap / zero butt seams!)
+   // Continuous 45-degree mitered parapet wall (seamless flush join with fascia below) + overhanging metal coping!
    const parW=.134,copW=.158,copOver=.012
-   miterFrame(x,z,Math.max(.05,x-parW),Math.max(.05,z-parW),h,h+.19,c)
-   miterFrame(x+copOver,z+copOver,Math.max(.05,x+copOver-copW),Math.max(.05,z+copOver-copW),h+.19,h+.212,steel)
+   miterFrame(x,z,Math.max(.05,x-parW),Math.max(.05,z-parW),h,h+.19,c,false)
+   miterFrame(x+copOver,z+copOver,Math.max(.05,x+copOver-copW),Math.max(.05,z+copOver-copW),h+.19,h+.212,steel,true)
    for(let i=-x+.92;i<x-.14;i+=Math.max(.93,L/64))for(let [a,b,u,v] of pieces)if(i>=a&&i<u)line([i,h+.035,Math.max(-z+.14,b)],[i,h+.035,Math.min(z-.14,v)],'#969793')
   }
   if(k==='floor'&&e.mat==='Arena'){
