@@ -507,15 +507,19 @@ export async function executeBIMTool(name,args={},ctx){
   }
 
   if(name==='query_elements'){
-   const lim=Math.max(1,Math.min(60,Number(args.limit)||15))
+   const wantAllPrompt=/\b(tod[oa]s?|todas las|todos los)\b/i.test(ctx.userPrompt||'')
+   const lim=Math.max(1,Math.min(60,Number(args.limit)||(wantAllPrompt?60:15)))
    const rawCat=String(args.category||'').trim()
    const selOnly=/^(selected|seleccionad)/i.test(rawCat)
    let allowedKs=rawCat&&!selOnly?resolveCategoryAlias(rawCat):null
-   if(ctx.userPrompt&&allowedKs&&allowedKs.includes('window')&&!allowedKs.includes('glass')&&/\b(borra|quita|elimina|oculta|cambia|mueve)\b.*\bventan/i.test(ctx.userPrompt)){
-    allowedKs=[...allowedKs,'glass']
-   }
    const rawSearch=String(args.search||args.type||args.name||(!selOnly&&rawCat&&!allowedKs?rawCat:'')).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
-   const searchTokens=rawSearch?rawSearch.replace(/[\[\](),;:]+/g,' ').split(/\s+/).filter(w=>w.length>1&&!/^-?\d+(\.\d+)?$/.test(w)):[]
+   let searchTokens=rawSearch?rawSearch.replace(/[\[\](),;:]+/g,' ').split(/\s+/).filter(w=>w.length>1&&!/^-?\d+(\.\d+)?$/.test(w)):[]
+   const windowBulkIntent=Boolean(ctx.userPrompt&&/\b(borra|quita|elimina|oculta|cambia|mueve)\b.*\bventan/i.test(ctx.userPrompt))
+   const queryIsWindow=Boolean((allowedKs&&allowedKs.includes('window'))||searchTokens.some(t=>/^ventan|^window/.test(t)))
+   if(windowBulkIntent&&queryIsWindow){
+    allowedKs=['window','glass']
+    searchTokens=searchTokens.filter(t=>!/^ventan|^window/.test(t))
+   }
    let list=D.items.filter(e=>{
     if(selOnly&&!S.ids.includes(e.id))return false
     if(allowedKs&&!allowedKs.includes(e.k))return false

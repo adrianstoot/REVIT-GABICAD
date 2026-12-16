@@ -462,12 +462,31 @@ function part(d,e,S){
     a=Math.max(a,-x+.12);u=Math.min(u,x-.12);b=Math.max(b,-z+.12);v=Math.min(v,z-.12)
     box((a+u)/2,h+.016,(b+v)/2,u-a,.032,v-b,'#aaa9a4',false)
    }
-   for(let s of [-1,1]){
-    box(0,h+.095,s*(z-.067),L,.19,.134,c)
-    box(s*(x-.067),h+.095,0,.134,.19,w-.268,c)
-    box(0,h+.2,s*(z-.067),L+.024,.022,.158,steel)
-    box(s*(x-.067),h+.2,0,.158,.022,w-.28,steel)
+   const miterFrame=(ox,oz,ix,iz,y0,y1,hex)=>{
+    const ct=new T.Color(hex)
+    const qf=(p0,p1,p2,p3)=>{
+     const e1=V(p1[0]-p0[0],p1[1]-p0[1],p1[2]-p0[2]),e2=V(p2[0]-p0[0],p2[1]-p0[1],p2[2]-p0[2])
+     const nm=e1.cross(e2).normalize()
+     for(const pt of [p0,p1,p2,p0,p2,p3]){flat.push(...pt);norm.push(nm.x,nm.y,nm.z);col.push(ct.r,ct.g,ct.b)}
+    }
+    const O=[[-ox,-oz],[ox,-oz],[ox,oz],[-ox,oz]]
+    const I=[[-ix,-iz],[ix,-iz],[ix,iz],[-ix,iz]]
+    for(let i=0;i<4;i++){
+     const j=(i+1)%4
+     const ob0=[O[i][0],y0,O[i][1]],ob1=[O[j][0],y0,O[j][1]],ot0=[O[i][0],y1,O[i][1]],ot1=[O[j][0],y1,O[j][1]]
+     const ib0=[I[i][0],y0,I[i][1]],ib1=[I[j][0],y0,I[j][1]],it0=[I[i][0],y1,I[i][1]],it1=[I[j][0],y1,I[j][1]]
+     qf(ob0,ot0,ot1,ob1) // outer wall
+     qf(ib1,it1,it0,ib0) // inner wall
+     qf(ot0,it0,it1,ot1) // top mitered face
+     qf(ib0,ob0,ob1,ib1) // bottom mitered face
+     line(ob0,ob1);line(ot0,ot1);line(ob0,ot0)
+     line(ib0,ib1);line(it0,it1);line(ib0,it0)
+    }
    }
+   // Continuous 45-degree mitered parapet wall + overhanging metal coping (zero corner overlap / zero butt seams!)
+   const parW=.134,copW=.158,copOver=.012
+   miterFrame(x,z,Math.max(.05,x-parW),Math.max(.05,z-parW),h,h+.19,c)
+   miterFrame(x+copOver,z+copOver,Math.max(.05,x+copOver-copW),Math.max(.05,z+copOver-copW),h+.19,h+.212,steel)
    for(let i=-x+.92;i<x-.14;i+=Math.max(.93,L/64))for(let [a,b,u,v] of pieces)if(i>=a&&i<u)line([i,h+.035,Math.max(-z+.14,b)],[i,h+.035,Math.min(z-.14,v)],'#969793')
   }
   if(k==='floor'&&e.mat==='Arena'){
