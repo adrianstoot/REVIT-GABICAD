@@ -4,13 +4,9 @@
 
 ## Cómo usar el Agente IA en formato Web (desde cualquier PC)
 
-1. **Sin instalar nada:** Abre **[https://adrianstoot.github.io/REVIT-GABICAD/](https://adrianstoot.github.io/REVIT-GABICAD/)** y pulsa el botón verde **Agente IA** arriba a la derecha. El agente funciona de inmediato en modo **Auto (92 herramientas)** 100 % en el navegador (modelado 3D, recorridos guiados, foco de cámara, presupuesto CYPE, CTE, pórticos 3D, trazado civil IFC 4.3, planos ejecutivos y MEP).
-2. **Con Ollama local en GPU (detección automática desde cualquier PC):**
-   - Instala [Ollama](https://ollama.com/) y descarga un modelo con *tool calling* (ej. `ollama pull qwen3.5:4b` o tu modelo experto `gabi-architect:4b`).
-   - Permite acceso desde el navegador a tu Ollama local (solo una vez por PC):
-     - **Windows (PowerShell/CMD):** `setx OLLAMA_ORIGINS "*"` y reinicia Ollama desde la bandeja del sistema.
-     - **macOS / Linux:** `OLLAMA_ORIGINS="*" ollama serve`
-   - Abre **[https://adrianstoot.github.io/REVIT-GABICAD/](https://adrianstoot.github.io/REVIT-GABICAD/)** → el Agente detecta automáticamente `http://127.0.0.1:11434` en tu PC y activa tu GPU (también puedes pulsar **⚙ → ⚡ Detectar Ollama local** o indicar la IP LAN de otro equipo con Ollama).
+1. Abre [GABI en GitHub Pages](https://adrianstoot.github.io/REVIT-GABICAD/) y pulsa **Agente IA**. El modo **Auto** usa las herramientas BIM y el intérprete de órdenes del navegador. Prueba «Crea una habitación de 5 x 4 metros con puerta y ventana» y «Selecciona todos los muros». Puedes deshacer la creación con Ctrl+Z.
+2. **Ollama es opcional**. Para usar un modelo local con herramientas, inicia Ollama con el modelo instalado, permite el origen `https://adrianstoot.github.io` en `OLLAMA_ORIGINS` solo si confías en ese origen y reinicia Ollama. Pulsa **⚡ Ollama** y permite el acceso a la red local si el navegador lo solicita. Para usar imágenes hace falta un modelo con visión.
+3. En el lienzo, acerca el cursor a una referencia y pulsa **Tab** para alternar entre puntos próximos. **Alt** permite colocar un punto libre. Las referencias a otra altura se proyectan al plano de trabajo y se señalan con una línea discontinua.
 
 ---
 

@@ -12,7 +12,7 @@ import {buildSteelMember3D,getPBRTexture,addTriplanarUVs} from './pbr-steel-cube
 import {diagramElement} from './ai-elevation.js'
 import {buildSweptFitting3D} from './fem-mep.js'
 import {perforatedWall} from './wall-apertures.js'
-import {localMiterOffsets} from './wall-joins.js'
+import {localMiterOffsets,computeLevelWallMiters} from './wall-joins.js'
 import {buildConceptualMass3D,buildFaceShell3D} from './massing-3d.js'
 import {getElementBRepMeta,clearBRepRegistry,buildBRepCurvedWall3D,buildBRepCompound3D,buildBRepSweptElement3D,buildBRepBooleanElement3D} from './brep-kernel.js'
 import {expandNestedFamilies,solidVisibleAtDetail} from './family-solver.js'
@@ -29,7 +29,7 @@ import {get,height,len,angle,along,project,kinds,annotation,bounds,slabPieces} f
 const V=(...a)=>new T.Vector3(...a), boxG=new T.BoxGeometry(), boxE=new T.EdgesGeometry(boxG), ball=new T.IcosahedronGeometry(1,0), tube=new T.CylinderGeometry(1,1,1,9),ellipse=new T.CylinderGeometry(.5,.5,1,48)
 const frame='#364048', steel='#61696c', pane='#668da1'
 const quad=(a,b,c,d)=>[a,b,c,d]
-function part(d,e,S){
+function part(d,e,S,miters){
  if(e.k==='ifcRef')return ifcPart(e,S,height(d,e))
  if(e.k==='cloud'){
   const grp=new T.Group()
@@ -223,8 +223,7 @@ function part(d,e,S){
    return advWall
   }
   let start=-x
-  const levelWalls3D=d.items.filter(wl=>wl.k==='wall'&&wl.l===e.l&&wl.b)
-  const miter3D=localMiterOffsets(e,levelWalls3D)
+  const miter3D=localMiterOffsets(e,[],miters?.get(e.l)?.get(e.id))
   const miterPrism=(xAL,xAR,xBL,xBR,z0,z1,y0,y1,colorHex,capStart,capEnd)=>{
    const ct=new T.Color(colorHex)
    const qFace=(p0,p1,p2,p3)=>{
@@ -734,6 +733,7 @@ export function viewport(canvas){
  scene.add(world,sky,sun,sun.target)
  let width,height,scale=1,center=V(),S,doc
  const ray=new T.Raycaster()
+ let snapItems=[],pickMeshes=[],snapMiters=new Map()
  function resize(){
   width=canvas.clientWidth;height=canvas.clientHeight
   if(width&&height)renderer.setSize(width,height,false)
@@ -745,6 +745,13 @@ export function viewport(canvas){
   world.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});world.clear()
   const source=s.view==='mep'&&d.survey?.network?d.items.map(diagramElement):d.items
   const visItems=source.filter(e=>!annotation(e.k)&&e.k!=='shaft'&&s.visible(e))
+  snapItems=visItems
+  const groups=new Map()
+  for(const w of visItems)if(w.k==='wall'&&w.b&&!w.curve&&!w.faceShell){
+   if(!groups.has(w.l))groups.set(w.l,[])
+   groups.get(w.l).push(w)
+  }
+  snapMiters=new Map([...groups].map(([l,w])=>[l,computeLevelWallMiters(w)]))
   const useInst=!s.femHeatmap&&!opts.noInstancing&&(s.instancing===true||(s.instancing!==false&&visItems.length>=250))
   const hostedWallIds=useInst?new Set(d.items.filter(e=>e.host).map(e=>e.host)):new Set()
   const instCandidates=[],regularItems=[]
@@ -753,7 +760,7 @@ export function viewport(canvas){
    else regularItems.push(e)
   }
   for(const e of regularItems){
-   const object=part(d,e,s);object.userData.override=s.visual?.(e);world.add(object)
+   const object=part(d,e,s,snapMiters);object.userData.override=s.visual?.(e);world.add(object)
   }
   const batches=instCandidates.length?buildInstancedBatches(d,instCandidates,s):[]
   for(const b of batches)world.add(b)
@@ -816,6 +823,9 @@ export function viewport(canvas){
     world.add(pin)
    }
   }
+  // Never raycast display edges, annotations or section helpers.
+  pickMeshes=[]
+  world.traverseVisible(o=>{if(o.isMesh)pickMeshes.push(o)})
  }
  function render(){
   if(!width||!height||!S)return
@@ -913,15 +923,43 @@ export function viewport(canvas){
   perfTelemetry.triangles=renderer.info.render.triangles
  }
  function screen(p,y=0){let a=V(p[0],y,p[1]).project(activeCam);return [(a.x+1)*width/2,(1-a.y)*height/2]}
+ function clipped(p,y){
+  const v=V(p[0],y,p[1])
+  return renderer.clippingPlanes.some(plane=>plane.distanceToPoint(v)<-1e-5)||Math.abs(v.project(activeCam).z)>1.00001
+ }
+ function parameter3D(a,y,b,y2,t){
+  if(!activeCam.isPerspectiveCamera)return t
+  const depth=(q,h)=>-V(q[0],h,q[1]).applyMatrix4(activeCam.matrixWorldInverse).z
+  const u=depth(a,y)*t,v=depth(b,y2)*(1-t)
+  return u/(u+v)
+ }
+ function owner(t){
+  if(t.object.userData?.isInstancedBatch)return t.object.userData.instanceIds?.[t.instanceId]
+  for(let o=t.object;o&&o!==world;o=o.parent)if(o.userData?.id)return o.userData.id
+ }
  function pick(x,y,level){
   ray.setFromCamera({x:x/width*2-1,y:1-y/height*2},activeCam)
   const v=ray.ray.intersectPlane(new T.Plane(V(0,1,0),-level),V())
-  let hits=ray.intersectObjects(world.children,true).filter(t=>t.object.isMesh&&renderer.clippingPlanes.every(p=>p.distanceToPoint(t.point)>=0))
-  const ids=[...new Set(hits.map(t=>t.object.userData?.isInstancedBatch?t.object.userData.instanceIds?.[t.instanceId]:t.object.parent?.userData?.id).filter(Boolean))]
-  return {p:v?[v.x,v.z]:[0,0],ids,hit:hits[0]?.point}
+  const hits=ray.intersectObjects(pickMeshes,false).filter(t=>renderer.clippingPlanes.every(p=>p.distanceToPoint(t.point)>=0)&&owner(t))
+  const ids=[...new Set(hits.map(owner))]
+  const vertices=[],hit=hits[0]
+  if(hit?.face){
+   const mesh=hit.object,matrix=mesh.matrixWorld.clone()
+   if(mesh.isInstancedMesh){
+    const instance=new T.Matrix4()
+    mesh.getMatrixAt(hit.instanceId,instance)
+    matrix.multiply(instance)
+   }
+   for(const i of [hit.face.a,hit.face.b,hit.face.c]){
+    const q=V().fromBufferAttribute(mesh.geometry.attributes.position,i).applyMatrix4(matrix)
+    vertices.push({id:ids[0],p:[q.x,q.z],y:q.y})
+   }
+  }
+  const p=v||hit?.point
+  return {p:p?[p.x,p.z]:[0,0],outsidePlane:!p,ids,vertices,hit:hit?.point,hitId:ids[0]}
  }
  return {
-  resize,rebuild,render,pick,screen,
+  resize,rebuild,render,pick,screen,clipped,parameter3D,get snapItems(){return snapItems},get snapMiters(){return snapMiters},
   dispose(){world.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});renderer.dispose();renderer.forceContextLoss()},
   export:fmt=>{
    if((fmt==='ifcOut'||fmt==='ifc43')&&perfTelemetry.instancedElements>0){

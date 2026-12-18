@@ -1,5 +1,6 @@
 // Interactive Canvas Manipulation (Revit 2027): Draggable Grips, Flip Controls, Witness Temporary Dimensions,
 // Live Ghost Previews, True Interactive Rotate/Mirror/Offset/Array & Status Bar Selection Filters.
+import {domain,portLevel} from './services.js'
 import {kinds,get,len,angle,along,dist,project,height,annotation} from './model.js'
 import {esc,num,dimension} from './plan.js'
 
@@ -275,20 +276,20 @@ export function renderSelectionControls(d,S,map,isPlan){
  // 2. Interactive Grips (single selection on plan, or line endpoints on 3D)
  if(S.ids.length===1&&!e.pin){
   const grip=(pt,key,shape='circle')=>{
-   const [sx,sy]=screen(pt,y)
+   const [sx,sy]=screen(pt,!isPlan&&domain(e.k)?portLevel(d,e,key==='b'?1:0):y)
    if(shape==='diamond')return `<g data-grip="${key}" pointer-events="all" cursor="grab" transform="translate(${sx} ${sy})"><polygon points="0,-6.5 6.5,0 0,6.5 -6.5,0" fill="#ffffff" stroke="#0055cc" stroke-width="2"/></g>`
    return `<circle data-grip="${key}" pointer-events="all" cursor="grab" cx="${sx}" cy="${sy}" r="5.5" fill="#ffffff" stroke="#0055cc" stroke-width="2"/>`
   }
-  if(e.poly?.length>=3&&isPlan){
+  if(e.poly?.length>=3){
    e.poly.forEach((pt,i)=>{out+=grip(pt,'poly:'+i)})
   }else if(md==='line'&&e.b){
    out+=grip(e.a,'a')+grip(e.b,'b')
-  }else if(md==='rect'&&e.b&&isPlan){
+  }else if(md==='rect'&&e.b){
    const corners=[e.a,[e.b[0],e.a[1]],e.b,[e.a[0],e.b[1]]]
    corners.forEach((pt,i)=>{out+=grip(pt,'rect:'+i)})
   }else if(md==='host'&&isPlan){
    out+=grip(e.a,'host','diamond')
-  }else if(md==='point'&&isPlan&&!annotation(e.k)){
+  }else if(md==='point'&&!annotation(e.k)){
    out+=grip(e.a,'pt','diamond')
   }
  }

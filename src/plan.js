@@ -69,6 +69,7 @@ export function plan(d,S,map,l){
  arr.sort((a,b)=>order(a)-order(b))
  const levelWalls=arr.filter(e=>e.k==='wall'&&e.b&&!e.faceShell&&!e.curve)
  const wallMiters=computeLevelWallMiters(levelWalls)
+ map.snapItems=arr;map.snapMiters=new Map([[l,wallMiters]])
  const wallClips=[]
  const mepMap=(S.colorScheme?.mode==='Conductos'||S.colorScheme?.mode==='Tuberías')?propagateMEP(d):null
  const htAlpha=Math.max(.12,Math.min(.9,(d.extraSettings?.halftone?.brightness??40)/100))

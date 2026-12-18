@@ -1,8 +1,8 @@
 // Authentic Autodesk Revit 2027 Live Object Snap (OSnap), Alignment/Extension Inference Guides,
 // Polar Angle Tracking, Live Double-Line Wall Preview & Dedicated Snaps Dialog.
-import {len,dist,project,along,kinds} from './model.js'
-import {intersectLines} from './geometry-ops.js'
-import {computeLevelWallMiters} from './wall-joins.js'
+import {dist,kinds} from './model.js'
+import {domain} from './services.js'
+import {snapIndex,parameter,crossing,mix,curveFoot} from './snap-index.js'
 import {esc,num} from './plan.js'
 
 export function defaultSnapConfig(){
@@ -37,216 +37,103 @@ const SNAP_META={
 
 function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v))}
 
-export function computeOSnap(D,S,map,rawP,point,ev,excludeIds=[]){
- const cfg=S.snapConfig||defaultSnapConfig()
- const mode=S.snap||'auto'
- const off=!cfg.enabled||mode==='off'
- const scale=Math.max(5,map?.scale||30)
- const tol=18/scale // Generous 18px Revit magnetic OSnap aperture!
- const alignTol=9/scale
+export function useSnap(out,c,point){
+ out.p=c.p.slice();out.snapY=c.y;out.snapKind=c.kind;out.snapLabel=c.label
+ out.snapShort=c.short;out.targetEl=c.el;out.snapRole=c.role
+ if(point&&dist(point,c.p)>.001)out.polarAngle=Math.round((Math.atan2(c.p[1]-point[1],c.p[0]-point[0])*180/Math.PI+360)%360*10)/10
+ return out
+}
+
+export function computeOSnap(D,S,map,rawP,point,ev,excludeIds=[],cursor={}){
+ const cfg=S.snapConfig||defaultSnapConfig(),mode=S.snap||'auto'
  const out={p:rawP.slice(),snapKind:'',snapLabel:'',snapShort:'',alignGuides:[],polarAngle:null,targetEl:null,candidates:[]}
- if(off)return out
-
- const only=k=>mode==='auto'?!!cfg[k]:(
-  (k==='end'&&mode==='snapEnd')||
-  (k==='mid'&&mode==='snapMid')||
-  (k==='inter'&&mode==='snapInter')||
-  (k==='perp'&&mode==='snapPerp')||
-  (k==='center'&&mode==='snapCenter')||
-  (k==='quad'&&mode==='snapQuad')||
-  (k==='near'&&mode==='snapNear')||
-  (k==='grid'&&mode==='snapGrid')
- )
-
- const exSet=new Set(excludeIds)
- const visibleItems=D.items.filter(e=>!exSet.has(e.id)&&(e.l===S.level||e.k==='grid')&&S.visible(e))
- const levelWalls=visibleItems.filter(e=>e.k==='wall'&&e.b)
- const wallMiters=computeLevelWallMiters(levelWalls)
-
- const candidates=[]
- const addCand=(pt,kind,el,customTol=tol)=>{
-  if(!pt||!Number.isFinite(pt[0])||!Number.isFinite(pt[1]))return
-  const d0=dist(pt,rawP)
-  if(d0<=customTol){
-   const meta=SNAP_META[kind]||{prio:5,label:kind,short:''}
-   candidates.push({p:[pt[0],pt[1]],kind,prio:meta.prio,d:d0,label:meta.label,short:meta.short,el})
+ if(!cfg.enabled||mode==='off'||ev?.altKey)return out
+ const allow=k=>mode==='auto'?!!cfg[k]:mode.toLowerCase()==='snap'+k
+ const scale=Math.max(.001,map.scale||30),level=D.levels[S.level]?.y||0
+ const screen=map.screen||((p)=>p.map(n=>n*scale))
+ const xy=Number.isFinite(cursor.x+cursor.y)?[cursor.x,cursor.y]:screen(rawP,level)
+ const ex=new Set(excludeIds),candidates=[],segs=[],tool=cursor.tool||S.tool
+ const radius=ev?.pointerType==='touch'?18:12
+ const lock=ev?.shiftKey&&point?(Math.abs(point[0]-rawP[0])>Math.abs(point[1]-rawP[1])?1:0):-1
+ const wallJoin=tool==='wall'&&S.autoJoin!==false&&!S.justify?.startsWith('Cara')
+ const service=domain(tool)
+ const activeId=cursor.hitId??cursor.ids?.[0]
+ const add=(p,y,kind,el,role='axis',pos=screen(p,y))=>{
+  if(!allow(kind)||!Number.isFinite(pos[0]+pos[1])||map.clipped?.(p,y))return
+  const d=dist(xy,pos),near=kind==='near'
+  if(d>(near&&mode==='auto'?radius*.67:radius)||lock>=0&&Math.abs(p[lock]-point[lock])>1e-6)return
+  const axis=role==='axis',meta=SNAP_META[kind]
+  const join=axis&&(wallJoin&&el.k==='wall'&&el.allowJoin!==false||
+   ['beam','truss','brace'].includes(tool)&&['column','beam','truss','brace'].includes(el.k)||
+   service&&S.connect&&service===domain(el.k))
+  const penalty=map.three&&activeId&&el.id!==activeId?3:0
+  const score=d+penalty+(near?7:meta.prio*.55)+(role==='mesh'?1:0)-(join&&el.l===S.level?6:0)
+  const label=role==='mesh'||role==='face'&&kind==='end'?'Vértice':kind==='end'&&el.b?'Punto final':meta.label
+  candidates.push({p,y,kind,el,role,d,score,label:label+(el.k==='wall'?(axis?' · Eje de muro':' · Cara de muro'):''),short:meta.short})
+ }
+ const index=mode==='snapGrid'?null:snapIndex(D,S,map,screen)
+ if(index){
+  for(const f of index.around(...xy)){
+   if(ex.has(f.el.id))continue
+   if(f.p){add(f.p,f.y,f.kind,f.el,f.role,f.xy);continue}
+   const {a,b,y,y2,A,B,el,role}=f
+   const t=clamp(parameter(xy,A,B),0,1)
+   if(dist(xy,mix(A,B,t))>radius+1)continue
+   if(allow('inter'))segs.push(f)
+   if(allow('near')){
+    // Interpolate in homogeneous coordinates under a perspective camera.
+    const u=map.parameter3D?map.parameter3D(a,y,b,y2,t):t
+    const p=f.curve?curveFoot(f,xy,p=>screen(p,y)):mix(a,b,u)
+    add(p,y+(y2-y)*u,'near',el,role)
+   }
+   if(point&&allow('perp')){
+    const u=parameter(point,a,b)
+    if(u>=0&&u<=1){
+     const p=f.curve?curveFoot(f,point,p=>p):mix(a,b,u)
+     add(p,y+(y2-y)*u,'perp',el,role)
+    }
+   }
+  }
+  for(const v of cursor.vertices||[]){
+   const el=index.elements.get(v.id)
+   if(el&&!ex.has(el.id)&&!domain(el.k)&&!el.curve)add(v.p,v.y,'end',el,'mesh')
+  }
+  for(let i=0;i<segs.length;i++)for(let j=0;j<i;j++){
+   const a=segs[i],b=segs[j]
+   if(a.el.id===b.el.id)continue
+   const c=crossing(a,b)
+   if(c)add(c.p,c.y,'inter',a.el,a.role==='axis'&&b.role==='axis'?'axis':'boundary')
   }
  }
-
- const segs=[] // Linear segments for intersections & nearest/perp
- const refPts=[] // Key anchor points for blue dashed alignment tracking guides
-
- if(mode!=='snapGrid'){
-  for(const e of visibleItems){
-   const md=kinds[e.k]?.[2]
-   const isRect=md==='rect'
-   const isLine=md==='line'||e.k==='grid'
-   if(e.b&&!isRect)segs.push(e)
-
-   // 1. Endpoints & Vertices (SE) — including wall miter corners & polygon vertices!
-   if(only('end')){
-    addCand(e.a,'end',e)
-    refPts.push(e.a)
-    if(e.b){addCand(e.b,'end',e);refPts.push(e.b)}
-    if(e.k==='wall'){
-     const m=wallMiters.get(e.id)
-     if(m){
-      for(const cp of [m.leftA,m.leftB,m.rightB,m.rightA]){
-       addCand(cp,'end',e,tol*.85)
-       refPts.push(cp)
-      }
-     }
-    }
-    if(e.poly?.length>=3){
-     for(const vp of e.poly){addCand(vp,'end',e);refPts.push(vp)}
-    }else if(isRect&&e.b){
-     const c1=[e.b[0],e.a[1]],c2=[e.a[0],e.b[1]]
-     addCand(c1,'end',e);addCand(c2,'end',e)
-     refPts.push(c1,c2)
-    }
-   }else{
-    refPts.push(e.a)
-    if(e.b)refPts.push(e.b)
-   }
-
-   // 2. Midpoints (SM) — every line, wall, beam, duct, pipe, grid, AND every polygon/rect edge!
-   if(only('mid')){
-    if(e.b&&!isRect){
-     addCand([(e.a[0]+e.b[0])/2,(e.a[1]+e.b[1])/2],'mid',e)
-    }else if(e.poly?.length>=3){
-     for(let i=0;i<e.poly.length;i++){
-      const p1=e.poly[i],p2=e.poly[(i+1)%e.poly.length]
-      addCand([(p1[0]+p2[0])/2,(p1[1]+p2[1])/2],'mid',e)
-     }
-    }else if(isRect&&e.b){
-     const mx=(e.a[0]+e.b[0])/2,mz=(e.a[1]+e.b[1])/2
-     addCand([mx,e.a[1]],'mid',e);addCand([mx,e.b[1]],'mid',e)
-     addCand([e.a[0],mz],'mid',e);addCand([e.b[0],mz],'mid',e)
-    }
-   }
-
-   // 3. Centers (SC) — columns, equipment, trees, rooms, pools, slabs, footings!
-   if(only('center')){
-    if(md==='point')addCand(e.a,'center',e)
-    else if(isRect&&e.b)addCand([(e.a[0]+e.b[0])/2,(e.a[1]+e.b[1])/2],'center',e)
-   }
-
-   // 4. Quadrants (SQ) — circular elements (trees, columns, risers, round tables)
-   if(only('quad')&&md==='point'&&e.w>0.08){
-    const r=e.w/2
-    addCand([e.a[0]+r,e.a[1]],'quad',e,tol*.8)
-    addCand([e.a[0]-r,e.a[1]],'quad',e,tol*.8)
-    addCand([e.a[0],e.a[1]+r],'quad',e,tol*.8)
-    addCand([e.a[0],e.a[1]-r],'quad',e,tol*.8)
-   }
-
-   // 5. Perpendicular (SP) — exact perpendicular foot from active drawing origin `point` onto segment!
-   if(only('perp')&&point&&e.b&&!isRect){
-    const tp=project(e,point)
-    if(tp>=-0.02&&tp<=len(e)+0.02)addCand(along(e,clamp(tp,0,len(e))),'perp',e,tol*1.15)
-   }
-
-   // 6. Nearest (SN) — closest point along any edge (lower priority than end/inter/mid/center/perp!)
-   if(only('near')&&e.b&&!isRect){
-    const tn=clamp(project(e,rawP),0,len(e))
-    addCand(along(e,tn),'near',e,mode==='snapNear'?tol*2.2:tol*.72)
-   }
-  }
-
-  // 7. Intersections (SI) — exact crossing of any two linear elements (walls, grids, beams, ducts, pipes, lines)!
-  if(only('inter')&&segs.length<=160){
-   for(let i=0;i<segs.length;i++){
-    const a=segs[i],La=len(a)
-    for(let j=i+1;j<segs.length;j++){
-     const b=segs[j],ip=intersectLines(a.a,a.b,b.a,b.b)
-     if(!ip)continue
-     const ta=project(a,ip),tb=project(b,ip)
-     if(ta>=-.1&&ta<=La+.1&&tb>=-.1&&tb<=len(b)+.1){
-      addCand(ip,'inter',a,tol*1.1)
-     }
-    }
-   }
-  }
- }
-
- // Deduplicate nearly identical snap candidates and sort:
- // Discrete point snaps (end/mid/inter/center/perp/quad) always beat continuous fallback (near).
- // Among discrete snaps, pick the closest to cursor (tie-break within 4px by Revit priority: end > mid > inter > center > perp > quad).
- const tiePx=4/scale
- candidates.sort((a,b)=>{
-  const aNear=a.kind==='near'?1:0,bNear=b.kind==='near'?1:0
-  if(aNear!==bNear)return aNear-bNear
-  if(Math.abs(a.d-b.d)<=tiePx)return a.prio-b.prio
-  return a.d-b.d
- })
- const unique=[]
+ candidates.sort((a,b)=>a.score-b.score||a.d-b.d)
+ const seen=new Set()
  for(const c of candidates){
-  if(!unique.some(u=>u.kind===c.kind&&dist(u.p,c.p)<.01))unique.push(c)
+  const key=[...c.p,c.y].map(n=>Math.round(n*1e5)).join(',')
+  if(!seen.has(key)){out.candidates.push(c);seen.add(key)}
  }
- out.candidates=unique
-
- if(unique.length){
-  const idx=Math.max(0,(S.snapCycleIdx||0)%unique.length)
-  const win=unique[idx]
-  out.p=win.p.slice()
-  out.snapKind=win.kind
-  out.snapLabel=win.label
-  out.snapShort=win.short
-  out.targetEl=win.el||null
- }else{
-  // No direct point/edge snap -> Check Blue Dashed Alignment Tracking Guides (X, Z, Virtual Intersection & Collinear Extension!)
-  let p=rawP.slice()
-  if(cfg.align&&mode==='auto'){
-   let bestX=null,bestZ=null
-   for(const rp of refPts){
-    if(point&&dist(rp,point)<.01)continue
-    const dx=Math.abs(rawP[0]-rp[0]),dz=Math.abs(rawP[1]-rp[1])
-    if(dx<alignTol&&(!bestX||dx<bestX.d))bestX={d:dx,ref:rp}
-    if(dz<alignTol&&(!bestZ||dz<bestZ.d))bestZ={d:dz,ref:rp}
-   }
-   if(bestX){p[0]=bestX.ref[0];out.alignGuides.push({from:bestX.ref,to:[p[0],p[1]],axis:'X'})}
-   if(bestZ){p[1]=bestZ.ref[1];out.alignGuides.push({from:bestZ.ref,to:[p[0],p[1]],axis:'Z'})}
-   if(bestX&&bestZ){
-    out.alignGuides[0].to=p.slice();out.alignGuides[1].to=p.slice()
-    out.snapKind='inter';out.snapLabel='Intersección de alineación'
-   }else if(bestX||bestZ){
-    out.snapKind='align';out.snapLabel='Línea de alineación'
-   }
+ if(out.candidates.length)return useSnap(out,out.candidates[(S.snapCycleIdx||0)%out.candidates.length],point)
+ const step=S.step||.1,p=rawP.slice()
+ if(allow('grid'))for(let i=0;i<2;i++)p[i]=Math.round(p[i]/step)*step
+ if(index&&mode==='auto'&&cfg.align){
+  for(let i=0;i<2;i++){
+   const ref=index.aligned(rawP,i,5/scale,ex,point)
+   if(ref&&i!==lock){p[i]=ref[i];out.alignGuides.push({from:ref,to:p,axis:i?'Z':'X'})}
   }
-  // Polar Angle Tracking & Zoom-Adaptive Listening Length Increments when drawing from `point`
-  if(point&&(cfg.polar||ev?.shiftKey)){
-   const dx=p[0]-point[0],dz=p[1]-point[1],rLen=Math.hypot(dx,dz)
-   if(rLen>.03){
-    const rawDeg=Math.atan2(dz,dx)*180/Math.PI
-    const stepDeg=ev?.shiftKey?90:45
-    const snappedDeg=Math.round(rawDeg/stepDeg)*stepDeg
-    const diffDeg=Math.abs(rawDeg-snappedDeg)
-    if(ev?.shiftKey||diffDeg<=3.8){
-     const rad=snappedDeg*Math.PI/180
-     // Apply Revit zoom-adaptive listening length increment (when not locked onto an alignment guide)
-     let effLen=rLen
-     if(!out.alignGuides.length&&cfg.grid){
-      const inc=scale>140?0.05:scale>60?0.1:scale>25?0.25:0.5
-      effLen=Math.max(inc,Math.round(rLen/inc)*inc)
-     }
-     p=[point[0]+Math.cos(rad)*effLen,point[1]+Math.sin(rad)*effLen]
-     out.polarAngle=((snappedDeg%360)+360)%360
-     if(!out.snapKind){out.snapKind='grid';out.snapLabel=out.polarAngle+'°'}
-    }
-   }
-  }else if(!out.alignGuides.length&&(only('grid')||mode==='auto')){
-   const step=S.step||0.1
-   p=p.map(n=>Math.round(n/step)*step)
-   out.snapKind='grid';out.snapLabel='Rejilla'
+ }
+ if(lock>=0)p[lock]=point[lock]
+ if(point&&lock<0&&mode==='auto'&&cfg.polar&&!out.alignGuides.length){
+  const r=dist(point,rawP),theta=Math.atan2(rawP[1]-point[1],rawP[0]-point[0])
+  const dir=Math.round(theta/(Math.PI/4))*Math.PI/4
+  if(Math.abs(theta-dir)<.06&&r>.001){
+   const length=allow('grid')?Math.round(r/step)*step:r
+   p[0]=point[0]+length*Math.cos(dir);p[1]=point[1]+length*Math.sin(dir)
   }
-  out.p=p
  }
-
- // Also compute live polar angle display whenever `point` is active
- if(point&&out.polarAngle==null){
-  const dx=out.p[0]-point[0],dz=out.p[1]-point[1]
-  if(Math.hypot(dx,dz)>.02)out.polarAngle=Math.round((((Math.atan2(dz,dx)*180/Math.PI)%360)+360)%360*10)/10
- }
+ if(out.alignGuides.length){
+  out.snapKind='align';out.snapLabel=out.alignGuides.length===2?'Cruce de alineaciones':'Alineación'
+ }else if(allow('grid'))out.snapKind='grid'
+ if(point&&dist(point,p)>.001)out.polarAngle=Math.round((Math.atan2(p[1]-point[1],p[0]-point[0])*180/Math.PI+360)%360*10)/10
+ out.p=p
  return out
 }
 
@@ -280,6 +167,11 @@ export function renderOSnapOverlay(hover,point,draft,S,map,level,typed,dimension
     const ux=dx/L,uz=dz/L,nx=-uz,nz=ux,hw=(draft.w||.25)/2
     const jOff=draft.k==='wall'&&S.justify==='Cara exterior'?hw:draft.k==='wall'&&S.justify==='Cara interior'?-hw:0
     const cA=[point[0]+nx*jOff,point[1]+nz*jOff],cB=[q[0]+nx*jOff,q[1]+nz*jOff]
+    if(map.three&&draft.k==='wall'&&draft.h>0){
+     const top=level+(S.depth?-1:1)*draft.h
+     const capA=screen(cA,top),capB=screen(cB,top)
+     out+=`<polygon data-wall-preview="3d" points="${[screen(cA,level),screen(cB,level),capB,capA].join(' ')}" fill="#228be61a" stroke="#1971c2" stroke-width="1.25" stroke-dasharray="5 3"/>`
+    }
     const poly=[
      screen([cA[0]+nx*hw,cA[1]+nz*hw],level),
      screen([cB[0]+nx*hw,cB[1]+nz*hw],level),
@@ -303,7 +195,12 @@ export function renderOSnapOverlay(hover,point,draft,S,map,level,typed,dimension
 
  // 3. Authentic Magenta Revit OSnap Glyph + Floating Tooltip Tag!
  const sk=hover.snapKind||'grid'
- const bx=b[0],by=b[1]
+ const [bx,by]=hover.snapY!=null?screen(q,hover.snapY):b
+ if(!Number.isFinite(bx+by))return out
+ if(map.three&&dist([bx,by],b)>3){
+  out+=`<path d="M${bx} ${by}L${b}" stroke="#087eaa" stroke-dasharray="4 3" fill="none"/><circle cx="${b[0]}" cy="${b[1]}" r="3" stroke="#087eaa" fill="white"/>`
+ }
+ out+=`<g data-snap="${sk}" data-role="${hover.snapRole||''}" data-target="${hover.targetEl?.id||0}" data-x="${q[0]}" data-z="${q[1]}" data-y="${hover.snapY??level}" pointer-events="none">`
  if(sk==='end'){
   out+=`<rect x="${bx-5.5}" y="${by-5.5}" width="11" height="11" fill="#d6008f18" stroke="#d6008f" stroke-width="1.9"/>`
  }else if(sk==='mid'){
@@ -326,12 +223,14 @@ export function renderOSnapOverlay(hover,point,draft,S,map,level,typed,dimension
 
  // Floating Tooltip Badge beside cursor for real geometric snaps (Endpoint, Midpoint, Intersection, Perp, Center, Quad, Nearest)
  if(hover.snapLabel&&sk!=='grid'){
-  const txt=hover.snapLabel+(hover.snapShort?' ('+hover.snapShort+')':'')
-  const tw=txt.length*5.9+12
-  const tx=bx+12,ty=by-18
-  out+=`<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)})"><rect x="0" y="-10" width="${tw.toFixed(0)}" height="16" rx="2.5" fill="rgba(255,253,235,.95)" stroke="#d6008f" stroke-width=".85"/><text x="6" y="1.5" font-size="9.5" font-weight="600" fill="#86005a">${esc(txt)}</text></g>`
+  const h=map.three&&hover.snapY!=null?' · Z '+num(hover.snapY,2)+' m':''
+  const txt=hover.snapLabel+h+(hover.candidates?.length>1?' · Tab '+((S.snapCycleIdx||0)%hover.candidates.length+1)+'/'+hover.candidates.length:'')
+  const tw=txt.length*5.5+12
+  const side=bx+tw+45>(map.W||Infinity)?bx-12-tw:bx+12
+  const tx=clamp(side,3,(map.W||Infinity)-tw-4),ty=clamp(by<32?by+25:by-18,12,(map.H||Infinity)-10)
+  out+=`<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)})"><rect x="0" y="-10" width="${tw.toFixed(0)}" height="16" rx="2.5" fill="rgba(255,253,235,.95)" stroke="#d6008f" stroke-width=".85"/><text x="6" y="1.5" font-size="10.5" font-weight="600" fill="#86005a">${esc(txt)}</text></g>`
  }
- return out
+ return out+'</g>'
 }
 
 // Dedicated Autodesk Revit "Forzados de cursor (Snaps)" Dialog (Manage -> Settings -> Snaps / Status Bar Magnet)

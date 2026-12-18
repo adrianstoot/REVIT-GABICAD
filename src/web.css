@@ -198,3 +198,18 @@ button.bankSource{display:block;color:#12639a;max-width:320px;overflow:hidden;te
 button.bankSource:empty{display:none}
 button.bankSource:hover{text-decoration:underline}
 
+
+/* Keep the command field usable in the dock, including shorter laptop windows. */
+#aiPane .aiCfg{overflow:auto;max-height:55%;flex-shrink:0}
+#aiWaiting:not([hidden]){display:flex;align-items:center;justify-content:space-between;background:var(--band);font-size:11px;padding:4px 8px;gap:6px}
+#aiPane .aiHdr #aiGpuBtn{grid-row:2;grid-column:2/-1;min-height:21px}
+#aiPane .aiFoot{display:grid;grid-template-columns:30px minmax(0,1fr) 30px 64px;gap:4px;flex-shrink:0}
+#aiPane .aiFoot button{min-width:0;width:100%;height:28px;padding:2px 3px}
+#aiPane #aiInput{font:inherit;line-height:1.35;min-width:0;resize:none;padding:5px 6px;border:1px solid var(--border);background:var(--field);color:inherit}
+#aiPane #aiInput:focus{outline:1px solid #1675bb}
+#aiPane #aiSend{background:#166aaf;border-color:#0d599b;color:#fff}
+#aiPane #aiSend:hover{background:#115b99}
+#aiPane .aiBubble{overflow-wrap:anywhere;flex-shrink:0}
+#aiPane #aiChat{scrollbar-gutter:stable}
+@media(max-height:750px){#aiPrompts{max-height:53px}}
+

@@ -31,7 +31,7 @@ import {polyBounds,rectToPoly,renderSketchOverlay,stairStats} from './sketch-roo
 import {defaultViewRange,initSectionBox,sectionCameraAndPlanes,renderSectionBoxHandles2D,openViewRangeDialog} from './sections'
 import {steelProfileCatalog,profileOf,viewCubeTargets} from './pbr-steel-cube'
 import {propagateMEP} from './fem-mep'
-import {defaultSnapConfig,computeOSnap,renderOSnapOverlay,openSnapsDialog} from './osnap'
+import {defaultSnapConfig,computeOSnap,useSnap,renderOSnapOverlay,openSnapsDialog} from './osnap'
 import {findConnectedWallChain,findJoinedWallEnds} from './wall-joins'
 import planos from '../examples/Planos.gbi'
 import armadura from '../examples/Muro armado.gbi'
@@ -79,6 +79,7 @@ const parse=v=>{
  if(raw.startsWith('=')){try{return solve({_x:raw.slice(1)})._x}catch{return NaN}}
  return Number(raw)
 }
+let snapOrigin=null,chainStart=null
 let D=demo(),undo=[],redo=[],draft=null,clipboard=[],point=null,drag=null,mode='',hover=null,typed='',map,lastTool='wall',tipTimer,toastTimer,modalAction,menuFns=[],pendingFile,treeFilter='',closed=new Set(['struct','fam','leg','links','groups']),activeFile,dirty=false,prevTab='Arquitectura',lastWitness=[]
 const surface=$('area'),canvas=$('canvas'),popup=$('popup'),modal=$('modal'),world=viewport(canvas)
 const collabSync=createCollabSync({
@@ -152,6 +153,7 @@ function modified(){
 }
 function restore(from,to){if(!from.length)return;plots.reset();const entry=from.pop();const back=entry.previousState,previousState=back?{file:activeFile,view:S.view,views:S.views,level:S.level,open:S.open.slice()}:undefined;to.push({doc:D,label:entry.label||'Edición',previousState});D=entry.doc||entry;if(back){activeFile=back.file;S.views=back.views;S.open=back.open;S.level=back.level;S.view=back.view;Object.assign(S,dflt(),{cam:cam()},S.views[S.view]);S.assistantLog=D.assistantLog;S.showAI=false}cancel();modified()}
 function cancel(clear=true){
+ hover=null;snapOrigin=null;chainStart=null
  if(S.tab==='Modificar'&&(S.tool||S.ids.length))S.tab=prevTab
  S.refId=null;S.pivot=null;S.hoverChain=null;S.snapCycleIdx=0;S.sketch=null;$('sketchBar')?.remove();mode='';draft=null;point=null;S.tool='';S.hover=0;S.rect=false;typed='';S.flip=false
  if(clear)S.ids=[]
@@ -250,7 +252,7 @@ const drawModes=['straight','rectangle','polyIn','polyOut','circle','arcStart','
 const planOnlyTools=['room','area','separator','note','detailLine','dim','linear','angular','radial','diameter','arc','spot','coordinate','slope','region','revision','insulation','refTag','tread','keynote','legend','symbol','span','beamAnno','stairPath','siteLabel','matchline','colorDuct','colorPipe','pathTravel','callout','linkpdf','importpdf','linkimg','importImage']
 const needs='clipboard cut same box'.split(' ')
 const verbNounTools='move copy rotate mirror mirrorLine offset array scaleEdit pin unpin delete hide isolate hideCat isoCat parts profile similar assembly designAdd'.split(' ')
-const actions='pdfBatch perfStudio gltf splitFace tempViewProps revealConstraints sunPathToggle cropToggle lockView clearFem viewRange resetSectionBox flipSection editBoundary editMass divideSurface convertCurve vectorSection rebarSchedule checkEC3 attachTop detachTop sketchFinish sketchCancel rotate90 assistant tagByExample isolateAnnotations ruleNumbering highlightModel hostWall propagate riser wallFace sweep revealWall roofExtrude soffit fascia gutter slabEdge camera walkthrough cutsteel corner contour cope shorten notch weld holes shear bolts anchor joint jointAuto byface dormer brace basewall rebarPath rebarMorph mesh meshSheet preSplit preMount preRebar preSheet preShop preCAM preConfig preCFS member anaPanel anaLink boundary loads automation zone zoneName ductReport pipeReport colorDuct colorPipe simulation pathTravel sanitary pid spell massShow massPlace faceGlass faceRoof faceWall faceFloor parking subdivide propertyLine graded siteLabel topo dwf decal decalTypes cloud coord linkpdf importpdf linkimg importImage gbxml addGroup fromfile collab users sync reload relinquish requests workMonitor publish monitor compare coordConfig reconcile callout drafting legends scope matchline render renderGallery replicate objectstyle sharedParams globalParams parametersService transfer purge structuralSettings mepSettings panelTemplates place coordinates position designOptions designPick studyNew studyOpen macroManager macroSecurity dynamo player join unjoin switchJoin cutGeo wallJoin beamJoin linework trimSingle trimMulti splitGap activate lines startView viewTemplate viewFilter coordChange rebar rebarArea cover coverConfig rebarConfig extProps phase demolish history backup pdf upHeight depth sideIn sideOut joinMode autoJoin external createGroup params ifc linkcad ifcOut multiRoute links group detailGroup beamSys api sizing familyEdit curtain mullion parallel parallelC convertFlex energy energyView results space spaceSep panels networks mepView ports selectNet select props type level plane show viewer link import importGBI load family lib schedule quant csv audit ductCheck pipeCheck cableCheck issues info saveas export print visibility graphics thin darkCanvas shadow materials three section plan elevation duplicate sheet switch closeViews tile single ui snapSet units settings selectId keys theme trussSettings dxf obj stl paste match paint split align trim reset ruler new open save undo redo fit zoomIn zoomOut home help style detail reveal shade wire hidden snap noSnap snapEnd snapMid snapGrid repeat browser pan orbit search finish cancel rectangle straight find filters template titleBlock annotation cloudOpen ifcOptions saveGroup saveView dwg dgn sat fbx usd nwc solar areaReport dwgOptions dgnOptions preview setup'.split(' ')
+const actions='pdfBatch perfStudio gltf splitFace tempViewProps revealConstraints sunPathToggle cropToggle lockView clearFem viewRange resetSectionBox flipSection editBoundary editMass divideSurface convertCurve vectorSection rebarSchedule checkEC3 attachTop detachTop sketchFinish sketchCancel rotate90 assistant tagByExample isolateAnnotations ruleNumbering highlightModel hostWall propagate riser wallFace sweep revealWall roofExtrude soffit fascia gutter slabEdge camera walkthrough cutsteel corner contour cope shorten notch weld holes shear bolts anchor joint jointAuto byface dormer brace basewall rebarPath rebarMorph mesh meshSheet preSplit preMount preRebar preSheet preShop preCAM preConfig preCFS member anaPanel anaLink boundary loads automation zone zoneName ductReport pipeReport colorDuct colorPipe simulation pathTravel sanitary pid spell massShow massPlace faceGlass faceRoof faceWall faceFloor parking subdivide propertyLine graded siteLabel topo dwf decal decalTypes cloud coord linkpdf importpdf linkimg importImage gbxml addGroup fromfile collab users sync reload relinquish requests workMonitor publish monitor compare coordConfig reconcile callout drafting legends scope matchline render renderGallery replicate objectstyle sharedParams globalParams parametersService transfer purge structuralSettings mepSettings panelTemplates place coordinates position designOptions designPick studyNew studyOpen macroManager macroSecurity dynamo player join unjoin switchJoin cutGeo wallJoin beamJoin linework trimSingle trimMulti splitGap activate lines startView viewTemplate viewFilter coordChange rebar rebarArea cover coverConfig rebarConfig extProps phase demolish history backup pdf upHeight depth sideIn sideOut joinMode autoJoin external createGroup params ifc linkcad ifcOut multiRoute links group detailGroup beamSys api sizing familyEdit curtain mullion parallel parallelC convertFlex energy energyView results space spaceSep panels networks mepView ports selectNet select props type level plane show viewer link import importGBI load family lib schedule quant csv audit ductCheck pipeCheck cableCheck issues info saveas export print visibility graphics thin darkCanvas shadow materials three section plan elevation duplicate sheet switch closeViews tile single ui snapSet units settings selectId keys theme trussSettings dxf obj stl paste match paint split align trim reset ruler new open save undo redo fit zoomIn zoomOut home help style detail reveal shade wire hidden snap noSnap snapEnd snapMid snapGrid snapInter snapPerp snapCenter snapQuad snapNear snapClose repeat browser pan orbit search finish cancel rectangle straight find filters template titleBlock annotation cloudOpen ifcOptions saveGroup saveView dwg dgn sat fbx usd nwc solar areaReport dwgOptions dgnOptions preview setup'.split(' ')
 import {deliveryUI,auditResults,agentIDS,exportProject} from './delivery-ui.js'
 const deliveryCommands=['auditIDS','classBIM','estimateBC3','axisIFC','issuesBCF','solidOC']
 function enabled(k){
@@ -678,7 +680,7 @@ function draw(rebuild=false){
  }else{
  if(rebuild){world.resize();world.rebuild(D,S)}
  world.render()
- map={screen:(q,y)=>{let r=world.screen(q,y);if(tile)r[0]+=surface.clientWidth/2;return r},scale:world.scale}
+ map={three:true,snapItems:world.snapItems,snapMiters:world.snapMiters,clipped:world.clipped,parameter3D:world.parameter3D,W:surface.clientWidth,H:surface.clientHeight,screen:(q,y)=>{let r=world.screen(q,y);if(tile)r[0]+=surface.clientWidth/2;return r},scale:world.scale}
  html('cube',cube(S.cam.yaw,S.cam.tilt))
  }
  const badge=S.reveal?'Mostrar elementos ocultos':S.revealConstraints?'Mostrar restricciones':S.tempViewProps?'Propiedades de vista temporales':S.isolate.length||S.hidden.length?'Ocultar/Aislar temporalmente':''
@@ -746,33 +748,34 @@ function overlay(){
   out+=renderModifyOverlay(D,S,map,level,S.tool,point,hover,typed,selected(),S.pivot)
  }
  if(drag?.grip&&drag.previewPt&&cur()){
-  const g=cur(),p=drag.previewPt
+  const g=cur(),p=drag.previewPt,gripY=workPlaneY()
   if(drag.grip==='a'||drag.grip==='b'){
    const o=drag.grip==='a'?g.b:g.a
-   const sa=screen(p,level),sb=screen(o,level)
+   const sa=screen(p,gripY),sb=screen(o,gripY)
    out+=`<line x1="${sa[0]}" y1="${sa[1]}" x2="${sb[0]}" y2="${sb[1]}" stroke="#0055cc" stroke-width="${Math.max(2,(g.w||.15)*map.scale)}" stroke-dasharray="6 3"/>`
    out+=dimension(sa,sb,S.format(dist(p,o))+' '+S.unit,false,-20,'#0055cc')
    if(drag.joinedEnds?.length){
     for(const j of drag.joinedEnds){
      const otherEnd=j.e[j.end==='a'?'b':'a']
-     const js=screen(p,level),je=screen(otherEnd,level)
+     const js=screen(p,gripY),je=screen(otherEnd,gripY)
      out+=`<line x1="${js[0]}" y1="${js[1]}" x2="${je[0]}" y2="${je[1]}" stroke="#1c7ed6" stroke-width="${Math.max(1.5,(j.e.w||.15)*map.scale)}" stroke-dasharray="5 3" opacity=".65"/>`
     }
    }
   }else if(drag.grip==='host'||drag.grip==='pt'){
-   const sa=screen(p,level)
+   const sa=screen(p,gripY)
    out+=`<circle cx="${sa[0]}" cy="${sa[1]}" r="7" fill="#1677ff33" stroke="#0055cc" stroke-width="2"/>`
   }else if(drag.grip.startsWith('rect:')||drag.grip.startsWith('poly:')){
-   const sa=screen(p,level)
+   const sa=screen(p,gripY)
    out+=`<circle cx="${sa[0]}" cy="${sa[1]}" r="6" fill="#e6007e33" stroke="#e6007e" stroke-width="2"/>`
   }
-  if(drag.snapHover)out+=renderOSnapOverlay(drag.snapHover,null,null,S,map,level,'',null)
+  if(drag.snapHover)out+=renderOSnapOverlay(drag.snapHover,null,null,S,map,gripY,'',null)
  }
  if(drag?.directMove&&drag.delta){
+  if(drag.snapHover)out+=renderOSnapOverlay(drag.snapHover,null,null,S,map,level,'',null)
   out+=renderGhostElements(D,selected(),pt=>[pt[0]+drag.delta[0],pt[1]+drag.delta[1]],map,level,'#1677ff')
  }
  if((S.tool||(S.sketch&&!S.sketch.closed))&&hover&&!['rotate','mirror','mirrorLine','offset'].includes(S.tool)){
-  out+=renderOSnapOverlay(hover,point,draft,S,map,level,typed,(a,b,lbl)=>dimension(a,b,lbl))
+  out+=renderOSnapOverlay(hover,point,draft,S,map,workPlaneY(),typed,(a,b,lbl)=>dimension(a,b,lbl))
  }
  if(drag?.box)out+=`<rect x="${Math.min(drag.x,drag.u)}" y="${Math.min(drag.y,drag.v)}" width="${Math.abs(drag.u-drag.x)}" height="${Math.abs(drag.v-drag.y)}" fill="#1888df20" stroke="#2c79b6" stroke-dasharray="4 2"/>`
  if(S.ports){
@@ -1270,6 +1273,7 @@ function settings(k){
  }else{
  dialog('Opciones de GABI','<div class="band">Interfaz de usuario</div>'+input('Idioma','language',S.en?'English':'Español',['Español','English'])+input('Cinta de opciones','layout',S.classic?'Classic':'2027',['2027','Classic'])+input('Navegador de proyectos','dock',S.right?'Derecha':'Izquierda',['Izquierda','Derecha'])+input('Tema de la interfaz','theme',S.theme,['Claro','Cabecera gris','Oscuro'])+check('Lienzo oscuro','night',S.darkCanvas)+'<div class="band">Unidades y forzados de cursor</div>'+input('Longitud','unit',S.unit,['m','cm','mm'])+input('Incremento (m)','step',S.step)+check('Forzar puntos de referencia','snap',S.snap!=='off')+check('Mostrar plano de trabajo','grid',S.grid),v=>{
  if(!(parse(v.step)>0))throw Error('Indique un incremento positivo.')
+ S.snapConfig.enabled=!!v.snap
  Object.assign(S,{theme:v.theme,darkCanvas:!!v.night,unit:v.unit,step:parse(v.step),snap:v.snap?'auto':'off',grid:!!v.grid});localStorage.gabiTheme=v.theme
  if(v.layout){S.classic=v.layout==='Classic';localStorage.gabiLayout27=S.classic?'classic':'tabs';if(!groups[S.tab]||!tabs27[S.tab]||S.classic&&S.tab==='Acero')S.tab='Arquitectura'}
  if(v.language){S.en=v.language==='English';localStorage.gabiLanguage=S.en?'en':'es'}
@@ -1727,7 +1731,10 @@ function run(k,el){
   refresh();toast('Propiedades aplicadas.');break
  }
  case 'snap':case 'noSnap':case 'snapEnd':case 'snapMid':case 'snapGrid':case 'snapInter':case 'snapPerp':case 'snapCenter':case 'snapQuad':case 'snapNear':case 'snapClose':
-  if(k==='snapClose'&&point&&S.chain){place({p:point.slice()});break}
+  if(k==='snapClose'){
+   if(!point||!chainStart||!S.chain||dist(point,chainStart)<.01)return toast('Dibuja los primeros lados de la cadena antes de cerrar.')
+   place({p:chainStart.slice()});point=null;chainStart=null;overlay();break
+  }
   S.snap=k==='snap'?'auto':k==='noSnap'?'off':k
   if(k==='noSnap')S.snapConfig.enabled=false
   else S.snapConfig.enabled=true
@@ -1875,6 +1882,15 @@ function zoom(by,x=surface.clientWidth/2,y=surface.clientHeight/2){
  c.zoom=z;draw()
 }
 const local=ev=>{let b=surface.getBoundingClientRect();return [ev.clientX-b.left,ev.clientY-b.top]}
+function workPlaneY(){
+ const level=D.levels[S.level].y
+ if(isPlan())return level
+ const e=drag?.grip?cur():draft
+ if(!e)return level
+ if(domain(e.k))return portLevel(D,e,drag?.grip==='b'?1:0)
+ if(drag?.grip)return height(D,e)+(e.h||0)
+ return level+(e.off||0)
+}
 function hit(ev){
  const [x,y]=local(ev)
  if(isPlan()){
@@ -1882,24 +1898,27 @@ function hit(ev){
  const ids=[...new Set(document.elementsFromPoint(ev.clientX,ev.clientY).map(t=>Number(t.closest('[data-id]')?.dataset.id)).filter(Boolean))]
  return {x,y,ids:filterSelectableIds(D,S,ids,p,map.scale),p}
  }
- const a=world.pick(x-(S.tile?surface.clientWidth/2:0),y,D.levels[S.level].y)
- return {...a,x,y,ids:filterSelectableIds(D,S,a.ids,a.p,world.scale)}
+ const a=world.pick(x-(S.tile?surface.clientWidth/2:0),y,workPlaneY())
+ return {...a,x,y,ids:filterSelectableIds(D,S,a.ids,a.hit?[a.hit.x,a.hit.z]:a.p,world.scale)}
 }
 function snap(h,ev,excludeIds=[]){
  let p=h.p.slice(),best=16/Math.max(5,map.scale),md=kinds[draft?.k]?.[2]
- if(md==='host'||['split','splitGap','trim','offset','mirror'].includes(S.tool)){
+ if(!snapOrigin||Math.hypot(snapOrigin[0]-h.x,snapOrigin[1]-h.y)>3){
+  S.snapCycleIdx=0;snapOrigin=[h.x,h.y]
+ }
+ if(md==='host'||['split','splitGap','trim','trimSingle','trimMulti','offset','mirror'].includes(S.tool)){
   let host=h.ids.map(i=>get(D,i)).find(e=>md==='host'?e.k==='wall':e.b&&kinds[e.k][2]==='line')
   if(!host&&isPlan())for(let e of D.items)if((e.l===S.level||e.k==='grid')&&S.visible(e)&&(md==='host'?e.k==='wall':e.b&&kinds[e.k][2]==='line')){
    let delta=dist(along(e,project(e,p)),p)
    if(delta<best*(S.tool==='offset'?2.4:1)){best=delta;host=e}
   }
   if(host){
-   if(!isPlan()&&h.hit)p=[h.hit.x,h.hit.z]
+   if(!isPlan()&&h.hit){p=[h.hit.x,h.hit.z];h.snapY=h.hit.y}
    h.host=host;h.t=project(host,p)
    if(md==='host'){
     // Snap door/window to wall midpoint when close!
     const midT=len(host)/2
-    if(Math.abs(h.t-midT)<.22){h.t=midT;h.snapKind='mid';h.snapLabel='Centro de muro'}
+    if(S.snap!=='off'&&S.snapConfig.mid&&!ev.altKey&&Math.abs(h.t-midT)*map.scale<10){h.t=midT;h.snapKind='mid';h.snapLabel='Centro de muro'}
     else{h.snapKind='near';h.snapLabel='En muro'}
     h.t=clamp(h.t,draft.w/2,len(host)-draft.w/2)
    }
@@ -1907,7 +1926,10 @@ function snap(h,ev,excludeIds=[]){
   }
   h.p=p;return h
  }
- const res=computeOSnap(D,S,map,p,point,ev,excludeIds)
+ const moving=drag?.grip?cur():null
+ const origin=drag?.grip==='a'?moving?.b:drag?.grip==='b'?moving?.a:point
+ const excluded=S.tool==='move'&&point?S.ids:excludeIds
+ const res=computeOSnap(D,S,map,p,origin,ev,excluded,{...h,tool:moving?.k||S.tool})
  Object.assign(h,res)
  return h
 }
@@ -2042,7 +2064,7 @@ function place(h){
   },'Rotar '+num(rad*180/Math.PI,1)+'°')
   return
  }
- if(!point){point=p.slice();status();overlay();return}
+ if(!point){point=p.slice();chainStart=p.slice();status();overlay();return}
  let a=point.slice(),b=p.slice()
  if(dist(a,b)<.01)return
  if((S.rect||md==='rect')&&(Math.abs(a[0]-b[0])<.01||Math.abs(a[1]-b[1])<.01))return toast('El contorno necesita anchura y fondo.')
@@ -2079,37 +2101,9 @@ function place(h){
  let A=along(e,0,offset),B=along(e,len(e),offset);e.a=A;e.b=B
  }
  if(k==='wall'&&S.depth){delete e.topLevel;delete e.topOffset;e.off=-e.h}
- // Smart Revit Auto-Join for Walls (endpoints + centerline T-junctions!)
- if(k==='wall'&&S.autoJoin){
-  for(const end of ['a','b']){
-   let best=Math.max(.26,(e.w||.25)*1.15),nearest=null
-   for(const w of D.items){
-    if(w.k!=='wall'||w.l!==e.l||!w.b||w.allowJoin===false)continue
-    for(const ep of [w.a,w.b]){
-     const de=dist(ep,e[end])
-     if(de<best){nearest=ep.slice();best=de}
-    }
-    const pr=project(w,e[end])
-    if(pr>=0&&pr<=len(w)){
-     const hit=along(w,pr),dh=dist(hit,e[end])
-     if(dh<best-.01){nearest=hit;best=dh}
-    }
-   }
-   if(nearest&&dist(nearest,e[end==='a'?'b':'a'])>.05)e[end]=nearest
-  }
- }
- // Smart Structural Auto-Snap for Beams/Braces/Trusses onto Columns & Beam Nodes!
- if(['beam','brace','truss'].includes(k)){
-  for(const end of ['a','b']){
-   let best=.28,snapPt=null
-   for(const o of D.items){
-    if(o.l!==e.l||!['column','beam','brace','truss'].includes(o.k))continue
-    const pts=o.b?[o.a,o.b]:[o.a]
-    for(const pt of pts){const dd=dist(pt,e[end]);if(dd<best){best=dd;snapPt=pt.slice();if(o.k==='beam')e.off=o.off}}
-   }
-   if(snapPt&&dist(snapPt,e[end==='a'?'b':'a'])>.05)e[end]=snapPt
-  }
- }
+ // Coordinates are final at placement. Re-snapping in metres here would
+ // silently change typed lengths, face offsets and the next chain origin.
+ if(k==='wall'&&!S.autoJoin)e.allowJoin=false
  // Smart MEP Auto-Connect (endpoints, mid-span T-junctions, equipment terminals + automatic Elbow/Tee!)
  if(S.connect&&domain(k)){
   connectAt(e,e.a,'a');connectAt(e,e.b,'b')
@@ -2136,7 +2130,7 @@ function place(h){
  }
  if(k==='room')return ask(draft.type,'Nombre',draft.type+' '+(D.items.filter(i=>i.k==='room').length+1),v=>transact(()=>add(D,{...draft,a,b,label:v})))
  if(md==='line'&&S.chain&&!S.rect&&S.drawMode==='straight'&&!['dim','grid','ref','truss','stairs','ramp','angular','radial','diameter','arc','slope','siteLabel','matchline'].includes(k))point=b.slice()
- transact(()=>{
+ const chainCreated=transact(()=>{
  if(S.rect&&md==='line'){const arr=[a,[b[0],a[1]],b,[a[0],b[1]]];arr.forEach((v,i)=>segment(v,arr[(i+1)%4]))}
  else if(md==='line'&&['polyIn','polyOut','circle'].includes(S.drawMode)){
   const sides=S.drawMode==='circle'?24:6,pts=drawPolygonPoints(a,b,sides,S.drawMode==='polyOut')
@@ -2162,6 +2156,7 @@ function place(h){
  }else segment(a,b)
  if(k==='grid')draft.label=String(1+D.items.filter(e=>e.k==='grid').length)
  })
+ if(!chainCreated&&point){point=a;overlay()}
 }
 function pickId(id,ev){
  if(S.hoverChain?.length&&S.hoverChain.includes(id)){
@@ -2177,6 +2172,7 @@ function pickId(id,ev){
 surface.addEventListener('pointerdown',ev=>{
  if(isSpecial()||ev.target.closest('#cube,#nav,#aiFab,#special,#vscroll,#tile,#sketchBar,#femLegend,[data-length],[data-flip],[data-witness],[data-sketchadd],[data-openview]')||ev.button===2)return
  if(!popup.hidden){hide('popup');return}
+ if(document.activeElement?.matches('input,textarea,select'))document.activeElement.blur()
  const [x,y]=local(ev)
  const skv=ev.target.closest('[data-sketchv]')
  if(skv&&S.sketch&&ev.button===0){
@@ -2207,7 +2203,11 @@ surface.addEventListener('pointerdown',ev=>{
  let directMove=false,startP=null
  if(isPlan()&&!mode&&!S.tool&&ev.button===0&&!ev.ctrlKey&&!ev.shiftKey&&S.selToggles?.drag!==false&&S.ids.length){
   const h=hit(ev)
-  if(h.ids.some(id=>S.ids.includes(id))&&!selected().some(e=>e.pin)){directMove=true;startP=h.p.slice()}
+  if(h.ids.some(id=>S.ids.includes(id))&&!selected().some(e=>e.pin)){
+   const anchors=selected().flatMap(e=>e.poly?.length?e.poly:[e.a,e.b].filter(Boolean))
+   const nearest=anchors.sort((a,b)=>dist(a,h.p)-dist(b,h.p))[0]
+   directMove=true;startP=nearest&&dist(nearest,h.p)*map.scale<=12?nearest.slice():h.p.slice()
+  }
  }
  drag={x,y,pan:S.cam.pan.slice(),yaw:S.cam.yaw,tilt:S.cam.tilt,btn:ev.button,directMove,startP}
  surface.setPointerCapture(ev.pointerId);ev.preventDefault()
@@ -2216,7 +2216,10 @@ let raf=0
 surface.addEventListener('pointermove',ev=>{
  if(drag){
  let [x,y]=local(ev),dx=x-drag.x,dy=y-drag.y
- if(!drag.moved&&Math.hypot(dx,dy)<4)return
+ if(!drag.moved&&Math.hypot(dx,dy)<(S.tool&&drag.btn===0?8:4))return
+ if(S.tool&&!mode&&drag.btn===0&&!drag.grip&&drag.sketchIdx==null&&!drag.sbFace){
+  hover=snap(hit(ev),ev);overlay();return
+ }
  drag.moved=true
  if(drag.sketchIdx!=null&&S.sketch){
   const h=snap(hit(ev),ev)
@@ -2252,7 +2255,7 @@ surface.addEventListener('pointermove',ev=>{
  overlay();return
  }
  if(drag.directMove&&drag.startP){
-  const h=hit(ev)
+  const h=snap(hit(ev),ev,S.ids);drag.snapHover=h
   drag.delta=[h.p[0]-drag.startP[0],h.p[1]-drag.startP[1]]
  overlay();return
  }
@@ -2278,7 +2281,7 @@ surface.addEventListener('pointermove',ev=>{
  draw()
  }else if(S.tool||(S.sketch&&!S.sketch.closed&&!ev.target.closest('[data-sketchadd],[data-sketchv]')))overlay()
 })
-surface.addEventListener('pointerleave',()=>{if(!drag&&S.hover){S.hover=0;draw();status()}})
+surface.addEventListener('pointerleave',()=>{if(!drag){hover=null;snapOrigin=null;if(S.hover){S.hover=0;draw();status()}else if(S.tool||S.sketch)overlay()}})
 surface.addEventListener('pointerup',ev=>{
  if(isSpecial()){drag=null;return}
  if(!drag)return
@@ -2294,6 +2297,7 @@ surface.addEventListener('pointerup',ev=>{
   return
  }
  if(d.grip){
+  snapOrigin=null;S.snapCycleIdx=0
   if(d.grip==='pivot'){overlay();return}
   const e=cur()
   if(d.moved&&e&&d.previewPt){
@@ -2339,10 +2343,15 @@ surface.addEventListener('pointerup',ev=>{
  }
  if(d.moved||d.btn!==0||mode)return
  const h=hit(ev)
- if(S.tool){hover=snap(h,ev);place(hover)}
+ if(S.tool){
+  hover=snap(h,ev)
+  if(hover.outsidePlane&&!hover.targetEl)return toast('La vista no corta el plano de trabajo. Gira la vista o selecciona un vértice.')
+  place(hover);S.snapCycleIdx=0;snapOrigin=null
+  if(['snapEnd','snapMid','snapInter','snapPerp','snapCenter','snapQuad','snapNear'].includes(S.snap))S.snap='auto'
+ }
  else if(S.sketch&&!S.sketch.closed){
   const sp=snap(h,ev).p
-  if(S.sketch.pts.length>=3&&dist(sp,S.sketch.pts[0])<Math.max(.35,14/map.scale)){S.sketch.closed=true;overlay()}
+  if(S.sketch.pts.length>=3&&dist(sp,S.sketch.pts[0])<12/map.scale){S.sketch.closed=true;overlay()}
   else{S.sketch.pts.push(sp.slice());overlay()}
  }
  else pickId(h.ids.includes(S.hover)?S.hover:h.ids[0],ev)
@@ -2541,6 +2550,7 @@ document.addEventListener('keydown',ev=>{
  if(ev.altKey&&k==='F'){ev.preventDefault();fileMenu($('tabs').querySelector('.file')||document.querySelector('.brand'));return}
  if(ev.ctrlKey&&k==='F1'){ev.preventDefault();run('collapse');return}
  if(ev.target.matches('input,textarea,select')){
+ if(ev.target.id==='aiInput'&&k!=='ESCAPE')return
  if(k==='ENTER'){ev.preventDefault();ev.target.blur()}
  if(k==='ESCAPE'){ev.target.value=ev.target.defaultValue||'';ev.target.blur()}
  return
@@ -2557,17 +2567,23 @@ document.addEventListener('keydown',ev=>{
   if(!popup.hidden&&$('fileSub')&&!$('fileSub').hidden){$('fileSub').hidden=true;return}
   ev.preventDefault();sequence='';typed='';S.refId=null
  if(!popup.hidden)hide('popup')
- else if(point){point=null;status();overlay()}
+ else if(point){point=null;chainStart=null;status();overlay()}
  else {cancel();refresh()}return
  }
  if(k==='TAB'){
+  if(drag?.grip&&drag.snapHover?.candidates?.length>1&&drag.grip!=='host'){
+   ev.preventDefault()
+   const h=drag.snapHover
+   S.snapCycleIdx=(S.snapCycleIdx+1)%h.candidates.length
+   useSnap(h,h.candidates[S.snapCycleIdx]);drag.previewPt=h.p.slice();overlay();return
+  }
   if(S.tool&&hover?.candidates?.length>1){
    ev.preventDefault();S.snapCycleIdx=(S.snapCycleIdx+1)%hover.candidates.length
    const c=hover.candidates[S.snapCycleIdx]
-   hover.p=c.p.slice();hover.snapKind=c.kind;hover.snapLabel=c.label;hover.snapShort=c.short
+   useSnap(hover,c,point);snapOrigin=[hover.x,hover.y]
    overlay();status('Forzado (TAB): '+c.label);return
   }
-  if(!S.tool&&hover?.ids.length){
+  if(!S.tool&&!drag&&hover?.ids?.length){
    ev.preventDefault()
    const he=get(D,S.hover||hover.ids[0])
    if(he&&['wall','duct','pipe','tray','conduit','beam','line'].includes(he.k)&&!S.hoverChain){
@@ -3039,8 +3055,9 @@ function tagAll(){
 function connectAt(item,p,endKey){
  const dom=domain(item.k)
  if(!dom||!p)return
- // 1. Match nearby MEP endpoints or equipment terminals within 0.30 m
- let best=.30,match=null,snapPt=null,midSplit=null
+ // The screen-space snap already chose a port or trunk. Only connect at
+ // that point, never pull a free or dimensioned endpoint across a gap.
+ let best=.0001,match=null,snapPt=null,midSplit=null
  for(const e of D.items){
   if(e.id===item.id||e.l!==item.l||!S.visible(e)||domain(e.k)!==dom)continue
   for(const q of [e.a,e.b].filter(Boolean)){
@@ -3052,7 +3069,7 @@ function connectAt(item,p,endKey){
    const t=project(e,p),L=len(e)
    if(t>.12&&t<L-.12){
     const hit=along(e,t),d0=dist(p,hit)
-    if(d0<best-.02){best=d0;match=e;snapPt=hit;midSplit={trunk:e,pt:hit}}
+    if(d0<best-1e-8){best=d0;match=e;snapPt=hit;midSplit={trunk:e,pt:hit}}
    }
   }
  }

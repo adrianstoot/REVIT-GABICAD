@@ -350,7 +350,9 @@ export const PRO_BIM_TOOLS=[
     material:{type:'string',description:'Material de muros (Enlucido blanco, Ladrillo, Hormigón, Piedra)'},
     withDoor:{type:'boolean',description:'Incluir puerta alojada (true por defecto)'},
     withWindow:{type:'boolean',description:'Incluir ventana alojada (true por defecto)'},
-    withFurniture:{type:'boolean',description:'Incluir mesa y luz LED (true por defecto)'}
+    withFurniture:{type:'boolean',description:'Incluir mesa'},
+    withRoof:{type:'boolean',description:'Incluir cubierta plana'},
+    withLight:{type:'boolean',description:'Incluir luminaria LED'}
    }
   }
  }
@@ -890,9 +892,8 @@ export function executeProBIMTool(name,args={},ctx={}){
 
  // 10. PARAMETRIC ARCHITECTURAL ROOM / GARAGE / ANNEX BUILDER
  if(name==='build_parametric_room_or_zone'){
-  const W=Math.max(2.5,Math.min(20,Number(args.widthM)||5))
-  const dep=Math.max(2.5,Math.min(18,Number(args.depthM)||4))
-  const H=Math.max(2.4,Math.min(6,Number(args.heightM)||3.1))
+  const W=Number(args.widthM??5),dep=Number(args.depthM??4),H=Number(args.heightM??3.1)
+  if(!(W>=1.5&&dep>=1.5&&W<=100&&dep<=100&&H>=2.4&&H<=12))return {ok:false,error:'Dimensiones fuera del intervalo del constructor de estancias. Ancho y fondo de 1,5 a 100 m y altura de 2,4 a 12 m.'}
   const lv=Math.max(0,Math.min(D.levels.length-1,Number(args.level??0)||0))
   const mat=resolveMat(D,args.material)||'Enlucido blanco'
   const zoneName=String(args.name||'Estancia Anexa [IA]')
@@ -919,16 +920,16 @@ export function executeProBIMTool(name,args={},ctx={}){
     const t=+(len(wE)/2).toFixed(3)
     push('window',{host:wE.id,t,a:along(wE,t),rot:angle(wE),w:ww,h:1.3,off:1.0,mat:'Vidrio',type:'Ventana practicable'})
    }
-   push('roof',{a:[x0-.25,z0-.25],b:[x1+.25,z1+.25],h:.22,off:H,mat:'Hormigón',type:`Cubierta ${zoneName}`})
-   push('room',{a:[x0+.22,z0+.22],b:[x1-.22,z1-.22],h:H,label:zoneName})
-   push('light',{a:[ox,oz],w:.6,h:.08,off:H-.15,mat:'Blanco',type:'Panel LED 600×600'})
+   if(args.withRoof!==false)push('roof',{a:[x0-.25,z0-.25],b:[x1+.25,z1+.25],h:.22,off:H,mat:'Hormigón',type:`Cubierta ${zoneName}`})
+   push('room',{a:[x0+.11,z0+.11],b:[x1-.11,z1-.11],h:H,label:zoneName})
+   if(args.withLight!==false)push('light',{a:[ox,oz],w:.6,h:.08,off:H-.15,mat:'Blanco',type:'Panel LED 600×600'})
    if(args.withFurniture!==false&&!/garaje/.test(normTxt(zoneName))){
     push('table',{a:[ox,oz],w:1.6,h:.75,mat:'Roble',type:'Mesa de trabajo'})
    }
   },`[IA] Construir ${zoneName}`)
   if(!ok)return {ok:false,error:'Error al construir la estancia paramétrica.'}
-  choose?.(created,false);refresh?.()
-  return {ok:true,name:zoneName,dimensions:`${W}×${dep}×${H} m`,areaM2:+(W*dep).toFixed(2),level:D.levels[lv]?.name||`Nivel ${lv+1}`,createdCount:created.length,createdIds:created}
+  choose?.(created,false);refresh?.();run?.('fit')
+  return {ok:true,name:zoneName,dimensions:`${W}×${dep}×${H} m`,areaM2:+((W-.22)*(dep-.22)).toFixed(2),level:D.levels[lv]?.name||`Nivel ${lv+1}`,createdCount:created.length,createdIds:created}
  }
 
  return null

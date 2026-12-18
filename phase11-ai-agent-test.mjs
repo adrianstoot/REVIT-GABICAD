@@ -181,9 +181,11 @@ try{
  await p.locator('#aiUndoBtn').click()
  await p.waitForTimeout(200)
 
- // Verify 1-click live interactive `▶ Demo` button (`#aiDemoBtn`) works end-to-end!
+ // Demo is under agent settings, alongside the session and vision diagnostics.
+ await p.locator('#aiCfgBtn').click()
  assert.ok(await p.locator('#aiDemoBtn').isVisible(),'Live Demo button (#aiDemoBtn) must be visible in Agent panel')
  await p.locator('#aiDemoBtn').click()
+ await p.locator('#aiCfgBtn').click()
  await p.waitForFunction(()=>document.querySelector('#aiChat')?.innerText.includes('Cálculo FEA (ELU)')&&!document.querySelector('#aiDemoBtn')?.disabled,null,{timeout:25000})
  assert.equal(await p.locator('#aiChat .aiToolChip[open]').count(),1,'Live Demo automatically expands create_elements JSON chip')
 
@@ -203,6 +205,7 @@ try{
  await p.waitForFunction(()=>[...document.querySelectorAll('#aiChat .aiToolChip.ok')].some(el=>el.innerText.includes('place_element_relative')),null,{timeout:10000})
  assert.ok((await p.locator('#aiChat .aiBubble.user .aiUserImgs img').count())>=1,'Uploaded image thumbnail must render inside user chat bubble')
 
+ assert.match(await p.locator('#aiChat .aiBubble').last().innerText(),/sin interpretar la imagen/i)
  // Verify Civil Engineering 3D Macro (Wastewater Treatment Plant / EDAR) + Manual RAG + 👍 Dataset Save!
  await p.locator('#aiInput').fill('¿Cómo se hacen muros curvos y prioridades de capas en GABI?')
  await p.locator('#aiSend').click()

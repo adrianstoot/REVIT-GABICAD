@@ -48,7 +48,7 @@ export function computeWallMiter(e,levelWalls){
    const oux=(o.b[0]-o.a[0])/Lo,ouz=(o.b[1]-o.a[1])/Lo
    const cross=Math.abs(ux*ouz-uz*oux)
    if(cross<0.08)continue // nearly parallel / collinear
-   const tol=Math.max(hw+o.w/2+0.12,0.22)
+   const tol=.002 // A nearby opening or expansion gap is not a shared corner.
    const dA=dist(P,o.a),dB=dist(P,o.b)
    if(dA<=tol||dB<=tol){
     const score=Math.min(dA,dB)
@@ -65,7 +65,7 @@ export function computeWallMiter(e,levelWalls){
    const proj=project(o,P)
    if(proj>=-o.w/2&&proj<=Lo+o.w/2){
     const hit=along(o,proj),dHit=dist(P,hit)
-    if(dHit<=hw+o.w/2+0.09&&dHit+0.05<bestScore){
+    if(proj>tol&&proj<Lo-tol&&dHit<=o.w/2+tol&&dHit+0.05<bestScore){
      bestScore=dHit+0.05
      bestCandidate={kind:'T',o,Q:hit,vOut:[oux,ouz],hw2:o.w/2}
     }
@@ -126,13 +126,32 @@ export function computeWallMiter(e,levelWalls){
 // Compute exact world-space miter polygons for ALL walls on a level in one fast pass (cached per frame)
 export function computeLevelWallMiters(walls){
  const map=new Map()
- for(const w of walls)map.set(w.id,computeWallMiter(w,walls))
+ // Only walls crossing either end can take part in an L or T join.
+ // Cap the index cost for very long diagonal walls using a separate list.
+ const cells=new Map(),long=[],key=(x,z)=>x+','+z
+ for(const w of walls){
+  if(!w.b)continue
+  const pad=w.w/2+.003
+  const x0=Math.floor((Math.min(w.a[0],w.b[0])-pad)/4),x1=Math.floor((Math.max(w.a[0],w.b[0])+pad)/4)
+  const z0=Math.floor((Math.min(w.a[1],w.b[1])-pad)/4),z1=Math.floor((Math.max(w.a[1],w.b[1])+pad)/4)
+  if((x1-x0+1)*(z1-z0+1)>256){long.push(w);continue}
+  for(let x=x0;x<=x1;x++)for(let z=z0;z<=z1;z++){
+   const k=key(x,z)
+   if(!cells.has(k))cells.set(k,[])
+   cells.get(k).push(w)
+  }
+ }
+ const at=p=>cells.get(key(Math.floor(p[0]/4),Math.floor(p[1]/4)))||[]
+ for(const w of walls)if(w.b){
+  const pool=new Set([...at(w.a),...at(w.b),...long])
+  map.set(w.id,computeWallMiter(w,Array.from(pool)))
+ }
  return map
 }
 
 // Local 2D coordinates (relative to wall midpoint & rotated by -angle(e)) for 3D mitered wall extrusion!
-export function localMiterOffsets(e,levelWalls){
- const m=computeWallMiter(e,levelWalls)
+export function localMiterOffsets(e,levelWalls,known){
+ const m=known||computeWallMiter(e,levelWalls)
  if(!m||m.uncleaned)return null
  const mx=(e.a[0]+e.b[0])/2,mz=(e.a[1]+e.b[1])/2
  const [ux,uz]=m.u,[nx,nz]=m.n
@@ -161,8 +180,14 @@ export function findConnectedWallChain(d,startWall,level){
   const cur=queue.shift()
   for(const o of pool){
    if(visited.has(o.id))continue
-   const tol=Math.max((cur.w||.2)+(o.w||.2),0.38)
-   const hits=[cur.a,cur.b].some(p=>[o.a,o.b].some(q=>dist(p,q)<=tol))
+   const tol=.002
+   if(cur.allowJoin===false||o.allowJoin===false)continue
+   const onFace=(p,w)=>{
+    if(w.k!=='wall')return false
+    const t=project(w,p)
+    return t>tol&&t<len(w)-tol&&dist(p,along(w,t))<=w.w/2+tol
+   }
+   const hits=[cur.a,cur.b].some(p=>[o.a,o.b].some(q=>dist(p,q)<=tol)||onFace(p,o))||[o.a,o.b].some(p=>onFace(p,cur))
    if(hits){visited.add(o.id);queue.push(o)}
   }
  }
@@ -172,8 +197,8 @@ export function findConnectedWallChain(d,startWall,level){
 // Find all wall endpoints sharing a corner with (wall, endKey) for "Keep Wall Joins" corner dragging!
 export function findJoinedWallEnds(d,wall,endKey){
  const pt=wall[endKey]
- if(!pt)return []
- const tol=Math.max(wall.w||.25,0.28)
+ if(!pt||wall.allowJoin===false)return []
+ const tol=.002
  const linked=[]
  for(const o of d.items){
   if(o.id===wall.id||o.k!=='wall'||o.l!==wall.l||!o.b||o.pin||o.allowJoin===false)continue

@@ -5,7 +5,7 @@ const offers=new WeakMap(),pendingEdit=new WeakMap()
 import {esc} from './plan.js'
 import {processBIM} from './delivery.js'
 import {BIM_TOOLS,runAgentLoop} from './ai-agent.js'
-import {detectOllamaBackend} from './ollama-direct.js'
+import {detectOllamaBackend,staticPages,resetBackend} from './ollama-direct.js'
 import {runLive100Suite} from './ai-bench-ui.js'
 
 const defaultPrompts=[
@@ -47,10 +47,13 @@ function loadConfig(){
  const fallbackProv=isLocalHost?'ollama':'auto'
  try{
   const saved=JSON.parse(localStorage.gabiAIConfig||'{}')
-  const provider=saved.provider||fallbackProv
+  // Old Pages sessions could have been switched to Ollama silently by a probe.
+  const legacy=staticPages&&saved.provider==='ollama'&&!saved.endpoint&&!saved.explicitOllama
+  const provider=legacy?'auto':saved.provider||fallbackProv
   return {
    provider,
-   model:saved.model||defaultModels[provider],
+   model:legacy?defaultModels.auto:saved.model||defaultModels[provider],
+   explicitOllama:!!saved.explicitOllama,
    apiKey:saved.apiKey||'',
    endpoint:saved.endpoint||'',
    vision:!!saved.vision,
@@ -70,7 +73,7 @@ function saveConfig(cfg){
 let serverStatus=null
 let statusFetched=false
 let cfgOpen=false
-let busy=false
+let busy=false,autoSwitch=null
 
 async function fetchServerStatus(force=false){
  if(statusFetched&&!force)return serverStatus
@@ -133,7 +136,7 @@ export function renderAssistantDock(pane,d,S,ctx){
    <label>Endpoint <input type="text" id="aiEndpoint" value="${esc(cfg.endpoint)}" placeholder="Opcional (ej. http://127.0.0.1:11434 o IP LAN)"></label>
    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
     <button type="button" id="aiProbeOllama" class="standard" style="background:#7048e8;color:#fff;border-color:#7048e8;font-weight:600" title="Detecta Ollama instalado en este PC (http://127.0.0.1:11434) o en el Endpoint indicado">⚡ Detectar Ollama local</button>
-    <small style="opacity:.82;line-height:1.25">Desde otro PC en web: ejecuta <code>setx OLLAMA_ORIGINS "*"</code> y reinicia Ollama.</small>
+    <small style="opacity:.82;line-height:1.25">Auto funciona en este navegador. Para conectar Ollama, autoriza solo el origen de esta página en OLLAMA_ORIGINS y permite la conexión local en el navegador.</small>
    </div>
    <label style="justify-content:flex-start"><input type="checkbox" id="aiThink" ${cfg.think?'checked':''}> Razonamiento profundo (Thinking · más lento)</label>
    <label style="justify-content:flex-start"><input type="checkbox" id="aiConfirmDel" ${cfg.confirmMassDelete?'checked':''}> Confirmar borrados masivos (&gt;10 elem.)</label>
@@ -145,10 +148,11 @@ export function renderAssistantDock(pane,d,S,ctx){
   <div id="aiPrompts"></div>
   <div id="aiChat"></div>
   <div id="aiAttachBar" class="aiAttachBar" hidden></div>
+  <div id="aiWaiting" role="status" hidden><span>Esperando a Ollama…</span><button id="aiUseAuto" class="standard" type="button">Usar Auto ahora</button></div>
   <div class="aiFoot">
    <input type="file" id="aiFileInp" accept="image/*,.bc3" multiple hidden>
    <button type="button" class="standard" id="aiAttachBtn" title="Adjuntar banco BC3, imagen, captura o plano (también Ctrl+V o arrastrar aquí)">🖼</button>
-   <input id="aiInput" placeholder="Ordena al Agente BIM o pega/arrastra una imagen (Ctrl+V)…" style="flex:1;min-width:0;padding:4px 7px">
+   <textarea id="aiInput" rows="2" aria-label="Orden para el agente BIM" placeholder="Escribe una orden o pega una imagen…"></textarea>
    <button type="button" class="standard" id="aiSavePrompt" title="Guardar indicación en favoritos">★</button>
    <button type="button" class="standard primary" id="aiSend">Enviar</button>
   </div>
@@ -156,6 +160,12 @@ export function renderAssistantDock(pane,d,S,ctx){
 
  const chat=pane.querySelector('#aiChat')
  const inp=pane.querySelector('#aiInput')
+ const waitBar=pane.querySelector('#aiWaiting')
+ waitBar.hidden=!autoSwitch
+ pane.querySelector('#aiUseAuto').onclick=()=>{
+  if(!autoSwitch)return
+  autoSwitch.abort();waitBar.hidden=true
+ }
  const promptsEl=pane.querySelector('#aiPrompts')
  const attachBar=pane.querySelector('#aiAttachBar')
  const fileInp=pane.querySelector('#aiFileInp')
@@ -227,23 +237,24 @@ export function renderAssistantDock(pane,d,S,ctx){
 
  pane.querySelector('#aiAttachBtn').onclick=()=>fileInp.click()
  fileInp.onchange=async()=>{await attachFiles(fileInp.files);fileInp.value=''}
- pane.addEventListener('paste',async e=>{
+ pane.onpaste=async e=>{
   const items=[...(e.clipboardData?.items||[])].filter(it=>it.type?.startsWith('image/'))
   if(!items.length)return
   e.preventDefault()
   const files=items.map(it=>it.getAsFile()).filter(Boolean)
   await attachFiles(files)
- })
- pane.addEventListener('dragover',e=>{
+ }
+ pane.ondragover=e=>{
   if([...(e.dataTransfer?.types||[])].includes('Files')){e.preventDefault();pane.classList.add('dragOver')}
- })
- pane.addEventListener('dragleave',()=>pane.classList.remove('dragOver'))
- pane.addEventListener('drop',async e=>{
+ }
+ pane.ondragleave=()=>pane.classList.remove('dragOver')
+ pane.ondrop=async e=>{
   pane.classList.remove('dragOver')
   if(!e.dataTransfer?.files?.length)return
   e.preventDefault()
+  e.stopPropagation()
   await attachFiles(e.dataTransfer.files)
- })
+ }
 
  const renderPrompts=()=>{
   const all=[...defaultPrompts,...S.savedPrompts]
@@ -261,7 +272,7 @@ export function renderAssistantDock(pane,d,S,ctx){
    const answers=m===offer?.message&&offer.doc===getD()&&idx===S.assistantLog.length-1?'<div class="guideAnswer"><button type="button" data-guide-answer="Sí">'+(offer.drawing?'Sí, proyecto nuevo':'Sí, guíame')+'</button><button type="button" data-guide-answer="No">No, gracias</button></div>':''
    const saveBtn=!m.isGuide&&m.role==='ai'&&m.trace?.length?`<button type="button" class="standard" data-aisaveex="${idx}" style="margin-top:5px;font-size:10px;padding:1px 6px;${m.savedEx?'background:#2f9e44;color:#fff;border-color:#2f9e44':''}" title="Guardar este ejemplo en training-dataset.jsonl para futuro Fine-Tuning QLoRA">${m.savedEx?'✓ Guardado en dataset':'👍 Guardar para entrenamiento'}</button>`:''
    return `<div class="aiBubble ${m.role==='user'?'user':'ai'}">
-    <div style="font-size:10px;opacity:.72">${m.role==='user'?'Tú':'✨ [IA] '+(m.provider||'Agente GABI 2027')} · ${esc(m.at)}</div>
+    <div style="font-size:10px;opacity:.72">${m.role==='user'?'Tú':'✨ [IA] '+esc(m.provider||'Agente GABI 2027')} · ${esc(m.at)}</div>
     ${traceHtml}
     <div style="white-space:pre-wrap;margin-top:2px">${safeText}</div>
     ${answers}${userImgsHtml}${imgHtml}${saveBtn}
@@ -277,10 +288,10 @@ export function renderAssistantDock(pane,d,S,ctx){
     try{
      const list=JSON.parse(localStorage.gabiTrainingDataset||'[]');list.push(rec);localStorage.gabiTrainingDataset=JSON.stringify(list)
     }catch{}
-    if(typeof location!=='undefined'&&['http:','https:'].includes(location.protocol)){
+    if(!staticPages&&serverStatus?.mode==='proxy'){
      try{await fetch('/api/ai/dataset',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)})}catch{}
     }
-    msg.savedEx=true;renderChat();ctx.toast('Ejemplo guardado en ai/training-dataset.jsonl (listo para QLoRA).')
+    msg.savedEx=true;renderChat();ctx.toast('Ejemplo guardado en la biblioteca local del navegador.')
    }
   })
   chat.scrollTop=chat.scrollHeight
@@ -316,6 +327,16 @@ export function renderAssistantDock(pane,d,S,ctx){
   busy=true
   const liveCfg=opts.visionInput?{provider:'ollama',model:loadConfig().provider==='ollama'?loadConfig().model:'gabi-architect:4b',vision:false,think:false}:loadConfig()
   const turn=ctx.agentTurn?.()
+  if(staticPages&&liveCfg.provider==='ollama'&&!attached.length&&!opts.isolated){
+   autoSwitch=new AbortController()
+   liveCfg.autoSignal=autoSwitch.signal
+   waitBar.hidden=false
+  }
+  const doneWaiting=()=>{
+   autoSwitch=null
+   const bar=pane.querySelector('#aiWaiting')
+   if(bar)bar.hidden=true
+  }
   const at=new Date().toLocaleTimeString('es-ES')
   const history=opts.isolated?[]:S.assistantLog.slice(-6).map(m=>({role:m.role==='user'?'user':'assistant',text:m.text||'',tools:(m.trace||[]).map(t=>t.name)}))
   if(opts.isolated&&S.assistantLog.length>24)S.assistantLog.splice(0,S.assistantLog.length-24)
@@ -336,6 +357,7 @@ export function renderAssistantDock(pane,d,S,ctx){
      confirmDelete:n=>window.confirm('Eliminar '+n+' elementos junto con sus dependencias. ¿Continuar?')
     },
     onStep:step=>{
+     if(step.name!=='capture_viewport_image')doneWaiting()
      liveMsg.trace.push(step)
      renderChat()
     }
@@ -354,16 +376,29 @@ export function renderAssistantDock(pane,d,S,ctx){
    outRes={ok:false,reply:'Error interno del Agente BIM: '+(err?.message||String(err)),trace:liveMsg.trace}
    liveMsg.text=outRes.reply
   }finally{
-   turn?.finish()
+   doneWaiting()
    busy=false
+   turn?.finish()
    renderChat()
-   if(fromButton||document.activeElement===inp)inp.blur()
+   if(outRes?.fallbackLocal&&loadConfig().provider==='ollama'){
+    provSel.value='auto';modInp.value=defaultModels.auto;persistCfg(false)
+    applyBackendStatus({providers:{}},false)
+    ctx.toast(liveCfg.autoSignal?.aborted?'Se ha cambiado a Auto.':'Ollama no responde. Se ha activado Auto en el navegador.')
+   }
+   if(fromButton&&document.activeElement===inp)inp.blur()
   }
   return outRes
  }
 
- pane.querySelector('#aiSend').onclick=()=>{const v=inp.value;inp.value='';exec(v,true)}
- inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const v=inp.value;inp.value='';exec(v,false)}}
+ const send=fromButton=>{
+  if(busy)return ctx.toast('Hay una operación en curso. Tu mensaje sigue en el cuadro de texto.')
+  const v=inp.value
+  if(!v.trim()&&!pendingImages.length)return
+  inp.value=''
+  exec(v,fromButton)
+ }
+ pane.querySelector('#aiSend').onclick=()=>send(true)
+ inp.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();e.stopPropagation();send(false)}}
  pane.querySelector('#aiSavePrompt').onclick=()=>{
   const v=inp.value.trim()
   if(!v)return ctx.toast('Escribe primero una orden en la caja de texto para guardarla.')
@@ -391,7 +426,7 @@ export function renderAssistantDock(pane,d,S,ctx){
  const persistCfg=(userPickedProvider=false)=>{
   const prev=loadConfig()
   const next={
-   provider:provSel.value,
+   provider:provSel.value,explicitOllama:provSel.value==='ollama',
    model:modInp.value.trim()||defaultModels[provSel.value],
    apiKey:keyInp.value.trim(),
    endpoint:endInp.value.trim(),
@@ -400,6 +435,7 @@ export function renderAssistantDock(pane,d,S,ctx){
    manualAuto:userPickedProvider?(provSel.value==='auto'):(provSel.value==='auto'?prev.manualAuto:false),
    confirmMassDelete:delChk.checked
   }
+  if(prev.endpoint!==next.endpoint)resetBackend()
   saveConfig(next)
   pane.querySelector('#aiBadge').textContent=next.provider==='ollama'?`GPU ${next.model}`:(providerLabels[next.provider]||next.provider)
   pane.querySelector('#aiBadge').style.background=next.provider==='ollama'?'#7048e8':'#1c7ed6'
@@ -513,8 +549,7 @@ export function renderAssistantDock(pane,d,S,ctx){
    const models=st.providers.ollamaModels||[]
    const bestModel=st.bestModel||models.find(m=>m.startsWith('gabi-architect'))||models[0]||'gabi-architect:4b'
    ready.push(st.mode==='direct'?`Ollama Directo ✓ (${bestModel})`:`Ollama GPU ✓ (${bestModel})`)
-   // Auto-upgrade to live Ollama GPU (both on local server & on GitHub Pages when PC has Ollama!)
-   if(interactive||(curCfg.provider==='auto'&&!curCfg.manualAuto&&!curCfg.endpoint)||(curCfg.provider==='ollama'&&!models.includes(curCfg.model)&&bestModel)){
+   if(interactive||(!staticPages&&curCfg.provider==='auto'&&!curCfg.manualAuto&&!curCfg.endpoint)||(curCfg.provider==='ollama'&&!models.includes(curCfg.model)&&bestModel)){
     provSel.value='ollama';modInp.value=bestModel;persistCfg(false)
     pane.querySelector('#aiGpuBtn')?.remove()
     if(interactive)ctx.toast(`Ollama detectado en tu PC (${st.baseUrl||'proxy'}) · Modelo activo: ${bestModel}`)
@@ -540,7 +575,7 @@ export function renderAssistantDock(pane,d,S,ctx){
     btn.style.cssText='background:#7048e8;color:#fff;border-color:#7048e8;font-weight:700;font-size:10px;padding:1px 6px'
     btn.textContent='⚡ Ollama'
     btn.onclick=async()=>{
-     btn.disabled=true;btn.textContent='…'
+     btn.disabled=true;btn.textContent='Conectando…'
      try{
       const nextSt=await fetchServerStatus(true)
       applyBackendStatus(nextSt,true)
@@ -550,12 +585,15 @@ export function renderAssistantDock(pane,d,S,ctx){
     }
     badge.before(btn)
    }
-   if(interactive)ctx.toast('Edge/Chrome bloqueó Ollama (127.0.0.1:11434). Pulsa el icono 🔒 junto a la URL → Permisos → Red local → Permitir, y pulsa ⚡ Ollama.')
+   if(interactive){
+    const msg='Comprueba que Ollama está abierto y que este sitio tiene permiso de acceso al equipo local. Auto funciona sin servidor.'
+    ready.push(msg);ctx.toast(msg)
+   }
   }
   if(st.providers.gemini)ready.push('Gemini ✓')
   if(st.providers.openai)ready.push('OpenAI ✓')
   if(st.providers.claude)ready.push('Claude ✓')
-  el.innerHTML=`${BIM_TOOLS.length} herramientas · ${ready.length?ready.join(', '):'Modo Auto Local (sin servidor)'}`+(st.datasetCount?` · ${st.datasetCount} ej. QLoRA`:'')
+  el.textContent=`${BIM_TOOLS.length} herramientas · ${ready.length?ready.join(', '):'Modo Auto Local (sin servidor)'}`+(st.datasetCount?` · ${st.datasetCount} ej. QLoRA`:'')
  }
  pane.querySelector('#aiProbeOllama').onclick=async ev=>{
   const b=ev.currentTarget
@@ -567,7 +605,8 @@ export function renderAssistantDock(pane,d,S,ctx){
    b.disabled=false;b.textContent='⚡ Detectar Ollama local'
   }
  }
- fetchServerStatus().then(st=>applyBackendStatus(st,false))
+ if(staticPages&&cfg.provider!=='ollama')applyBackendStatus({providers:{}})
+ else fetchServerStatus().then(st=>{if(loadConfig().provider===cfg.provider)applyBackendStatus(st,false)})
 
  renderPrompts()
  renderChat()

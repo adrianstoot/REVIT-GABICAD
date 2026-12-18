@@ -15,7 +15,7 @@ import {steelProfileCatalog} from './pbr-steel-cube.js'
 import {CIVIL_MACRO_TOOLS,executeCivilMacroTool} from './ai-civil-macros.js'
 import {UI_CONTROL_TOOLS,executeUIControlTool,resolveTabName} from './ai-ui-control.js'
 import {PRO_BIM_TOOLS,executeProBIMTool} from './ai-pro-skills.js'
-import {detectOllamaBackend,chatOllamaDirect} from './ollama-direct.js'
+import {detectOllamaBackend,chatOllamaDirect,resetBackend,staticPages} from './ollama-direct.js'
 
 // ============================================================================
 // 0. FUZZY CATEGORY / VISUAL APPEARANCE ALIASES (SPANISH + ENGLISH + MEP)
@@ -690,6 +690,7 @@ export async function executeBIMTool(name,args={},ctx){
    if(!ok)return {ok:false,error:'La validación BIM rechazó uno o más elementos. Revisa coordenadas, anfitriones y medidas.'}
    choose(created.map(c=>c.id),false)
    if(wasEmpty){world?.rebuild?.(D,S);world?.fit?.();refresh?.()}
+   if(ctx.userPrompt)run?.('fit')
    return {ok:true,createdIds:created.map(c=>c.id),created}
   }
 
@@ -1034,7 +1035,7 @@ async function requestLLM(config,messages,session,only,flags={}){
   think:!!config.think,
   temperature:0.2
  }
- const backend=await detectOllamaBackend(config.endpoint||'')
+ const backend=staticPages&&config.provider!=='ollama'?{mode:'static'}:await detectOllamaBackend(config.endpoint||'')
  // 1. Use local Node proxy /api/ai/chat when running on node server.cjs
  if(backend.mode==='proxy'){
   let lastErr=null
@@ -1062,11 +1063,13 @@ async function requestLLM(config,messages,session,only,flags={}){
      tools:payload.tools,
      session,
      plannedTool:only,
+     autoSignal:config.autoSignal,
      think:!!config.think,
      temperature:0.15
     })
    }catch(err){
-    return {ok:false,fallbackLocal:true,error:`No se pudo conectar directamente con Ollama (${err?.message||'CORS o servicio detenido'}). En tu PC ejecuta: setx OLLAMA_ORIGINS "*" y reinicia Ollama.`}
+    resetBackend()
+    return {ok:false,fallbackLocal:true,error:`No se pudo conectar con Ollama (${err?.message||'CORS o servicio detenido'}). Se usa el agente local integrado.`}
    }
   }
   return {ok:false,fallbackLocal:true,error:'Ollama local no detectado en este PC (http://127.0.0.1:11434).'}
@@ -1444,6 +1447,9 @@ async function runAutonomousLocalAgent(prompt,config,ctx,onStep){
  }
 
  // Fallback summary query if purely informational
+ if(!reports.length&&/^(crea|modela|dibuja|haz|pon|anade|añade|coloca|elimina|borra|selecciona|modifica|cambia|construye|mueve)/.test(low)){
+  return {ok:false,reply:trace.find(t=>!t.ok)?.result.error||'No he podido interpretar esa operación en Auto. Prueba «Crea un muro de 6 m» o «Crea una habitación de 5 x 4 m».',trace,providerUsed:'Agente local'}
+ }
  if(!reports.length){
   const top=Object.entries(summary.categories||{}).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([c,n])=>`• ${c}: ${n}`).join('\n')
   reports.push(`El proyecto «${summary.name}» tiene ${summary.totalElements} elementos en ${summary.levels.length} niveles:\n${top}`)
@@ -1465,7 +1471,10 @@ export async function runAgentLoop({prompt,config={},ctx,onStep,userImages=[],hi
  let provider=(config.provider||'auto').toLowerCase()
  if(provider==='ollama'){
   const bk=await detectOllamaBackend(config.endpoint||'')
-  if(bk.mode==='static'&&!config.endpoint)provider='auto'
+  if((bk.mode==='static'&&!config.endpoint)||config.autoSignal?.aborted){
+   const result=await runAgentLoop({prompt,config:{...config,provider:'auto'},ctx,onStep,userImages,history})
+   return {...result,fallbackLocal:true}
+  }
  }
  ctx={...ctx,remoteAgent:provider!=='auto'&&provider!=='ollama',questionOnly:isQuestion(prompt),permitReset:explicitNewProject(prompt),userPrompt:prompt}
  if(ctx.pendingEdit&&!userImages.length){
@@ -1484,6 +1493,15 @@ export async function runAgentLoop({prompt,config={},ctx,onStep,userImages=[],hi
   const reply=!s.selectionCount?'Selecciona primero el elemento en la vista.':mat?'¿Qué material quieres aplicar a la selección?':'¿Cuánto quieres '+(/baj|estrech/.test(implicit)?'reducir':'aumentar')+' la '+dim+'? Indica el cambio en mm, cm o m.'
   return {ok:true,reply,trace:[],providerUsed:'Selección activa',clarification:s.selectionCount?{implicit,signature:contextSignature(ctx)}:null}
  }
+ // A text-only placement request can still refer to objects already in the
+ // document. Never infer dimensions or geometry from an unread attachment.
+ if(userImages.length&&provider==='auto'&&!ctx.questionOnly&&
+    /^(pon|coloca|mueve|alinea|situa)\b.*(tapa amarilla|luminaria|luz|mesa).*(encima|sobre|debajo|junto|al lado).*(rejilla|difusor|conducto)/.test(implicit)&&
+    !/imagen|foto|adjunt|captura|plano|dibujo|archivo/.test(implicit)){
+  const result=await runAutonomousLocalAgent(prompt,config,ctx,onStep)
+  return {...result,reply:'He usado el texto y los elementos del proyecto, sin interpretar la imagen.\n'+result.reply}
+ }
+ if(userImages.length&&provider==='auto')return {ok:false,reply:'Auto interpreta órdenes de texto. Para leer imágenes conecta un modelo con visión en Ajustes del agente y vuelve a adjuntar la imagen. El proyecto sigue intacto.',trace:[],providerUsed:'GABI local'}
  const drawing=userImages.length===1&&drawingKind(prompt)
  if(drawing&&!ctx.questionOnly&&provider==='ollama'&&!config.endpoint)return reconstructDrawing({ctx,prompt,uri:userImages[0],kind:drawing,config,read:requestLLM,execute:executeBIMTool,onStep})
  if(!userImages.length&&!ctx.remoteAgent&&!config.endpoint&&/^(?:consulta|busca|localiza|investiga|muestra|dime)\b.*(?:fuentes locales|en el c[oó]digo|en los manuales|en la biblioteca|en la base de conocimiento|company-kb|diccionario (?:ifc|ids|cte|cype))/i.test(prompt.trim())){
@@ -1504,7 +1522,23 @@ export async function runAgentLoop({prompt,config={},ctx,onStep,userImages=[],hi
   const result=await executeBIMTool(name,args,{...ctx,questionOnly:true})
   const step={name,args,result,ok:!!result.ok,note:'Ayuda de la herramienta'}
   onStep?.(step)
-  return {ok:step.ok,trace:[step],reply:goal.unsupported?goal.basic:goal.basic+'\n\n¿Quieres que te lleve y te lo explique?',guideGoal:goal.unsupported?null:goal,providerUsed:proposed?config.model+' · Guía':'Guía local'}
+  return {ok:step.ok,trace:[step],reply:goal.unsupported?goal.basic:goal.basic+'\n\n¿Quieres que te lleve y te lo explique?',guideGoal:goal.unsupported?null:goal,fallbackLocal:!!config.autoSignal?.aborted,providerUsed:proposed?config.model+' · Guía':'Guía local'}
+ }
+ // Resolve explicit category selections against the current document, without
+ // truncating the result to the query tool's display limit.
+ const selection=implicit.match(/^(?:por favor,?\s+)?(?:selecciona(?:me|r)?|marca)\s+(?:tod[oa]s?\s+)?(?:(?:los|las)\s+)?(.+?)(?:\s+(?:(?:en|de|del)\s+)?(?:el\s+)?nivel\s*(\d+))?$/)
+ if(selection&&!userImages.length&&!ctx.questionOnly&&provider==='auto'&&(/todos|todas| los | las |s$/.test(implicit))){
+  const term=selection[1],level=selection[2]?Number(selection[2])-1:null
+  const cats=term.split(/\s+y\s+|,\s*/).flatMap(t=>resolveCategoryAlias(t)||[])
+  const fail=reply=>({ok:false,reply,trace:[],providerUsed:'Selección local'})
+  if(!cats.length)return fail('Indica la categoría que quieres seleccionar, por ejemplo «Selecciona todos los muros».')
+  if(level!=null&&!ctx.D.levels[level])return fail('Ese nivel no existe en el proyecto.')
+  const selectIds=ctx.D.items.filter(e=>cats.includes(e.k)&&(level==null||e.l===level)).map(e=>e.id)
+  if(!selectIds.length)return fail('No hay elementos de esa categoría en el ámbito solicitado.')
+  const name='switch_view_and_select',args={selectIds},result=await executeBIMTool(name,args,ctx)
+  const step={name,args,result,ok:!!result.ok,note:'Selección por categoría'}
+  onStep?.(step)
+  return {ok:step.ok,trace:[step],reply:step.ok?'Selección activa · '+result.selected.length+' elementos'+(level==null?' en el proyecto':' en '+ctx.D.levels[level].name):result.error,providerUsed:'Selección local'}
  }
  const issue=axisIntent(prompt)||setRequest(prompt)
  const project=!issue&&projectIntent(prompt)
@@ -1518,18 +1552,23 @@ export async function runAgentLoop({prompt,config={},ctx,onStep,userImages=[],hi
  const tasks=issue?[issue]:project?[project]:feature?[feature]:family?[family]:cost?[cost]:stair?[stair]:route?[route]:frame?[frame]:planSession(prompt,ctx)
  if(tasks.length&&(provider==='auto'||provider==='ollama'&&!config.endpoint)&&!userImages.length){
   const trace=[],results=[]
+  let fallbackLocal=false
   const stop=error=>({ok:false,reply:[...results,'Detenido · '+error].join('\n'),trace,providerUsed:provider})
   for(const task of tasks){
    if(task.error)return stop(task.error)
    const scope=liveContext(ctx),sig=contextSignature(ctx),stepDoc=ctx.getDoc?.()||ctx.D
    const args={...task.args}
-   if(task.name==='build_parametric_room_or_zone')args.level=scope.level
+   if(task.name==='build_parametric_room_or_zone'){
+    args.level??=scope.level
+    if(!ctx.D.levels[args.level])return stop('Ese nivel no existe en el proyecto.')
+   }
    if(task.name==='create_sheet_and_place_views')args.views=['p'+scope.level,'three','south','quant']
-   if(provider==='ollama'){
+   if(provider==='ollama'&&!fallbackLocal){
     const messages=[{role:'user',text:task.text}]
     let confirmed=false
     for(let i=0;i<2;i++){
      const llm=await requestLLM(config,messages,scope,task.name)
+     if(!llm.ok&&llm.fallbackLocal){fallbackLocal=true;break}
      if(!llm.ok)return stop(llm.error)
      const calls=llm.toolCalls||[]
      if(calls.length===1&&calls[0].name===task.name){
@@ -1539,7 +1578,7 @@ export async function runAgentLoop({prompt,config={},ctx,onStep,userImages=[],hi
      }
      messages.push({role:'user',text:'Solicita '+task.name+' una sola vez. No describas el resultado.'})
     }
-    if(!confirmed)return stop('El modelo no solicitó la operación '+task.name+'.')
+    if(!confirmed&&!fallbackLocal)return stop('El modelo no solicitó la operación '+task.name+'.')
    }
    if((ctx.getDoc?.()||ctx.D)!==stepDoc||sig!==contextSignature(ctx))return stop('La selección o el modelo ha cambiado. Repite el paso.')
    const res=await executeBIMTool(task.name,args,ctx)
@@ -1548,7 +1587,7 @@ export async function runAgentLoop({prompt,config={},ctx,onStep,userImages=[],hi
    if(!res.ok)return stop(res.error)
    results.push(frame||issue?res.summary:stair?res.flights.length+' tramos vinculados · '+res.shafts.length+' huecos de forjado · '+res.details.map(t=>t.risers).join(' / ')+' contrahuellas':route?routingSummary(task.name,res):cost?costSummary(task.name,res):project?projectSummary(res):feature?featureSummary(res):family?res.type+' · '+res.tests.length+' flexiones verificadas · '+res.instances+' ejemplares':summarizeStep(task.name,res))
   }
-  return {ok:true,reply:results.join('\n'),trace,providerUsed:provider==='auto'?'GABI local':config.model+' · Ollama'}
+  return {ok:true,reply:results.join('\n'),trace,fallbackLocal,providerUsed:provider==='auto'||fallbackLocal?'GABI local':config.model+' · Ollama'}
  }
  if(provider==='auto'){
   return runAutonomousLocalAgent(prompt,config,ctx,onStep)
@@ -1593,8 +1632,9 @@ export async function runAgentLoop({prompt,config={},ctx,onStep,userImages=[],hi
   const llm=await requestLLM(config,messages,liveContext(ctx))
   if(llm.toolCalls?.length&&before!==contextSignature(ctx))return {ok:false,reply:'El modelo, la selección o la vista ha cambiado. Vuelve a solicitar la operación.',trace,providerUsed:provider}
   if(!llm.ok){
-   if(llm.fallbackLocal&&turn===0&&!trace.length){
-    return runAutonomousLocalAgent(prompt,config,ctx,onStep)
+   if(llm.fallbackLocal&&turn===0&&!attachedImgs.length&&before===contextSignature(ctx)){
+    const result=await runAgentLoop({prompt,config:{...config,provider:'auto'},ctx,onStep,history})
+    return {...result,fallbackLocal:true}
    }
    // Transparent error reporting without losing trace
    return {ok:false,reply:`Error de proveedor (${provider}): ${llm.error}\n\nConsejo: revisa Ollama / clave API en ⚙ Ajustes del Agente, o usa «Agente Autónomo Local» (${BIM_TOOLS.length} herramientas sin servidor).`,trace,visionImage,providerUsed:provider}

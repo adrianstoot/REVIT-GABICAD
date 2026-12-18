@@ -75,13 +75,13 @@ function findTJunctionHost(e,isB,levelWalls){
   const Lo=len(o);if(Lo<1e-4)continue
   const oux=(o.b[0]-o.a[0])/Lo,ouz=(o.b[1]-o.a[1])/Lo
   if(Math.abs(ux*ouz-uz*oux)<0.08)continue
-  const tol=Math.max(e.w/2+o.w/2+0.12,0.22)
+  const tol=.002
   // Skip pure L-corners (endpoint-to-endpoint) — those use clean face-to-face miter
   if(dist(P,o.a)<=tol||dist(P,o.b)<=tol)continue
   const pr=project(o,P)
   if(pr>0&&pr<Lo){
    const hit=along(o,pr),d=dist(P,hit)
-   if(d<=e.w/2+o.w/2+0.1&&d<bestD){
+   if(d<=o.w/2+tol&&d<bestD){
     bestD=d
     const onx=-ouz,onz=oux
     // Determine which side of host wall o we are approaching from (+on or -on)

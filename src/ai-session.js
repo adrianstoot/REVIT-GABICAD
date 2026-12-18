@@ -193,9 +193,16 @@ function classify(text){
   const mat=text.match(/(?:material\s+(?:a |por |de )?|(?:a|de|por)\s+)([\p{L} ]+)$/iu)
   if(mat&&/material|ponle|cambial/.test(q))return step('edit_active_selection',{material:mat[1].trim()})
  }
- if(/garaje|porche|oficina|estancia/.test(q)&&/constru|crea|modela|dibuja|haz/.test(q)){
-  const m=q.match(/(\d+(?:[.,]\d+)?)\s*(?:m\s*)?[x×]\s*(\d+(?:[.,]\d+)?)/)
-  if(m)return step('build_parametric_room_or_zone',{name:/garaje/.test(q)?'Garaje anexo':/porche/.test(q)?'Porche':'Oficina',widthM:num(m[1]),depthM:num(m[2])})
+ if(/\b(?:garaje|porche|oficina|estancia|habitacion|dormitorio|sala|salon|cuarto)\b/.test(q)&&/constru|crea|modela|dibuja|haz|genera|anade/.test(q)){
+  const m=q.match(/(\d+(?:[.,]\d+)?)\s*(mm|cm|metros?|m)?\s*(?:[x×]|por)\s*(\d+(?:[.,]\d+)?)\s*(mm|cm|metros?|m)?/)
+  if(m){
+   const level=q.match(/nivel\s*(\d+)/),h=q.match(/(?:altura|alto)\s*(?:de|=)?\s*(\d+(?:[.,]\d+)?)\s*(mm|cm|metros?|m)?/)
+   const name=/garaje/.test(q)?'Garaje anexo':/porche/.test(q)?'Porche':/oficina/.test(q)?'Oficina':/dormitorio/.test(q)?'Dormitorio':/salon/.test(q)?'Salón':'Habitación'
+   return step('build_parametric_room_or_zone',{name,widthM:meters([0,m[1],m[2]||m[4]]),depthM:meters([0,m[3],m[4]||m[2]]),
+    ...(level?{level:Number(level[1])-1}:{}),...(h?{heightM:meters(h)}:{}),
+    withDoor:!/sin (?:una )?puerta/.test(q),withWindow:!/sin (?:puertas? (?:ni|y) )?(?:una )?ventana/.test(q),
+    withFurniture:/mesa|mobiliario|amuebla/.test(q),withLight:/luz|ilumina|luminaria/.test(q),withRoof:/cubiert|techo|tejado/.test(q)})
+  }
  }
  if(/presupuesto|coste de obra/.test(q))return step('calculate_cype_budget',{region:q.match(/madrid|cataluna|valencia|andalucia|galicia|pais vasco/)?.[0]||'España',applyToProject:false})
  if(/\bcte\b/.test(q))return step('check_cte_compliance',{section:'all'})
@@ -209,7 +216,7 @@ export function planSession(prompt,ctx){
  if(/^(?:no |sin |evita )/i.test(prompt.trim()))return []
  const chunks=prompt.trim().replace(/[.!]+$/,'').split(/\s*(?:[,;]|\by\b|\bdespu[eé]s\b|\bluego\b|\ba continuaci[oó]n\b)\s*(?=(?:luego\s+|despu[eé]s\s+)?(?:haz|pon|cambia|convierte|inclina|selecciona|aplica|define|calcula|comprueba|revisa|mide|busca|detecta|genera|crea|registra|abre|asigna|inspecciona|mu[eé]stra|constru|audita|enfoca|ll[eé]vame|verifica|ejecuta|aumenta|reduce|dibuja|modela))/i).map(s=>s.trim().replace(/^(?:luego|despu[eé]s)\s+/i,''))
  const tasks=chunks.map(classify)
- if(tasks.length===1&&!['isolate_active_selection','cut_wall_opening','export_delivery_xlsx','inspect_cost_sources','edit_active_selection','inspect_element_metadata','manage_shared_parameters','set_wall_profile_occt'].includes(tasks[0]?.name)&&!tasks[0]?.args?.atSelection)return []
+ if(tasks.length===1&&!['build_parametric_room_or_zone','focus_element','isolate_active_selection','cut_wall_opening','export_delivery_xlsx','inspect_cost_sources','edit_active_selection','inspect_element_metadata','manage_shared_parameters','set_wall_profile_occt'].includes(tasks[0]?.name)&&!tasks[0]?.args?.atSelection)return []
  if(tasks.length>1&&!tasks[0])return []
  if(tasks.length>9||tasks.some(t=>!t))return [{error:'Hay pasos sin resolver. Separa las instrucciones o precisa la selección.'}]
  if(ctx.questionOnly&&tasks.some(t=>!['inspect_cost_sources','inspect_element_metadata','check_cte_compliance','calculate_cype_budget','run_clash_detection_bvh','focus_element'].includes(t.name)))return []

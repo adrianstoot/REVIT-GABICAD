@@ -136,11 +136,26 @@ export function evalWallCurveByDist(e,distAlong){
 }
 
 export function projectOntoWallCurve(e,worldPt){
- const {samples}=sampleWallCurve(e,48)
- let best=samples[0],bestD=Infinity
- for(const s of samples){
-  const d=Math.hypot(worldPt[0]-s.pt[0],worldPt[1]-s.pt[1])
-  if(d<bestD){bestD=d;best=s}
+ const {samples}=sampleWallCurve(e,40)
+ let nearest=0,min=Infinity
+ for(let i=0;i<samples.length;i++){
+  const p=samples[i].pt,d=(worldPt[0]-p[0])**2+(worldPt[1]-p[1])**2
+  if(d<min){min=d;nearest=i}
  }
- return {arcLen:best.arcLen,t:best.t,pt:best.pt,tangent:best.tangent,normal:best.normal,dist:bestD}
+ // Preserve the arc-length parameterization used by evalWallCurveByDist.
+ let lo=Math.max(0,nearest-1)/40,hi=Math.min(40,nearest+1)/40
+ const error=t=>{
+  const p=evalWallCurveAt(e,t).pt
+  return Math.hypot(p[0]-worldPt[0],p[1]-worldPt[1])
+ }
+ for(let i=0;i<32;i++){
+  const l=(2*lo+hi)/3,r=(lo+2*hi)/3
+  if(error(l)<error(r))hi=r
+  else lo=l
+ }
+ const t=error(nearest/40)<=error((lo+hi)/2)?nearest/40:(lo+hi)/2
+ const i=Math.min(39,Math.floor(t*40))
+ const arcLen=samples[i].arcLen+(samples[i+1].arcLen-samples[i].arcLen)*(40*t-i)
+ return {...evalWallCurveAt(e,t),arcLen,t,dist:error(t)}
+
 }

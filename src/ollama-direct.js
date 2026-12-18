@@ -173,7 +173,24 @@ export function selectCompactTools(allTools,msgs,plannedTool){
  return allTools.filter(t=>want.has(t.name)).slice(0,9)
 }
 
+export const staticPages=typeof location!=='undefined'&&(/\.github\.io$/i.test(location.hostname)||location.protocol==='file:')
 let cachedBackend=null
+export function resetBackend(){cachedBackend=null}
+// Real POST+JSON probe: reproduces the CORS preflight that /api/chat needs (a plain GET can succeed while POST is blocked!)
+// Chromium distinguishes loopback from LAN access. Only opt in for a
+// loopback URL chosen by the user, never for a cloud provider.
+function localAccess(url){
+ return /^http:\/\/(?:127\.0\.0\.1|localhost|\[::1\])(?::|\/|$)/i.test(url)?{targetAddressSpace:'loopback'}:{}
+}
+async function probePost(base,model){
+ const ctrl=typeof AbortController!=='undefined'?new AbortController():null
+ const t=ctrl?setTimeout(()=>ctrl.abort(),2500):null
+ try{
+  const response=await fetch(`${base}/api/show`,{...localAccess(base),method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:model||'gabi-architect:4b'}),signal:ctrl?.signal})
+  return response.ok
+ }catch{return false}
+ finally{if(t)clearTimeout(t)}
+}
 
 function normalizeBase(ep){
  const s=String(ep||'').trim()
@@ -189,7 +206,6 @@ export function pickBestOllamaModel(models){
   ||chat.find(m=>/^qwen/i.test(m))
   ||chat.find(m=>/llama|mistral|gemma|phi|deepseek/i.test(m))
   ||chat[0]
-  ||(models||[])[0]
   ||''
 }
 
@@ -197,7 +213,7 @@ async function fetchJsonWithTimeout(url,ms=2000){
  const ctrl=typeof AbortController!=='undefined'?new AbortController():null
  const t=ctrl?setTimeout(()=>ctrl.abort(),ms):null
  try{
-  const r=await fetch(url,{signal:ctrl?.signal})
+  const r=await fetch(url,{...localAccess(url),signal:ctrl?.signal})
   if(!r.ok)return null
   const ct=r.headers.get('content-type')||''
   if(!ct.includes('json')&&!url.includes('/api/tags'))return null
@@ -210,10 +226,10 @@ async function fetchJsonWithTimeout(url,ms=2000){
 }
 
 export async function detectOllamaBackend(customEndpoint='',forceRefresh=false){
- if(cachedBackend&&!forceRefresh)return cachedBackend
+ if(cachedBackend&&!forceRefresh&&(!customEndpoint||cachedBackend.baseUrl===normalizeBase(customEndpoint)))return cachedBackend
  const isHttp=typeof location!=='undefined'&&['http:','https:'].includes(location.protocol)
  // 1. Try local GABI Node proxy (/api/ai/status) when available
- if(isHttp){
+ if(isHttp&&!staticPages){
   const st=await fetchJsonWithTimeout('/api/ai/status',1600)
   if(st&&st.ok&&st.providers){
    cachedBackend={
@@ -230,14 +246,17 @@ export async function detectOllamaBackend(customEndpoint='',forceRefresh=false){
  const candidates=[]
  const customBase=normalizeBase(customEndpoint)
  if(customBase)candidates.push(customBase)
- for(const u of ['http://127.0.0.1:11434','http://localhost:11434']){
+ if(!customBase)for(const u of ['http://127.0.0.1:11434','http://localhost:11434']){
   if(!candidates.includes(u))candidates.push(u)
  }
+ let blockedBase=''
  for(const base of candidates){
-  const tags=await fetchJsonWithTimeout(`${base}/api/tags`,2200)
+  const tags=await fetchJsonWithTimeout(`${base}/api/tags`,staticPages&&forceRefresh?18000:2200)
   if(tags&&Array.isArray(tags.models)){
    const models=tags.models.map(m=>m.name||m.model).filter(Boolean)
    const bestModel=pickBestOllamaModel(models)
+   if(!bestModel||!models.length)continue
+   if(!await probePost(base,bestModel)){blockedBase=base;continue}
    cachedBackend={
     mode:'direct',
     baseUrl:base,
@@ -254,18 +273,19 @@ export async function detectOllamaBackend(customEndpoint='',forceRefresh=false){
   baseUrl:customBase||'http://127.0.0.1:11434',
   bestModel:'',
   datasetCount:0,
-  providers:{ollamaOnline:false,ollamaModels:[],direct:false,staticHost:true}
+  providers:{ollamaOnline:false,ollamaModels:[],direct:false,staticHost:true,blocked:Boolean(blockedBase)}
  }
  return cachedBackend
 }
 
 export function getCachedBackend(){return cachedBackend}
 
-export async function chatOllamaDirect({baseUrl,model,messages,tools,session,plannedTool,think=false,temperature=0.15}){
+export async function chatOllamaDirect({baseUrl,model,messages,tools,session,plannedTool,autoSignal,think=false,temperature=0.15}){
  const url=`${normalizeBase(baseUrl||'http://127.0.0.1:11434')}/api/chat`
  const activeTools=selectCompactTools(tools||[],messages||[],plannedTool)
  const ctxLine=session?`\n[Contexto activo: proyecto=${session.project||''}, vista=${session.view||''}, nivel=${session.level??0}, selección=${session.selectionCount??0}]`:''
- const ollamaMsgs=[{role:'system',content:COMPACT_GABI_SYS+ctxLine}]
+ const instruction=plannedTool?'Eres el agente BIM de GABI. Usa una sola llamada a la herramienta indicada para la petición del usuario. Trabaja en metros y usa el nivel activo si no se indica otro. No añadas explicaciones.':COMPACT_GABI_SYS
+ const ollamaMsgs=[{role:'system',content:instruction+ctxLine}]
  for(const m of (messages||[])){
   if(m.role==='user'){
    const imgs=[]
@@ -287,12 +307,23 @@ export async function chatOllamaDirect({baseUrl,model,messages,tools,session,pla
   messages:ollamaMsgs,
   stream:false,
   think:!!think,
-  options:{temperature,num_ctx:16384},
+  options:{temperature,num_ctx:16384,...(plannedTool&&!think?{num_predict:384}:{})},
   ...(activeTools.length?{tools:activeTools.map(t=>({type:'function',function:{name:t.name,description:t.description,parameters:t.parameters}}))}:{})
  }
- const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
- const j=await r.json().catch(()=>({}))
- if(!r.ok)return {ok:false,error:j.error||`Ollama directo HTTP ${r.status}`}
+ const ctrl=typeof AbortController!=='undefined'?new AbortController():null
+ const timer=ctrl?setTimeout(()=>ctrl.abort(),150000):null
+ let r,j
+ const switchToAuto=()=>ctrl?.abort()
+ autoSignal?.addEventListener('abort',switchToAuto,{once:true})
+ try{
+  if(autoSignal?.aborted)switchToAuto()
+  r=await fetch(url,{...localAccess(url),method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ctrl?.signal})
+  j=await r.json()
+ }catch(err){
+  cachedBackend=null
+  throw Error(err?.name==='AbortError'?'Ollama tardó más de 150 s en responder':(err?.message||'Failed to fetch'))
+ }finally{if(timer)clearTimeout(timer);autoSignal?.removeEventListener('abort',switchToAuto)}
+ if(!r.ok)return {ok:false,fallbackLocal:r.status>=500||r.status===404,error:j.error||`Ollama directo HTTP ${r.status}`}
  const msg=j.message||{}
  let text=String(msg.content||'').trim()
  let toolCalls=(msg.tool_calls||[]).map((tc,i)=>{
